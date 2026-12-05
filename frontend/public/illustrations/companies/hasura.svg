@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" role="img" aria-label="Hasura illustration">
+  <defs>
+    <linearGradient id="bg_804441599" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1EB4D4" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="140" rx="14" fill="url(#bg_804441599)"/>
+  <circle cx="89" cy="55" r="29" fill="#1EB4D4" fill-opacity="0.09"/>
+  <circle cx="276" cy="87" r="23" fill="#10B981" fill-opacity="0.09"/>
+  
+        <path d="M180 28 L198 76 L180 68 L162 76 Z" fill="#1EB4D4" stroke="#1EB4D4" stroke-width="2"/>
+        <circle cx="191" cy="58" r="7" fill="#FFFFFF"/>
+        <path d="M172 82 Q180 112 188 82" fill="#10B981" fill-opacity="0.8"/>
+        <circle cx="136" cy="96" r="10" fill="#1EB4D4" fill-opacity="0.25" stroke="#1EB4D4" stroke-width="2"/>
+        <circle cx="224" cy="96" r="10" fill="#1EB4D4" fill-opacity="0.25" stroke="#1EB4D4" stroke-width="2"/>
+</svg>

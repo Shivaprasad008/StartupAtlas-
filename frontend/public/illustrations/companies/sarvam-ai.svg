@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 140" width="360" height="140" role="img" aria-label="Sarvam AI illustration">
+  <defs>
+    <linearGradient id="bg_2373968418" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0.10"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="140" rx="14" fill="url(#bg_2373968418)"/>
+  <circle cx="78" cy="54" r="36" fill="#6366F1" fill-opacity="0.09"/>
+  <circle cx="282" cy="98" r="30" fill="#10B981" fill-opacity="0.09"/>
+  
+        <rect x="150" y="42" width="72" height="58" rx="14" fill="#6366F1" fill-opacity="0.18" stroke="#6366F1" stroke-width="2.5"/>
+        <circle cx="172" cy="66" r="6" fill="#6366F1"/>
+        <circle cx="200" cy="66" r="6" fill="#10B981"/>
+        <path d="M166 84 Q180 92 194 84" stroke="#6366F1" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <line x1="180" y1="28" x2="180" y2="42" stroke="#6366F1" stroke-width="2.5"/>
+        <circle cx="180" cy="25" r="4" fill="#10B981"/>
+</svg>
