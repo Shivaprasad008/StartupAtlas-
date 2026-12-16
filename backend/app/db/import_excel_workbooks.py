@@ -1,7 +1,7 @@
 import glob
 import os
 import re
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, cast
 import openpyxl
 from sqlalchemy import func
 
@@ -67,7 +67,9 @@ def load_excel_records(downloads_dir: str) -> List[Dict[str, Any]]:
         wb = openpyxl.load_workbook(fpath, read_only=True, data_only=True)
         sheet_name = wb.sheetnames[0]
         ws = wb[sheet_name]
-        rows = list(ws.iter_rows(values_only=True))
+        if not hasattr(ws, "iter_rows"):
+            continue
+        rows = list(cast(Any, ws).iter_rows(values_only=True))
         if not rows:
             continue
         headers = [str(h).strip() if h is not None else "" for h in rows[0]]
@@ -79,9 +81,13 @@ def load_excel_records(downloads_dir: str) -> List[Dict[str, Any]]:
             if not name or name.lower() in {"total", "company"}:
                 continue
             raw_city = _clean(row_dict.get("City") or row_dict.get("Sub-location"))
+            if raw_city and ("(verify" in raw_city.lower() or "kerala-linked" in raw_city.lower()):
+                raw_city = None
             city = normalize_indian_city(raw_city) if raw_city else None
             city = city or raw_city
             state = _infer_state(city, fname)
+            if city and state and city.lower() == state.lower():
+                city = None
             website = _normalize_url(_clean(row_dict.get("Website")))
             sector = _clean(row_dict.get("Sector")) or "Technology"
             stage = _clean(

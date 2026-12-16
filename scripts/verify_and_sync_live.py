@@ -4,8 +4,9 @@ import asyncio
 
 if sys.platform == "win32":
     try:
-        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-        sys.stderr.reconfigure(encoding="utf-8", errors="replace")
+        from typing import Any, cast
+        cast(Any, sys.stdout).reconfigure(encoding="utf-8", errors="replace")
+        cast(Any, sys.stderr).reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "backend")))

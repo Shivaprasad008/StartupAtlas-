@@ -11,7 +11,6 @@ export default function ForgotPasswordPage() {
   const [email, setEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
-  const [resetToken, setResetToken] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -28,10 +27,7 @@ export default function ForgotPasswordPage() {
 
     try {
       const res = await AuthService.forgotPassword(email)
-      setSuccessMsg(res.message || 'Password reset instructions have been generated.')
-      if (res.reset_token) {
-        setResetToken(res.reset_token)
-      }
+      setSuccessMsg(res.message || 'If an account exists with this email, a password reset link has been sent.')
     } catch (err: any) {
       setError(err?.message || 'Could not process request. Please try again.')
     } finally {
@@ -69,22 +65,10 @@ export default function ForgotPasswordPage() {
             <div className="p-4 rounded-xl bg-startup-emerald/15 border border-startup-emerald/30 text-xs text-emerald-400">
               <div className="flex items-center gap-2 font-bold text-main mb-1">
                 <CheckCircle2 className="w-4 h-4 text-startup-emerald" />
-                <span>Reset Token Generated</span>
+                <span>Check Your Email</span>
               </div>
               <p>{successMsg}</p>
             </div>
-
-            {resetToken && (
-              <div className="p-3 bg-secondary rounded-xl border border-subtle text-xs">
-                <p className="text-[11px] text-muted mb-2">Simulated email reset link for local testing:</p>
-                <Link
-                  href={`/reset-password?token=${encodeURIComponent(resetToken)}`}
-                  className="btn-primary text-xs py-2 w-full justify-center"
-                >
-                  Proceed to Reset Password →
-                </Link>
-              </div>
-            )}
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">

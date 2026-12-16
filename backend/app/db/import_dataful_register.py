@@ -62,6 +62,8 @@ def import_dataful_file(file_path: str, batch_size: int = 1000) -> Dict[str, Any
         elif ext in {".xlsx", ".xlsm"}:
             wb = openpyxl.load_workbook(file_path, read_only=True, data_only=True)
             ws = wb.active
+            if ws is None:
+                raise ValueError("No active worksheet found in workbook")
             it = ws.iter_rows(values_only=True)
             headers = [str(h).strip() if h is not None else "" for h in next(it)]
             for row in it:

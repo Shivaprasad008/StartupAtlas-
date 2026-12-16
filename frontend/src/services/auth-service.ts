@@ -1,5 +1,5 @@
 import { apiClient } from './api-client'
-import { AuthResponse, User, SavedJob } from '@/types'
+import { AuthResponse, User, SavedJob, JobAlert, AlertsFeedResponse } from '@/types'
 
 const TOKEN_KEY = 'startupjobs_auth_token'
 const USER_KEY = 'startupjobs_auth_user'
@@ -66,7 +66,7 @@ export class AuthService {
     return res
   }
 
-  static async login(creds: { email: string; password: string }): Promise<AuthResponse> {
+  static async login(creds: { email: string; password: string; remember_me?: boolean }): Promise<AuthResponse> {
     const res = await apiClient<AuthResponse>('/auth/login', {
       method: 'POST',
       body: JSON.stringify(creds)
@@ -99,10 +99,13 @@ export class AuthService {
       body: JSON.stringify(data)
     })
     this.setUser(updated)
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(new Event('auth-change'))
+    }
     return updated
   }
 
-  static async forgotPassword(email: string): Promise<{ message: string; reset_token?: string }> {
+  static async forgotPassword(email: string): Promise<{ message: string }> {
     return apiClient('/auth/forgot-password', {
       method: 'POST',
       body: JSON.stringify({ email })
@@ -132,6 +135,48 @@ export class AuthService {
   static async unsaveJob(jobId: string): Promise<{ message: string }> {
     return apiClient<{ message: string }>(`/auth/saved-jobs/${jobId}`, {
       method: 'DELETE',
+      headers: this.getAuthHeaders()
+    })
+  }
+
+  static async getAlerts(): Promise<JobAlert[]> {
+    return apiClient<JobAlert[]>('/auth/alerts', {
+      headers: this.getAuthHeaders()
+    })
+  }
+
+  static async createAlert(payload: {
+    title: string
+    query?: string
+    city?: string
+    work_mode?: string
+    fresher_only?: boolean
+    frequency?: string
+  }): Promise<JobAlert> {
+    return apiClient<JobAlert>('/auth/alerts', {
+      method: 'POST',
+      headers: this.getAuthHeaders(),
+      body: JSON.stringify(payload)
+    })
+  }
+
+  static async updateAlert(alertId: string, payload: { is_active?: boolean; frequency?: string }): Promise<JobAlert> {
+    return apiClient<JobAlert>(`/auth/alerts/${alertId}`, {
+      method: 'PATCH',
+      headers: this.getAuthHeaders(),
+      body: JSON.stringify(payload)
+    })
+  }
+
+  static async deleteAlert(alertId: string): Promise<{ message: string }> {
+    return apiClient<{ message: string }>(`/auth/alerts/${alertId}`, {
+      method: 'DELETE',
+      headers: this.getAuthHeaders()
+    })
+  }
+
+  static async getAlertsFeed(): Promise<AlertsFeedResponse> {
+    return apiClient<AlertsFeedResponse>('/auth/alerts/feed', {
       headers: this.getAuthHeaders()
     })
   }

@@ -1,9 +1,13 @@
+from collections import defaultdict, deque
 from datetime import timedelta
-from typing import List
-from fastapi import APIRouter, Depends, HTTPException, status
+import time
+from typing import List, Optional
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy import func
 from sqlalchemy.orm import Session
+from app.core.logging import logger
 from app.db.session import get_db
-from app.models.user import User, SavedJob
+from app.models.user import User, SavedJob, JobAlert
 from app.models.job import Job
 from app.schemas.auth import (
     UserRegister,
@@ -13,7 +17,10 @@ from app.schemas.auth import (
     UserProfileUpdate,
     ForgotPasswordRequest,
     ResetPasswordRequest,
-    SavedJobItem
+    SavedJobItem,
+    JobAlertCreate,
+    JobAlertUpdate,
+    JobAlertItem,
 )
 from app.core.security import (
     hash_password,
@@ -25,8 +32,27 @@ from app.core.security import (
 
 router = APIRouter()
 
+_AUTH_RATE_BUCKETS: dict[str, deque[float]] = defaultdict(deque)
+
+
+def _enforce_rate_limit(request: Request, action: str, max_requests: int = 20, window_seconds: int = 60) -> None:
+    client_ip = request.client.host if request.client else "unknown"
+    key = f"{action}:{client_ip}"
+    now = time.monotonic()
+    q = _AUTH_RATE_BUCKETS[key]
+    while q and now - q[0] > window_seconds:
+        q.popleft()
+    if len(q) >= max_requests:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Too many authentication attempts. Please wait a minute and try again.",
+        )
+    q.append(now)
+
+
 @router.post("/register", response_model=TokenResponse)
-def register(user_in: UserRegister, db: Session = Depends(get_db)):
+def register(user_in: UserRegister, request: Request, db: Session = Depends(get_db)):
+    _enforce_rate_limit(request, "register", max_requests=15, window_seconds=60)
     existing = db.query(User).filter(User.email == user_in.email.lower().strip()).first()
     if existing:
         raise HTTPException(
@@ -57,7 +83,8 @@ def register(user_in: UserRegister, db: Session = Depends(get_db)):
     )
 
 @router.post("/login", response_model=TokenResponse)
-def login(creds: UserLogin, db: Session = Depends(get_db)):
+def login(creds: UserLogin, request: Request, db: Session = Depends(get_db)):
+    _enforce_rate_limit(request, "login", max_requests=25, window_seconds=60)
     user = db.query(User).filter(User.email == creds.email.lower().strip()).first()
     if not user or not verify_password(creds.password, user.hashed_password):
         raise HTTPException(
@@ -65,8 +92,10 @@ def login(creds: UserLogin, db: Session = Depends(get_db)):
             detail="Invalid email or password"
         )
 
+    ttl = timedelta(days=7) if creds.remember_me else timedelta(hours=12)
     token = create_access_token(
-        data={"sub": user.id, "email": user.email, "role": user.role}
+        data={"sub": user.id, "email": user.email, "role": user.role},
+        expires_delta=ttl,
     )
     return TokenResponse(
         access_token=token,
@@ -98,22 +127,18 @@ def update_profile(
     return UserResponse.model_validate(current_user)
 
 @router.post("/forgot-password")
-def forgot_password(req: ForgotPasswordRequest, db: Session = Depends(get_db)):
+def forgot_password(req: ForgotPasswordRequest, request: Request, db: Session = Depends(get_db)):
+    _enforce_rate_limit(request, "forgot_pwd", max_requests=10, window_seconds=60)
     user = db.query(User).filter(User.email == req.email.lower().strip()).first()
-    if not user:
-        # Avoid user enumeration in production, but confirm email acknowledgment
-        return {
-            "message": "If an account exists with this email, a reset link has been dispatched.",
-            "reset_token": None
-        }
+    if user:
+        _ = create_access_token(
+            data={"sub": user.id, "action": "reset_pwd"},
+            expires_delta=timedelta(hours=1),
+        )
+        logger.info(f"Password reset requested for user_id={user.id} (token generated; configure email delivery to dispatch)")
 
-    reset_token = create_access_token(
-        data={"sub": user.id, "action": "reset_pwd"},
-        expires_delta=timedelta(hours=2)
-    )
     return {
-        "message": "Password reset token created successfully.",
-        "reset_token": reset_token
+        "message": "If an account exists with this email, a password reset link has been dispatched."
     }
 
 @router.post("/reset-password")
@@ -178,3 +203,128 @@ def unsave_job(
         db.delete(existing)
         db.commit()
     return {"message": "Job removed from saved list"}
+
+
+def _count_matching_jobs(db: Session, alert: JobAlert) -> int:
+    q = db.query(Job).filter(Job.status == "open", Job.deleted_at.is_(None))
+    if alert.query:
+        pattern = f"%{alert.query.strip()}%"
+        q = q.filter(Job.title.ilike(pattern) | Job.description.ilike(pattern))
+    if alert.city:
+        q = q.filter(func.lower(Job.city) == alert.city.strip().lower())
+    if alert.work_mode:
+        q = q.filter(func.lower(Job.work_mode) == alert.work_mode.strip().lower())
+    if alert.fresher_only:
+        q = q.filter(Job.fresher_eligible.is_(True))
+    return q.count()
+
+
+def _serialize_alert(db: Session, alert: JobAlert) -> JobAlertItem:
+    return JobAlertItem(
+        id=alert.id,
+        title=alert.title,
+        query=alert.query,
+        city=alert.city,
+        work_mode=alert.work_mode,
+        fresher_only=alert.fresher_only,
+        frequency=alert.frequency,
+        is_active=alert.is_active,
+        matched_jobs_count=_count_matching_jobs(db, alert),
+        created_at=alert.created_at,
+    )
+
+
+@router.get("/alerts", response_model=List[JobAlertItem])
+def list_job_alerts(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    alerts = (
+        db.query(JobAlert)
+        .filter(JobAlert.user_id == current_user.id)
+        .order_by(JobAlert.created_at.desc())
+        .all()
+    )
+    return [_serialize_alert(db, a) for a in alerts]
+
+
+@router.post("/alerts", response_model=JobAlertItem)
+def create_job_alert(
+    payload: JobAlertCreate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    title = payload.title.strip()
+    if not title:
+        raise HTTPException(status_code=400, detail="Alert title is required")
+    freq = payload.frequency.lower() if payload.frequency else "daily"
+    if freq not in {"instant", "daily", "weekly"}:
+        freq = "daily"
+    alert = JobAlert(
+        user_id=current_user.id,
+        title=title,
+        query=payload.query.strip() if payload.query else None,
+        city=payload.city.strip() if payload.city else None,
+        work_mode=payload.work_mode.strip() if payload.work_mode else None,
+        fresher_only=payload.fresher_only,
+        frequency=freq,
+        is_active=True,
+    )
+    db.add(alert)
+    db.commit()
+    db.refresh(alert)
+    return _serialize_alert(db, alert)
+
+
+@router.patch("/alerts/{alert_id}", response_model=JobAlertItem)
+def update_job_alert(
+    alert_id: str,
+    payload: JobAlertUpdate,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    alert = db.query(JobAlert).filter(JobAlert.id == alert_id, JobAlert.user_id == current_user.id).first()
+    if not alert:
+        raise HTTPException(status_code=404, detail="Job alert not found")
+    if payload.is_active is not None:
+        alert.is_active = payload.is_active
+    if payload.frequency in {"instant", "daily", "weekly"}:
+        alert.frequency = payload.frequency
+    db.commit()
+    db.refresh(alert)
+    return _serialize_alert(db, alert)
+
+
+@router.delete("/alerts/{alert_id}")
+def delete_job_alert(
+    alert_id: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    alert = db.query(JobAlert).filter(JobAlert.id == alert_id, JobAlert.user_id == current_user.id).first()
+    if alert:
+        db.delete(alert)
+        db.commit()
+    return {"message": "Job alert deleted"}
+
+
+@router.get("/alerts/feed")
+def get_alerts_feed(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    saved_count = db.query(SavedJob).filter(SavedJob.user_id == current_user.id).count()
+    active_alerts = (
+        db.query(JobAlert)
+        .filter(JobAlert.user_id == current_user.id, JobAlert.is_active.is_(True))
+        .order_by(JobAlert.created_at.desc())
+        .limit(5)
+        .all()
+    )
+    items = [_serialize_alert(db, a).model_dump(mode="json") for a in active_alerts]
+    return {
+        "saved_jobs_count": saved_count,
+        "active_alerts_count": len(items),
+        "total_matched_jobs": sum(i["matched_jobs_count"] for i in items),
+        "alerts": items,
+    }

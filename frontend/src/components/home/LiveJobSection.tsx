@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { JobService } from '@/services/job-service'
+import { AuthService } from '@/services/auth-service'
 import { JobListItem } from '@/types'
 import {
   MapPin,
@@ -32,6 +33,13 @@ export default function LiveJobSection() {
   const [savedIds, setSavedIds] = useState<string[]>([])
 
   useEffect(() => {
+    const token = AuthService.getToken()
+    if (token) {
+      AuthService.getSavedJobs()
+        .then(list => setSavedIds(list.map(item => item.job_id)))
+        .catch(() => {})
+      return
+    }
     try {
       const raw = localStorage.getItem('startupatlas_saved_jobs')
       if (raw) setSavedIds(JSON.parse(raw))
@@ -66,14 +74,24 @@ export default function LiveJobSection() {
     }
   }, [activeFilter, city, category])
 
-  const toggleSave = (id: string) => {
+  const toggleSave = async (id: string) => {
+    const isSaved = savedIds.includes(id)
     setSavedIds(prev => {
-      const next = prev.includes(id) ? prev.filter(x => x !== id) : [...prev, id]
+      const next = isSaved ? prev.filter(x => x !== id) : [...prev, id]
       try {
         localStorage.setItem('startupatlas_saved_jobs', JSON.stringify(next))
       } catch {}
       return next
     })
+    if (AuthService.getToken()) {
+      try {
+        if (isSaved) {
+          await AuthService.unsaveJob(id)
+        } else {
+          await AuthService.saveJob(id)
+        }
+      } catch {}
+    }
   }
 
   return (

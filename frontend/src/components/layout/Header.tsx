@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { AuthService } from '@/services/auth-service'
-import { User } from '@/types'
+import { AlertsFeedResponse, User } from '@/types'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import {
   Building2,
@@ -44,17 +44,24 @@ export default function Header() {
   const [user, setUser] = useState<User | null>(null)
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
+  const [alertsFeed, setAlertsFeed] = useState<AlertsFeedResponse | null>(null)
   const notifRef = useRef<HTMLDivElement>(null)
   const userMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    setUser(AuthService.getUser())
-    const handleAuthChange = () => {
-      setUser(AuthService.getUser())
+    const syncAuth = () => {
+      const u = AuthService.getUser()
+      setUser(u)
+      if (u && AuthService.getToken()) {
+        AuthService.getAlertsFeed().then(setAlertsFeed).catch(() => {})
+      } else {
+        setAlertsFeed(null)
+      }
     }
-    window.addEventListener('auth-change', handleAuthChange)
+    syncAuth()
+    window.addEventListener('auth-change', syncAuth)
     return () => {
-      window.removeEventListener('auth-change', handleAuthChange)
+      window.removeEventListener('auth-change', syncAuth)
     }
   }, [])
 
@@ -139,29 +146,53 @@ export default function Header() {
             </button>
 
             {notificationsOpen && (
-              <div className="absolute right-0 mt-2 w-64 rounded-lg bg-surface border border-subtle shadow-lg p-3 text-xs z-50">
+              <div className="absolute right-0 mt-2 w-72 rounded-lg bg-surface border border-subtle shadow-lg p-3 text-xs z-50">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
-                  <span className="font-semibold text-main">Updates & Alerts</span>
+                  <span className="font-semibold text-main">Saved Jobs &amp; Alerts</span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">
-                    Live
+                    {alertsFeed ? `${alertsFeed.total_matched_jobs} matches` : 'Live'}
                   </span>
                 </div>
                 <div className="space-y-1">
+                  {alertsFeed && alertsFeed.alerts.length > 0 ? (
+                    alertsFeed.alerts.slice(0, 3).map(a => {
+                      const qs = new URLSearchParams()
+                      if (a.query) qs.set('q', a.query)
+                      if (a.city) qs.set('city', a.city)
+                      if (a.work_mode) qs.set('work_mode', a.work_mode)
+                      if (a.fresher_only) qs.set('fresher_only', 'true')
+                      return (
+                        <Link
+                          key={a.id}
+                          href={`/jobs?${qs.toString()}`}
+                          onClick={() => setNotificationsOpen(false)}
+                          className="block p-2 rounded-md hover:bg-secondary transition-colors"
+                        >
+                          <p className="font-medium text-main truncate">{a.title}</p>
+                          <p className="text-[11px] text-muted">
+                            {a.matched_jobs_count} matching roles • {a.frequency}
+                          </p>
+                        </Link>
+                      )
+                    })
+                  ) : (
+                    <Link
+                      href="/ai-agent/recommendations"
+                      onClick={() => setNotificationsOpen(false)}
+                      className="block p-2 rounded-md hover:bg-secondary transition-colors"
+                    >
+                      <p className="font-medium text-main">Job Matches Ready</p>
+                      <p className="text-[11px] text-muted">View personalized startup roles</p>
+                    </Link>
+                  )}
                   <Link
-                    href="/ai-agent/recommendations"
+                    href="/profile#alerts"
                     onClick={() => setNotificationsOpen(false)}
-                    className="block p-2 rounded-md hover:bg-secondary transition-colors"
+                    className="block p-2 rounded-md hover:bg-secondary transition-colors border-t border-subtle mt-1 pt-2"
                   >
-                    <p className="font-medium text-main">Job Matches Ready</p>
-                    <p className="text-[11px] text-muted">View personalized startup roles</p>
-                  </Link>
-                  <Link
-                    href="/dashboard/applications"
-                    onClick={() => setNotificationsOpen(false)}
-                    className="block p-2 rounded-md hover:bg-secondary transition-colors"
-                  >
-                    <p className="font-medium text-main">Application Tracker</p>
-                    <p className="text-[11px] text-muted">Check your latest application status</p>
+                    <p className="font-medium text-[#4F46E5] dark:text-indigo-400">
+                      Manage Saved Jobs ({alertsFeed?.saved_jobs_count ?? 0}) &amp; Alerts
+                    </p>
                   </Link>
                 </div>
               </div>

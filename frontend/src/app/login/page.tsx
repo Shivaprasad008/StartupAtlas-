@@ -23,7 +23,8 @@ function LoginContent() {
   const searchParams = useSearchParams()
   const queryRedirect = searchParams.get('redirect')
   const storedRedirect = typeof window !== 'undefined' ? sessionStorage.getItem('startupatlas_return_to') : null
-  const redirectPath = queryRedirect || storedRedirect || '/dashboard'
+  const rawRedirect = queryRedirect || storedRedirect || '/dashboard'
+  const redirectPath = rawRedirect.startsWith('/') && !rawRedirect.startsWith('//') ? rawRedirect : '/dashboard'
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -48,7 +49,7 @@ function LoginContent() {
 
     try {
       // Authenticate with real backend API
-      const authRes = await AuthService.login({ email, password })
+      const authRes = await AuthService.login({ email, password, remember_me: rememberMe })
 
       // Successfully authenticated! Trigger the distinctive 3D globe transition
       setIsTransitioning(true)

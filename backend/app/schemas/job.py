@@ -1,6 +1,7 @@
+import json
 from typing import Optional, List
 from datetime import datetime
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
 
 class CompanyBrief(BaseModel):
     id: str
@@ -83,6 +84,19 @@ class JobListItem(BaseModel):
     last_successful_verification: Optional[datetime] = None
     first_seen_at: datetime
     company: CompanyBrief
+
+    @field_validator("required_skills", mode="before")
+    @classmethod
+    def coerce_required_skills(cls, v):
+        if v is None:
+            return []
+        if isinstance(v, str):
+            try:
+                parsed = json.loads(v)
+                return parsed if isinstance(parsed, list) else []
+            except Exception:
+                return [s.strip() for s in v.split(",") if s.strip()]
+        return v
 
     class Config:
         from_attributes = True

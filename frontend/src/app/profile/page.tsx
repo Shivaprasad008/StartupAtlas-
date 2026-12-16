@@ -1,22 +1,26 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import { AuthService } from '@/services/auth-service'
-import { User } from '@/types'
-import { 
-  User as UserIcon, 
-  Mail, 
-  MapPin, 
-  Briefcase, 
-  CheckCircle2, 
-  AlertCircle, 
-  Save, 
-  LogOut, 
-  ShieldCheck, 
+import { JobAlert, SavedJob, User } from '@/types'
+import {
+  User as UserIcon,
+  Mail,
+  MapPin,
+  Briefcase,
+  CheckCircle2,
+  AlertCircle,
+  Save,
+  LogOut,
+  ShieldCheck,
   LayoutDashboard,
-  ArrowRight
+  ArrowRight,
+  Bell,
+  Bookmark,
+  Plus,
+  Trash2,
 } from 'lucide-react'
 
 export default function ProfilePage() {
@@ -30,45 +34,71 @@ export default function ProfilePage() {
   const [saving, setSaving] = useState(false)
   const [success, setSuccess] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [loadError, setLoadError] = useState<string | null>(null)
 
-  useEffect(() => {
-    async function loadUser() {
-      const cached = AuthService.getUser()
-      if (!cached) {
+  const [savedJobs, setSavedJobs] = useState<SavedJob[]>([])
+  const [alerts, setAlerts] = useState<JobAlert[]>([])
+  const [alertTitle, setAlertTitle] = useState('')
+  const [alertQuery, setAlertQuery] = useState('')
+  const [alertCity, setAlertCity] = useState('')
+  const [alertWorkMode, setAlertWorkMode] = useState('')
+  const [alertFresher, setAlertFresher] = useState(false)
+  const [alertFrequency, setAlertFrequency] = useState<'instant' | 'daily' | 'weekly'>('daily')
+  const [creatingAlert, setCreatingAlert] = useState(false)
+
+  const loadUser = useCallback(async () => {
+    const token = AuthService.getToken()
+    if (!token) {
+      router.push('/login?redirect=/profile')
+      return
+    }
+    setLoading(true)
+    setLoadError(null)
+    try {
+      const [freshUser, savedRes, alertsRes] = await Promise.all([
+        AuthService.getProfile(),
+        AuthService.getSavedJobs().catch(() => []),
+        AuthService.getAlerts().catch(() => []),
+      ])
+      setUser(freshUser)
+      setName(freshUser.name || '')
+      setPreferredCities(freshUser.preferred_cities || '')
+      setPreferredRoles(freshUser.preferred_roles || '')
+      setSkills(freshUser.skills || '')
+      setSavedJobs(savedRes)
+      setAlerts(alertsRes)
+    } catch (err: any) {
+      const status = err?.status || err?.response?.status
+      const msg = String(err?.message || '')
+      if (status === 401 || msg.toLowerCase().includes('unauthorized') || msg.toLowerCase().includes('credentials')) {
+        AuthService.logout()
         router.push('/login?redirect=/profile')
         return
       }
-
-      try {
-        const freshUser = await AuthService.getProfile()
-        setUser(freshUser)
-        setName(freshUser.name || '')
-        setPreferredCities(freshUser.preferred_cities || '')
-        setPreferredRoles(freshUser.preferred_roles || '')
-        setSkills(freshUser.skills || '')
-      } catch (err) {
-        // Use cached user if network fails
-        setUser(cached)
-        setName(cached.name || '')
-        setPreferredCities(cached.preferred_cities || '')
-        setPreferredRoles(cached.preferred_roles || '')
-        setSkills(cached.skills || '')
-      } finally {
-        setLoading(false)
-      }
+      setLoadError(msg || 'Unable to load your profile from the server.')
+    } finally {
+      setLoading(false)
     }
-    loadUser()
   }, [router])
+
+  useEffect(() => {
+    loadUser()
+  }, [loadUser])
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (saving) return
+    if (!name.trim()) {
+      setError('Display name cannot be empty.')
+      return
+    }
     setError(null)
     setSuccess(false)
     setSaving(true)
 
     try {
       const updated = await AuthService.updateProfile({
-        name,
+        name: name.trim(),
         preferred_cities: preferredCities,
         preferred_roles: preferredRoles,
         skills
@@ -88,11 +118,81 @@ export default function ProfilePage() {
     router.push('/')
   }
 
+  const handleCreateAlert = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!alertTitle.trim() || creatingAlert) return
+    setCreatingAlert(true)
+    try {
+      const created = await AuthService.createAlert({
+        title: alertTitle.trim(),
+        query: alertQuery.trim() || undefined,
+        city: alertCity.trim() || undefined,
+        work_mode: alertWorkMode || undefined,
+        fresher_only: alertFresher,
+        frequency: alertFrequency,
+      })
+      setAlerts(prev => [created, ...prev])
+      setAlertTitle('')
+      setAlertQuery('')
+      setAlertCity('')
+      setAlertWorkMode('')
+      setAlertFresher(false)
+      window.dispatchEvent(new Event('auth-change'))
+    } catch (err: any) {
+      setError(err?.message || 'Could not create job alert.')
+    } finally {
+      setCreatingAlert(false)
+    }
+  }
+
+  const handleToggleAlert = async (alert: JobAlert) => {
+    try {
+      const updated = await AuthService.updateAlert(alert.id, { is_active: !alert.is_active })
+      setAlerts(prev => prev.map(a => (a.id === alert.id ? updated : a)))
+      window.dispatchEvent(new Event('auth-change'))
+    } catch { }
+  }
+
+  const handleDeleteAlert = async (alertId: string) => {
+    try {
+      await AuthService.deleteAlert(alertId)
+      setAlerts(prev => prev.filter(a => a.id !== alertId))
+      window.dispatchEvent(new Event('auth-change'))
+    } catch { }
+  }
+
+  const handleRemoveSavedJob = async (jobId: string) => {
+    try {
+      await AuthService.unsaveJob(jobId)
+      setSavedJobs(prev => prev.filter(s => s.job_id !== jobId))
+      window.dispatchEvent(new Event('auth-change'))
+    } catch { }
+  }
+
   if (loading) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center text-muted">
         <div className="w-8 h-8 rounded-full border-2 border-startup-purple/30 border-t-startup-purple animate-spin mx-auto mb-3" />
         <p className="text-xs">Loading profile settings...</p>
+      </div>
+    )
+  }
+
+  if (loadError) {
+    return (
+      <div className="max-w-xl mx-auto px-4 py-16">
+        <div className="glass-panel p-6 rounded-xl border border-rose-500/30 text-center space-y-3">
+          <AlertCircle className="w-7 h-7 text-rose-500 mx-auto" />
+          <h2 className="text-base font-bold text-main">Could not load profile</h2>
+          <p className="text-xs text-muted">{loadError}</p>
+          <button
+            type="button"
+            onClick={loadUser}
+            className="px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
       </div>
     )
   }
@@ -105,7 +205,7 @@ export default function ProfilePage() {
       <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#4F46E5] flex items-center justify-center font-bold text-lg text-white flex-shrink-0">
-            {user.name.charAt(0).toUpperCase()}
+            {(user.name || 'U').charAt(0).toUpperCase()}
           </div>
           <div>
             <div className="flex items-center gap-2">
@@ -257,6 +357,225 @@ export default function ProfilePage() {
             </button>
           </div>
         </form>
+      </div>
+
+      {/* Job Alerts Section */}
+      <div id="alerts" className="glass-panel p-6 sm:p-8 rounded-xl border border-subtle space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-subtle">
+          <div>
+            <h2 className="text-base font-bold text-main flex items-center gap-2">
+              <Bell className="w-4 h-4 text-[#4F46E5]" />
+              <span>Job Alerts</span>
+            </h2>
+            <p className="text-xs text-muted mt-0.5">
+              Track open startup roles matching your target keywords, city, and work mode.
+            </p>
+          </div>
+          <span className="text-xs font-medium text-muted">
+            {alerts.filter(a => a.is_active).length} active
+          </span>
+        </div>
+
+        <form onSubmit={handleCreateAlert} className="grid grid-cols-1 sm:grid-cols-6 gap-3 items-end">
+          <div className="sm:col-span-2">
+            <label className="block text-[11px] font-semibold text-main mb-1" htmlFor="alert-title">
+              Alert Name
+            </label>
+            <input
+              id="alert-title"
+              type="text"
+              value={alertTitle}
+              onChange={e => setAlertTitle(e.target.value)}
+              placeholder="e.g. Python Roles in Bengaluru"
+              required
+              className="w-full px-3 py-2 text-xs bg-input border border-border rounded-lg text-main focus:outline-none focus:border-primary"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-main mb-1" htmlFor="alert-query">
+              Keyword
+            </label>
+            <input
+              id="alert-query"
+              type="text"
+              value={alertQuery}
+              onChange={e => setAlertQuery(e.target.value)}
+              placeholder="Python, React"
+              className="w-full px-3 py-2 text-xs bg-input border border-border rounded-lg text-main focus:outline-none focus:border-primary"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-main mb-1" htmlFor="alert-city">
+              City
+            </label>
+            <input
+              id="alert-city"
+              type="text"
+              value={alertCity}
+              onChange={e => setAlertCity(e.target.value)}
+              placeholder="Bengaluru"
+              className="w-full px-3 py-2 text-xs bg-input border border-border rounded-lg text-main focus:outline-none focus:border-primary"
+            />
+          </div>
+          <div>
+            <label className="block text-[11px] font-semibold text-main mb-1" htmlFor="alert-freq">
+              Frequency
+            </label>
+            <select
+              id="alert-freq"
+              value={alertFrequency}
+              onChange={e => setAlertFrequency(e.target.value as 'instant' | 'daily' | 'weekly')}
+              className="w-full px-3 py-2 text-xs bg-input border border-border rounded-lg text-main focus:outline-none focus:border-primary"
+            >
+              <option value="instant">Instant</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+            </select>
+          </div>
+          <div>
+            <button
+              type="submit"
+              disabled={creatingAlert || !alertTitle.trim()}
+              className="w-full h-[34px] px-3 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+            >
+              <Plus className="w-3.5 h-3.5" />
+              <span>{creatingAlert ? 'Adding...' : 'Create Alert'}</span>
+            </button>
+          </div>
+          <div className="sm:col-span-6 flex flex-wrap items-center gap-4 text-xs text-muted">
+            <label className="inline-flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={alertFresher}
+                onChange={e => setAlertFresher(e.target.checked)}
+                className="rounded border-subtle"
+              />
+              <span>Fresher-friendly only</span>
+            </label>
+            <select
+              value={alertWorkMode}
+              onChange={e => setAlertWorkMode(e.target.value)}
+              aria-label="Work mode filter"
+              className="px-2.5 py-1 text-xs bg-input border border-border rounded-lg text-main"
+            >
+              <option value="">Any Work Mode</option>
+              <option value="remote">Remote</option>
+              <option value="hybrid">Hybrid</option>
+              <option value="onsite">Onsite</option>
+            </select>
+          </div>
+        </form>
+
+        {alerts.length > 0 ? (
+          <div className="divide-y divide-subtle border border-subtle rounded-lg">
+            {alerts.map(a => {
+              const qs = new URLSearchParams()
+              if (a.query) qs.set('q', a.query)
+              if (a.city) qs.set('city', a.city)
+              if (a.work_mode) qs.set('work_mode', a.work_mode)
+              if (a.fresher_only) qs.set('fresher_only', 'true')
+              return (
+                <div key={a.id} className="p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-semibold text-main">{a.title}</span>
+                      <span
+                        className={`text-[10px] px-2 py-0.5 rounded font-medium ${a.is_active
+                            ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                            : 'bg-secondary text-muted'
+                          }`}
+                      >
+                        {a.is_active ? 'Active' : 'Paused'}
+                      </span>
+                      <span className="text-[10px] px-2 py-0.5 rounded bg-secondary text-muted capitalize">
+                        {a.frequency}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-muted mt-0.5">
+                      {a.matched_jobs_count} matching open jobs
+                      {a.city ? ` • ${a.city}` : ''}
+                      {a.work_mode ? ` • ${a.work_mode}` : ''}
+                      {a.fresher_only ? ' • Fresher' : ''}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 flex-shrink-0">
+                    <Link
+                      href={`/jobs?${qs.toString()}`}
+                      className="px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/80 text-[11px] font-medium text-main"
+                    >
+                      View Matches
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => handleToggleAlert(a)}
+                      className="px-2.5 py-1 rounded-md border border-subtle text-[11px] text-muted hover:text-main cursor-pointer"
+                    >
+                      {a.is_active ? 'Pause' : 'Resume'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteAlert(a.id)}
+                      className="p-1.5 rounded-md text-muted hover:text-rose-500 cursor-pointer"
+                      aria-label="Delete alert"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        ) : (
+          <p className="text-xs text-muted">No job alerts configured yet. Create one above to monitor matching roles.</p>
+        )}
+      </div>
+
+      {/* Saved Jobs Section */}
+      <div className="glass-panel p-6 sm:p-8 rounded-xl border border-subtle space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-subtle">
+          <h2 className="text-base font-bold text-main flex items-center gap-2">
+            <Bookmark className="w-4 h-4 text-[#4F46E5]" />
+            <span>Saved Jobs ({savedJobs.length})</span>
+          </h2>
+          <Link href="/jobs" className="text-xs text-[#4F46E5] hover:underline font-medium">
+            Browse Jobs
+          </Link>
+        </div>
+
+        {savedJobs.length > 0 ? (
+          <div className="divide-y divide-subtle border border-subtle rounded-lg">
+            {savedJobs.map(s => (
+              <div key={s.id} className="p-3.5 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <Link href={`/jobs/${s.job_id}`} className="text-xs font-semibold text-main hover:text-[#4F46E5] truncate block">
+                    {s.job.title}
+                  </Link>
+                  <p className="text-[11px] text-muted truncate">
+                    {s.job.company?.name || 'Startup'} • {s.job.city || 'India'} • {s.job.work_mode || 'Onsite'}
+                  </p>
+                </div>
+                <div className="flex items-center gap-2 flex-shrink-0">
+                  <Link
+                    href={`/jobs/${s.job_id}`}
+                    className="px-2.5 py-1 rounded-md bg-[#4F46E5] text-white text-[11px] font-medium"
+                  >
+                    View
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveSavedJob(s.job_id)}
+                    className="p-1.5 rounded-md text-muted hover:text-rose-500 cursor-pointer"
+                    aria-label="Remove saved job"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-xs text-muted">You have not saved any jobs yet.</p>
+        )}
       </div>
     </div>
   )

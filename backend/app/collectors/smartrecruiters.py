@@ -58,9 +58,10 @@ class SmartRecruitersCollector(BaseCollector):
         else:
             emp_type = "full-time"
 
-        exp_min, exp_max, is_fresher, exp_level = extract_experience(title, "")
-        skills = extract_skills(title, dept)
-        edu = extract_education(title, "")
+        exp_min, exp_max, exp_level = extract_experience(title, "")
+        is_fresher = "fresher" in exp_level.lower() or "intern" in emp_type
+        skills = extract_skills(f"{title} {dept}")
+        edu = extract_education(title)
         ref = raw_job.get("ref") or ""
         company_slug = ((raw_job.get("company") or {}).get("identifier") or "").strip()
         job_id = str(raw_job.get("id") or "")

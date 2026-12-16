@@ -226,6 +226,26 @@ export interface SavedJob {
   job: JobListItem
 }
 
+export interface JobAlert {
+  id: string
+  title: string
+  query?: string | null
+  city?: string | null
+  work_mode?: string | null
+  fresher_only: boolean
+  frequency: 'instant' | 'daily' | 'weekly' | string
+  is_active: boolean
+  matched_jobs_count: number
+  created_at: string
+}
+
+export interface AlertsFeedResponse {
+  saved_jobs_count: number
+  active_alerts_count: number
+  total_matched_jobs: number
+  alerts: JobAlert[]
+}
+
 export interface EducationEntry {
   degree: string
   field_of_study?: string | null

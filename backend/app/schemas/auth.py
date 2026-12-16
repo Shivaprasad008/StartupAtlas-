@@ -14,6 +14,7 @@ class UserRegister(BaseModel):
 class UserLogin(BaseModel):
     email: str
     password: str
+    remember_me: bool = True
 
 class UserProfileUpdate(BaseModel):
     name: Optional[str] = None
@@ -51,6 +52,36 @@ class SavedJobItem(BaseModel):
     job_id: str
     created_at: datetime
     job: JobListItem
+
+    class Config:
+        from_attributes = True
+
+
+class JobAlertCreate(BaseModel):
+    title: str
+    query: Optional[str] = None
+    city: Optional[str] = None
+    work_mode: Optional[str] = None
+    fresher_only: bool = False
+    frequency: str = "daily"
+
+
+class JobAlertUpdate(BaseModel):
+    is_active: Optional[bool] = None
+    frequency: Optional[str] = None
+
+
+class JobAlertItem(BaseModel):
+    id: str
+    title: str
+    query: Optional[str] = None
+    city: Optional[str] = None
+    work_mode: Optional[str] = None
+    fresher_only: bool
+    frequency: str
+    is_active: bool
+    matched_jobs_count: int = 0
+    created_at: datetime
 
     class Config:
         from_attributes = True

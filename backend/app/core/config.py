@@ -19,8 +19,11 @@ class Settings(BaseSettings):
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
-    # CORS
-    CORS_ORIGINS: List[str] = ["http://localhost:3000", "http://127.0.0.1:3000", "*"]
+    # CORS (never use wildcard '*' with allow_credentials=True)
+    FRONTEND_URL: Optional[str] = os.getenv("FRONTEND_URL", None)
+    CORS_ORIGINS: List[str] = [
+        o for o in ["http://localhost:3000", "http://127.0.0.1:3000", os.getenv("FRONTEND_URL", "")] if o
+    ]
     
     # Environment
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
