@@ -423,3 +423,32 @@ def expire_stale_jobs_endpoint(
     """Expire open jobs not seen in the last `max_age_days` and reconcile company hiring counts."""
     from app.workers.job_sync_worker import expire_stale_jobs
     return expire_stale_jobs(db, max_age_days=max_age_days)
+
+
+@router.get("/pan-india/sources")
+def list_pan_india_sources():
+    """Return the structured Pan-India startup & job discovery source registry."""
+    from app.utils.pan_india_sources import PAN_INDIA_DISCOVERY_SOURCES
+    return {"total_sources": len(PAN_INDIA_DISCOVERY_SOURCES), "sources": PAN_INDIA_DISCOVERY_SOURCES}
+
+
+@router.get("/pan-india/report")
+def get_pan_india_quality_report(db: Session = Depends(get_db)):
+    """Return state-wise collection coverage and GPS/verification data quality metrics."""
+    from app.services.pan_india_export_service import build_pan_india_quality_report
+    return build_pan_india_quality_report(db)
+
+
+@router.get("/pan-india/export/{dataset}")
+def export_pan_india_csv(dataset: str, db: Session = Depends(get_db)):
+    """Download one of the 6 Pan-India real-data CSV exports."""
+    from app.services.pan_india_export_service import generate_dataset_csv
+    try:
+        filename, csv_text = generate_dataset_csv(db, dataset)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return Response(
+        content=csv_text,
+        media_type="text/csv",
+        headers={"Content-Disposition": f"attachment; filename={filename}"},
+    )

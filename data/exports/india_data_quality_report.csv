@@ -1,0 +1,12 @@
+metric,value
+total_companies,216
+verified_companies,40
+offices_collected,227
+exact_gps_locations,1
+approximate_locations,11
+city_or_district_only_locations,208
+missing_addresses,201
+active_jobs,220
+verified_jobs,50
+jobs_without_location,0
+states_and_uts_tracked,36

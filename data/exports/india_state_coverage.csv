@@ -1,0 +1,37 @@
+state,code,region_type,dpiit_official_benchmark_june_2026,companies_discovered,verified_companies,unverified_companies,offices_collected,exact_gps_offices,active_jobs,verified_jobs
+Andhra Pradesh,AP,state,4707,23,0,23,23,0,0,0
+Arunachal Pradesh,AR,state,102,0,0,0,0,0,0,0
+Assam,AS,state,2351,0,0,0,0,0,0,0
+Bihar,BR,state,5527,0,0,0,0,0,0,0
+Chhattisgarh,CG,state,2587,0,0,0,0,0,0,0
+Goa,GA,state,861,0,0,0,0,0,0,0
+Gujarat,GJ,state,21019,0,0,0,1,0,1,0
+Haryana,HR,state,12482,27,2,25,27,0,0,0
+Himachal Pradesh,HP,state,898,0,0,0,0,0,0,0
+Jharkhand,JH,state,2304,0,0,0,0,0,0,0
+Karnataka,KA,state,24026,50,15,35,50,0,103,13
+Kerala,KL,state,9092,30,0,30,31,0,1,1
+Madhya Pradesh,MP,state,8194,0,0,0,0,0,0,0
+Maharashtra,MH,state,41440,10,3,7,12,0,19,4
+Manipur,MN,state,295,0,0,0,0,0,0,0
+Meghalaya,ML,state,106,0,0,0,0,0,0,0
+Mizoram,MZ,state,78,0,0,0,0,0,0,0
+Nagaland,NL,state,131,0,0,0,0,0,0,0
+Odisha,OD,state,4123,0,0,0,0,0,0,0
+Punjab,PB,state,2708,0,0,0,0,0,0,0
+Rajasthan,RJ,state,8783,0,0,0,1,0,0,0
+Sikkim,SK,state,21,0,0,0,0,0,0,0
+Tamil Nadu,TN,state,15774,27,3,24,29,0,6,6
+Telangana,TS,state,13622,33,15,18,35,1,4,2
+Tripura,TR,state,233,0,0,0,0,0,0,0
+Uttar Pradesh,UP,state,23678,8,1,7,8,0,5,0
+Uttarakhand,UK,state,1970,0,0,0,0,0,0,0
+West Bengal,WB,state,7775,0,0,0,0,0,0,0
+Andaman and Nicobar Islands,AN,ut,108,0,0,0,0,0,0,0
+Chandigarh,CH,ut,740,0,0,0,0,0,0,0
+Dadra and Nagar Haveli and Daman and Diu,DH,ut,102,0,0,0,0,0,0,0
+Delhi,DL,ut,22336,8,1,7,10,0,4,0
+Jammu and Kashmir,JK,ut,1628,0,0,0,0,0,1,1
+Ladakh,LA,ut,25,0,0,0,0,0,0,0
+Lakshadweep,LD,ut,3,0,0,0,0,0,0,0
+Puducherry,PY,ut,263,0,0,0,0,0,0,0

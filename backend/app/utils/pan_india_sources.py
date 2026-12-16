@@ -1,0 +1,88 @@
+from typing import Any, Dict, List
+
+PAN_INDIA_DISCOVERY_SOURCES: List[Dict[str, Any]] = [
+    {
+        "name": "Startup India",
+        "url": "https://www.startupindia.gov.in/",
+        "region": "All India (36 States & UTs)",
+        "source_type": "government_registry",
+        "use": "Official startup ecosystem and DPIIT recognition evidence",
+    },
+    {
+        "name": "Startup Telangana",
+        "url": "https://startup.telangana.gov.in/",
+        "region": "Telangana",
+        "source_type": "state_mission",
+        "use": "State startup mission and T-Hub ecosystem",
+    },
+    {
+        "name": "Mapping HYD",
+        "url": "https://startups.mapmyhyd.com/",
+        "region": "Telangana (Hyderabad)",
+        "source_type": "independent_directory",
+        "use": "Hyderabad verified offices, localities, and ATS job links",
+    },
+    {
+        "name": "Startup Karnataka",
+        "url": "https://startupkarnataka.org/startups/",
+        "region": "Karnataka",
+        "source_type": "state_mission",
+        "use": "Karnataka startup portfolio, sectors, and district locations",
+    },
+    {
+        "name": "Kerala Startup Mission",
+        "url": "https://startups.startupmission.in/startups",
+        "region": "Kerala",
+        "source_type": "state_mission",
+        "use": "Certified Kerala startups with districts and sectors",
+    },
+    {
+        "name": "Uttar Pradesh Startup Mission",
+        "url": "https://startupmission.up.gov.in/en/pages/startup-directory",
+        "region": "Uttar Pradesh",
+        "source_type": "state_mission",
+        "use": "District-based UP startup directory (Lucknow, Noida, Kanpur, Varanasi)",
+    },
+    {
+        "name": "i-Hub Gujarat",
+        "url": "https://ihubgujarat.in/startupdirectory",
+        "region": "Gujarat",
+        "source_type": "state_mission",
+        "use": "Gujarat startup directory with domain and stage filters",
+    },
+    {
+        "name": "Startup Bihar",
+        "url": "https://startup.bihar.gov.in/",
+        "region": "Bihar",
+        "source_type": "state_mission",
+        "use": "Bihar government startup ecosystem portal",
+    },
+    {
+        "name": "Startup Odisha",
+        "url": "https://startupodisha.gov.in/",
+        "region": "Odisha",
+        "source_type": "state_mission",
+        "use": "Odisha state startup mission directory",
+    },
+    {
+        "name": "Northeast Startup Directory (NEInsider)",
+        "url": "https://neinsider.com/startups/directory",
+        "region": "Assam, Meghalaya, Manipur, Mizoram, Nagaland, Tripura, Arunachal Pradesh, Sikkim",
+        "source_type": "independent_directory",
+        "use": "Community directory covering the 8 Northeastern states",
+    },
+    {
+        "name": "Startup Map India",
+        "url": "https://startupmap.in/",
+        "region": "All India (57+ cities)",
+        "source_type": "independent_directory",
+        "use": "Multi-city startup discovery leads (requires employer verification)",
+    },
+    {
+        "name": "GullyHire",
+        "url": "https://gullyhire.in/",
+        "region": "All India",
+        "source_type": "job_discovery",
+        "use": "Multi-city vacancy discovery leads (verify against employer ATS/careers)",
+    },
+]

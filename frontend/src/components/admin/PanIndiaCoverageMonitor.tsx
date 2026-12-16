@@ -2,7 +2,16 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { AdminService } from '@/services/admin-service'
-import { RefreshCw, MapPin, AlertCircle } from 'lucide-react'
+import { RefreshCw, MapPin, AlertCircle, Download } from 'lucide-react'
+
+const EXPORT_BUTTONS = [
+  { key: 'company_directory', label: 'Company Directory CSV' },
+  { key: 'company_offices', label: 'Offices CSV' },
+  { key: 'company_gps', label: 'GPS Coordinates CSV' },
+  { key: 'startup_jobs', label: 'Startup Jobs CSV' },
+  { key: 'state_coverage', label: 'State Coverage CSV' },
+  { key: 'data_quality_report', label: 'Data Quality CSV' },
+]
 
 interface CoverageRow {
   id: string
@@ -67,6 +76,25 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
     }
   }
 
+  const handleExportCsv = async (dataset: string) => {
+    try {
+      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001/api/v1'
+      const res = await fetch(`${apiBase}/admin/pan-india/export/${dataset}`, {
+        headers: { 'X-Admin-Key': adminKey },
+      })
+      if (!res.ok) throw new Error('Export failed')
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      const a = document.createElement('a')
+      a.href = url
+      a.download = `india_${dataset}.csv`
+      a.click()
+      URL.revokeObjectURL(url)
+    } catch (err: any) {
+      setMsg(err.message || `Failed to export ${dataset}`)
+    }
+  }
+
   const rows: CoverageRow[] = useMemo(() => {
     const items: CoverageRow[] = data?.items || []
     return items.filter(r => {
@@ -118,6 +146,20 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
           <span>{msg}</span>
         </div>
       )}
+
+      <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        {EXPORT_BUTTONS.map(b => (
+          <button
+            key={b.key}
+            type="button"
+            onClick={() => handleExportCsv(b.key)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/80 border border-subtle text-[11px] font-medium text-main cursor-pointer"
+          >
+            <Download className="w-3 h-3 text-[#4F46E5]" />
+            <span>{b.label}</span>
+          </button>
+        ))}
+      </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs">

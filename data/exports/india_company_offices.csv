@@ -1,0 +1,228 @@
+office_id,company_id,company_name,office_type,office_name,locality,city,district,state,postal_code,complete_address,location_accuracy,verification_status,source_url
+88c9c21d-7477-4457-aa0c-656bc6fdab9f,23aff09f-8811-4162-a2b8-89ef27921944,Swiggy,headquarters,Swiggy Headquarters,,Bengaluru,,Karnataka,,"Tower D, 9th Floor, IBC Knowledge Park, Bannerghatta Main Rd, Bangalore - 560029",city_only,verified,https://careers.swiggy.com/contact
+34bd63fc-d813-44b2-9979-a7f4203b1bbf,0ed9adc6-1f19-4e31-9d26-1539c67884e4,Razorpay,headquarters,Razorpay Headquarters,,Bengaluru,,Karnataka,,"SJR Cyber, 22, Laskar Hosur Road, Adugodi, Bengaluru - 560030",city_only,verified,https://razorpay.com/contact
+b7c83931-e5bb-4490-9173-991157463dc5,2df36c4a-0486-4cc4-8086-97f38ac78d2c,Darwinbox,headquarters,Darwinbox Headquarters,HITEC City,Hyderabad,Hyderabad,Telangana,,"4th Floor, Western Pearl, Hitech City Rd, Kothaguda, Hyderabad - 500084",city_only,verified,https://darwinbox.com/contact
+a3118682-c6d5-46e4-92bd-585ec042ee36,83f13378-d568-470b-9a17-a144504f0b88,Postman,headquarters,Postman Headquarters,,Bengaluru,,Karnataka,,"Indiqube Lexington, Koramangala, Bengaluru - 560095",city_only,verified,https://www.postman.com/company/contact-us/
+1fd1e896-e31a-4b78-802d-a8316d998665,f2f7d72a-e9d1-40d5-af87-5d2d8fac6711,Zerodha,headquarters,Zerodha Headquarters,,Bengaluru,,Karnataka,,"153/154, 4th Cross, 4th Phase, JP Nagar, Bengaluru - 560078",city_only,verified,https://zerodha.com/contact
+d9d05eab-e574-4ca1-8cff-f8e73f2f9a8b,4f11ec63-f644-407b-bdee-b62db596bf5e,Hasura,headquarters,Hasura Headquarters,,Bengaluru,,Karnataka,,"Indiqube Gamma, Outer Ring Road, Kadubeesanahalli, Bengaluru - 560103",city_only,verified,https://hasura.io/contact-us
+ee513bb5-b14c-46da-9871-49aee26232d8,56ee86ac-03b3-449f-89dd-cd48385348fd,Freshworks,headquarters,Freshworks Headquarters,,Chennai,,Tamil Nadu,,"Block B, Global Infocity Park, 40 MGR Salai, Kandanchavadi, Perungudi, Chennai - 600096",city_only,verified,https://www.freshworks.com/contact/
+83c39045-35e2-42b2-be23-ff44bf30f305,35a40f60-7123-4485-a3cf-279685bf3b52,Skyroot Aerospace,headquarters,Skyroot Aerospace Headquarters,Shamshabad,Hyderabad,Rangareddy,Telangana,,"Plot No. 129, Phase II, IDA Mallapur, Hyderabad - 500076",city_only,verified,https://skyroot.in/contact
+42e930a5-0cd3-4c34-9a7f-492ef736cce8,e5ed79d5-d7a0-4936-afc3-1733c7df5ea7,Ather Energy,headquarters,Ather Energy Headquarters,,Bengaluru,,Karnataka,,"IBC Knowledge Park, Bannerghatta Main Rd, Bengaluru - 560029",city_only,verified,https://www.atherenergy.com/contact
+52e2d0e1-3e45-4d47-9151-e1bdf6cdda2d,9cb0a9ea-e629-414b-abcd-385e82de14dd,Keka HR,headquarters,Keka HR Headquarters,,Hyderabad,,Telangana,,"Modern Profound Tech Park, Whitefields, Kondapur, Hyderabad - 500084",city_only,verified,https://www.keka.com/contact
+80eb874b-41e5-4416-bf91-a6f319b57650,2007dbcb-e8d6-4ed7-aabf-1ff05fba4399,Sarvam AI,headquarters,Sarvam AI Headquarters,,Bengaluru,,Karnataka,,"Indiqube Coral, Jeevan Bima Nagar, Bengaluru - 560075",city_only,verified,https://www.sarvam.ai/contact
+5f42bcaf-ceb3-4840-96d0-2f6de29abba2,25145221-37ce-44a5-847d-fe7a6e5e02f7,Krutrim,headquarters,Krutrim Headquarters,,Bengaluru,,Karnataka,,"Ola Campus, Regent Insignia, Koramangala, Bengaluru - 560034",city_only,verified,https://krutrim.com/contact
+290e0659-6ca3-4d4c-87a4-1c9d725c934e,4d709b71-82c2-49e8-9a1f-3272c9ce73d6,Zepto,headquarters,Zepto Headquarters,,Mumbai,,Maharashtra,,"WeWork Chromium, Jogeshwari - Vikhroli Link Rd, Andheri East, Mumbai - 400076",city_only,verified,https://www.zeptonow.com/contact-us
+e5149000-5404-4e35-8b86-11921e73c7f8,5d16be17-b6be-4f53-ab0c-de5f10fce942,Groww,headquarters,Groww Headquarters,,Bengaluru,,Karnataka,,"Vaishnavi Tech Park, Bellandur, Bengaluru - 560103",city_only,verified,https://groww.in/contact-us
+62f1ff61-ed60-4c16-918c-fef634f16744,e1fa13d6-88a9-4979-b8ce-5eb8c5912500,InMobi,headquarters,InMobi Headquarters,,Bengaluru,,Karnataka,,"7th Floor, Block Delta, Embassy Tech Square, Kadubeesanahalli, Bengaluru - 560103",city_only,verified,https://www.inmobi.com/company/contact-us/
+1ce96df6-2c06-4dda-a649-fb3be0ff7566,182c82a3-18b6-44ee-b713-4f695778c0f5,Urban Company,headquarters,Urban Company Headquarters,,Gurugram,,Haryana,,"Tower B, Unitech Cyber Park, Sector 39, Gurugram - 122001",city_only,verified,https://www.urbancompany.com/contact-us
+335b5448-b52c-4b33-abe6-710d6bf69293,eba595f2-2c9b-4bb1-857b-c1bb2c044bd9,Lenskart,headquarters,Lenskart Headquarters,,Delhi NCR,,Delhi,,"Vatika Mindscapes, 7th Floor, Mathura Rd, Faridabad - 121003",city_only,verified,https://www.lenskart.com/contact-us
+55c3a767-88df-4edd-ba2b-dee3e3fc2349,937df742-12e9-470f-97ac-27115bace253,Pine Labs,headquarters,Pine Labs Headquarters,,Noida,,Uttar Pradesh,,"Candor Techspace, Tower 4, Sector 62, Noida - 201309",city_only,verified,https://www.pinelabs.com/contact-us
+a183393d-730e-468d-ac45-8343823a4e97,9aeb4c27-fda2-413a-b756-8dd34867b455,Druva,headquarters,Druva Headquarters,,Pune,,Maharashtra,,"The Pavillion, Senapati Bapat Rd, Pune - 411016",city_only,verified,https://www.druva.com/about/contact-us/
+3bb6215e-4718-429c-bda2-70b2b2c826d4,73cc13bb-0791-48bf-b1e7-06adb033b85a,Icertis,headquarters,Icertis Headquarters,,Pune,,Maharashtra,,"Amar Apex, Baner Rd, Baner, Pune - 411045",city_only,verified,https://www.icertis.com/company/contact/
+3044c0bd-34dc-47d5-9293-c8736ce562b3,25978dfc-b5df-4021-a852-d9ebab5c269a,Chargebee,headquarters,Chargebee Headquarters,,Chennai,,Tamil Nadu,,"Prince Info City II, Rajiv Gandhi Salai, Kandanchavadi, Chennai - 600096",city_only,verified,https://www.chargebee.com/contact/
+cba7ffdd-3416-4da4-842a-1bc7472b9ed4,a541450d-689b-4a6c-95f0-e93e09c99c5b,GreyOrange,headquarters,GreyOrange Headquarters,,Gurugram,,Haryana,,"Sector 37, Pace City II, Gurugram - 122001",city_only,verified,https://www.greyorange.com/contact/
+595c2110-c6dd-42fd-9684-d00798d4beb5,135778d2-88fe-4d61-8ecf-3fa99da84e75,Ninjacart,headquarters,Ninjacart Headquarters,,Bengaluru,,Karnataka,,"1st Floor, Tower B, Mantri Commercio, Kariyammana Agrahara, Bellandur, Bengaluru - 560103",city_only,verified,https://ninjacart.in/contact-us
+88d1a2db-5230-4057-9929-6aa19bb0c8ff,135778d2-88fe-4d61-8ecf-3fa99da84e75,Ninjacart,branch,,,Chennai,,Tamil Nadu,,,city_only,pending_verification,https://ninjacart.freshteam.com/jobs
+4b838a1d-5bac-4601-8c6a-895cd0518512,efe8e055-2974-445e-b842-9142a7a827ed,Perfios,headquarters,Perfios Headquarters,,Bengaluru,,Karnataka,,"HM Vibha Towers, Hosur Rd, Koramangala, Bengaluru - 560029",city_only,verified,https://www.perfios.com/contact-us
+6b297f9b-9640-470f-9fed-12031ec9a13c,6323a8f9-e00e-4102-9ae7-053c5eb97a25,Uniphore,headquarters,Uniphore Headquarters,,Chennai,,Tamil Nadu,,"Module No 0103, 1st Floor, D-Block, Tidel Park, Tharamani, Chennai - 600113",city_only,verified,https://www.uniphore.com/contact-us/
+9c3abab3-f08c-49fa-9d69-34f21c270b27,b3389471-8547-4730-bc86-dc58a49fbca6,CRED,headquarters,CRED Headquarters,,Bengaluru,,Karnataka,,,city_only,verified,https://cred.club
+d718f566-c508-427d-a599-9c591272e0d6,b3389471-8547-4730-bc86-dc58a49fbca6,CRED,branch,,,Hyderabad,,Telangana,,,city_only,pending_verification,https://jobs.lever.co/cred/aa98a938-af3a-45f5-851d-966b2b5bad33
+e7a2a6f2-4c08-4936-acbd-3a9027ca2882,b3389471-8547-4730-bc86-dc58a49fbca6,CRED,branch,,,Mumbai,,Maharashtra,,,city_only,pending_verification,https://jobs.lever.co/cred/91a5f0f1-b11f-412a-a816-ffc8b08a5617
+f48d46fa-5102-410c-adc7-0cc4889f77a7,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,headquarters,Meesho Headquarters,,Bengaluru,,Karnataka,,,city_only,verified,https://meesho.com
+5e5de99b-2b98-4076-9ad6-a3eb7fca5303,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Surat,,Gujarat,,,city_only,pending_verification,https://jobs.lever.co/meesho/9e5eca47-258b-4b3e-83a6-938ae51792fc
+442bcc5c-461b-44c2-8c5e-a27cecc0b92c,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Jaipur,,Rajasthan,,,city_only,pending_verification,https://jobs.lever.co/meesho/0759d672-8d92-496a-a7c9-22bc2ec45d61
+df58debf-c865-4eae-9614-bcd732b48049,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Delhi NCR,,Delhi,,,city_only,pending_verification,https://jobs.lever.co/meesho/1229feac-d439-4997-bbe3-4bbc15f5b3bc
+91ffc26f-3521-4227-8ca7-1c8158de342f,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Chennai,,Tamil Nadu,,,city_only,pending_verification,https://jobs.lever.co/meesho/c84e4b2c-653a-4cf8-abd9-e70d0c5e4cd8
+c73e5c5a-596b-4bbe-8c32-4b515d27542c,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Kochi,,Kerala,,,city_only,pending_verification,https://jobs.lever.co/meesho/78b65759-cd43-405e-b3a8-d84d99e30d54
+992dad4c-29d6-465c-8cd1-e6522ff09534,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Hyderabad,,Telangana,,,city_only,pending_verification,https://jobs.lever.co/meesho/fa26aec6-d483-469e-9d98-3a01da28af26
+8d77d035-5e3c-4b7f-a46e-500e852a4baa,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Delhi NCR,,Delhi,,,city_only,pending_verification,https://jobs.lever.co/meesho/122c2edd-ea44-41fd-a06f-ecc79588f6c6
+2735a265-db88-4bbb-8ec3-33782b7c02ee,063814b6-fa1f-4b4c-8dac-a82b8f602f85,Meesho,branch,,,Mumbai,,Maharashtra,,,city_only,pending_verification,https://jobs.lever.co/meesho/9401d014-8199-4861-8f65-42fda8160e0c
+93fd9d2b-531b-4a11-9114-feffa4c705e1,7c1b3b34-ca35-4d9f-b833-638aa3f629ec,NexusAI Technologies,headquarters,NexusAI Technologies Headquarters,,Bengaluru,,Karnataka,,,city_only,verified,
+288f70ff-a474-4f19-aadf-f97661f12c50,1fd0c747-f6ad-46c7-8f4b-d595ffcccfd5,Keyloop,headquarters,Keyloop (Madhapur),Madhapur,Hyderabad,Hyderabad,Telangana,500081,"Unit No. 902, 9th Floor, Building No. 12D, Raheja Mindspace, Madhapur, Hyderabad, Telangana 500081, India",exact_building,verified,https://startups.mapmyhyd.com/
+5991ea20-6f61-4f1e-ac20-dd14963395f1,ce35ffcb-a89a-4908-b355-df0d615b7b1a,Zenoti,headquarters,Zenoti (Madhapur),Madhapur,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+21fd70d6-2945-4e6c-a3fa-e611f3529a70,d0781f5f-bfaa-43e5-80ec-4f6d4d898fa0,Zenwork,headquarters,Zenwork (Gachibowli),Gachibowli,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+7217b149-1cfd-45de-8d22-a41d315a0f9b,0a1bcf77-d220-49d7-a5bd-7c7cb2dfc148,Zaggle,headquarters,Zaggle (Nanakramguda),Nanakramguda,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+1b09b46e-6577-4b34-bb37-5adcfb1949ff,04232f41-7c80-4ecd-8e4a-c1e74ff90ff4,NxtWave,headquarters,NxtWave (Financial District),Financial District,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+d4e40714-b939-499d-8ea8-d6af7dcf4945,43aea63f-c00b-45d6-849e-08320db96ee1,Pi Datacenters,headquarters,Pi Datacenters (Financial District),Financial District,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+d90623f9-1dfb-4208-abd5-0827ab1f118b,90cd9dd7-dc83-4430-b7aa-fb42922b5456,AdOnMo,headquarters,AdOnMo (Gachibowli),Gachibowli,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+0922cfd5-97c6-4c58-8614-fd5bb02f0177,5a2d2b5c-efe3-431e-8499-1b62f5d4b36d,Equal Identity,headquarters,Equal Identity (Madhapur),Madhapur,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+f191087a-fd46-4b5e-9694-60fd237cae94,a34f73af-5fdd-48fd-8d6a-0a5097862408,ekincare,headquarters,ekincare (HITEC City),HITEC City,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+8c534ea6-2d56-4dab-bbb1-15c23121ce2a,99275937-618e-4be6-b0a5-42b531bf8ba7,NephroPlus,headquarters,NephroPlus (Banjara Hills),Banjara Hills,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+537dfc6d-2f95-4470-a5be-0bd77a812473,89797cc1-8e15-452f-aafd-b12aff8e6488,Recykal,headquarters,Recykal (Gachibowli),Gachibowli,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+c265d618-0b96-47fe-a51f-f9e627dae400,ca33e865-4483-4e2c-b67a-95f776806a84,BrightChamps,headquarters,BrightChamps (Banjara Hills),Banjara Hills,Hyderabad,Hyderabad,Telangana,,,approximate_locality,verified,https://startups.mapmyhyd.com/
+91991815-8091-4bf2-820d-239acb925f62,8077c657-8a0e-4359-8ca1-34bff21c0c89,AquaExchange,headquarters,AquaExchange (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+153fe0ec-9701-48a3-b4fe-5b4338a1f62d,e750e384-dfbd-4ef9-ab60-93f73ed92207,Zebi,headquarters,Zebi (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+e897e081-5bef-4e81-81e0-16f21639a524,9e6a0f0d-b2ce-44c7-ba01-e25cca940a99,Filmymoji,headquarters,Filmymoji (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+eefe584a-7018-4d0f-8238-a7d1ed8dbbf9,c996f613-28d8-43e8-87c6-553b5beaf264,Sumopayroll,headquarters,Sumopayroll (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+21f83a07-6743-4b24-b30a-520c87324d9c,86e21bf8-6bd7-4bd5-b9d8-bf15ff0521c1,Wellness Hub,headquarters,Wellness Hub (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+cb78a293-afa3-4e3f-a359-8fc609135030,93504bf1-cfd5-4f97-8fc3-279425d1a615,One Connected,headquarters,One Connected (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+ea13b3ea-1532-4d39-a902-8ce4898f7bd5,bea6bbe3-2fba-447d-9e61-7410f758f409,Avya Inventrax,headquarters,Avya Inventrax (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+6fbb2925-6859-4784-a3df-095427decfda,ef923a0f-dd10-452b-b854-82c6fe54666a,Absolin Software Solutions,headquarters,Absolin Software Solutions (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+256c0b25-1699-4006-afa9-e8073f68f70b,b31167c7-c188-4da1-899b-bd841a0e49fd,Revidd,headquarters,Revidd (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+6bbf5da8-c82b-4efa-8bbf-ca907b1a6816,6e16b67a-2010-40cf-bf59-3fe6537ee01a,Supervue AI,headquarters,Supervue AI (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+5854e732-cc58-4607-8a9d-7e5cfa4f3112,02519614-0019-4968-9bd3-cd6ae3a7830f,GoPrama Software Solutions,headquarters,GoPrama Software Solutions (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+9526f3a3-bb51-46d4-aba1-5b608235a4f3,90965f51-9fd7-42c5-aeae-cc0348e86db4,Bluerock Robotics,headquarters,Bluerock Robotics (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+645108ae-d64f-43f9-ae3c-c3c8eb891fa3,a7ab6c4c-52d8-4e1f-b460-5dbf6333ba0f,Labh.io,headquarters,Labh.io (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+56fd2b2d-dbb9-4ad9-a6bd-9c0ccdcd4a57,6fd4407d-75f6-4e7b-998e-8632ffcc42c7,Thapala,headquarters,Thapala (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+0e6a6dac-e606-4336-aef0-7a006696db5d,49837239-4602-4f4b-bbdc-18c9d008538c,Just Promote,headquarters,Just Promote (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+06242c40-8d23-4d86-8951-c6f261bcfa46,d46b888d-1e08-450e-bf45-82a079ccc723,LIA Software Solutions,headquarters,LIA Software Solutions (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+34dcdb81-3be1-44da-a8e9-4c4171d41248,c940caaa-e815-4dd5-aef7-5e107e6779d4,GreenJams,headquarters,GreenJams (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+b510fa4d-bb16-48df-9d89-bf9c486950d1,560ea372-2c61-467a-9dc0-7bd1d874bd5a,Turiya Softech,headquarters,Turiya Softech (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+db764ea7-ed1b-4c0a-9f8a-5e1aaee4c47f,96e1bd25-20db-4c2c-a52d-d44a1b426802,Avan Tech Innovation,headquarters,Avan Tech Innovation (Visakhapatnam),,Visakhapatnam,,Andhra Pradesh,,,city_only,pending_verification,
+650f074c-a31c-44ea-a979-a7a31fad60cc,8beb94b8-36d8-49ae-869e-aac1cfa2d897,Flipkart,headquarters,Flipkart (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+33032645-66ce-41db-94fe-ab48ca268702,8c8be66f-a9df-46ed-b811-5fce81cede23,Ola (ANI Technologies),headquarters,Ola (ANI Technologies) (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+0298cc51-5e65-47ab-a3c2-15674eebf8cc,fea3a60d-9616-475f-b0bd-c8d0331d67f1,Ola Electric,headquarters,Ola Electric (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+1d473d3a-8a63-41bf-a3ed-6533ead2f0a8,8dd2ed02-126d-4e1e-955d-d572f76384d0,PhonePe,headquarters,PhonePe (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+d8750711-a442-4630-a8af-1cd49e933a97,c8c6701b-e5a5-49aa-b6f6-7b46396a965c,Navi Technologies,headquarters,Navi Technologies (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+5c47fd49-b75b-41ab-9591-d215eea352b3,5388c6d0-0bcc-4862-80e1-edd554b448ba,Jupiter,headquarters,Jupiter (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+d83f3fb9-eb8d-4ab6-b79b-2d1fe7cb994e,c1c7a148-49ad-49d3-b581-7ac817cd4f78,Fi Money,headquarters,Fi Money (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+d6a33c40-40fb-4bf2-b58f-71253e185e55,bf7350d8-dc45-40b1-9593-d13f0c63158d,Cashfree Payments,headquarters,Cashfree Payments (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+1d11aad4-dabe-4f6b-9843-2ff43e3ebbf6,b0adc39f-b202-411e-aff6-bb5ee67c6551,Juspay,headquarters,Juspay (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+48e99e2f-5001-49fc-91c2-5e8dfd7940b8,dd3130f6-4525-4811-80ef-19b4863e57d4,Khatabook,headquarters,Khatabook (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+7e5bf493-3452-4a66-bd42-d72033916437,2410a3f5-c92b-4157-89ab-1fbf0a246d3d,Zeta,headquarters,Zeta (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+2cdbaaa8-ca41-4153-a4ad-cac6af818f43,e2f475a5-3f0d-456b-a9b7-b0d18b9e33ee,Slice,headquarters,Slice (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+291b614d-9d93-449d-88fb-5d0dba984b5c,ff194ff8-fb65-4912-97b6-7eb7bdd6b54a,BYJU'S,headquarters,BYJU'S (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+cdf4c383-f095-4b93-ae71-a0869b96ea3e,9ce9e528-dba3-4161-bebb-07df0713b2ca,Unacademy,headquarters,Unacademy (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+9799b657-f849-4c8b-a345-cacdee32ac09,ac34f18e-3ec8-456e-98b3-15cd5c6f77cd,Vedantu,headquarters,Vedantu (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+8ecabc97-dfa0-41bf-919a-5c7613bb93fb,87f41bb8-bd5f-4d38-ac4c-99ca40c96a14,Apna,headquarters,Apna (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+5a7e82b8-7ec0-4d76-b435-55883306e5a6,a64a05ea-26fe-41fc-878c-fc8c18c5f1e3,ShareChat,headquarters,ShareChat (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+33671dd6-1b4c-4e1f-9ab8-e71b6d47154f,4e3ea53f-c981-4d0a-a33e-446a6d075121,BrowserStack,headquarters,BrowserStack (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+8a3271ba-b96f-47be-9deb-3259058023e0,f614bf76-6b7b-4d1b-9534-f018b37a2cfb,Whatfix,headquarters,Whatfix (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+39b323fe-1074-4163-83cc-211594afc6b2,0e0b83de-65ee-4585-9e34-957d2b239307,Rapido,headquarters,Rapido (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+b5ce7283-920e-4bf4-a85c-baa09469c0f9,d9c8e774-3529-41d3-9bb1-b49d6fa5e20f,Yulu,headquarters,Yulu (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+01aa757b-fcb4-455e-b263-43daa38605d6,72b36588-0f57-47fd-8e0e-e253fb8567ac,Simple Energy,headquarters,Simple Energy (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+2a0e67fe-59d0-4500-a28f-8da662b8b08a,389c3e30-74fe-4dd3-9fed-e0e071f0c8ac,Zoomcar,headquarters,Zoomcar (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+aec8c8b0-fc74-4352-8297-2b8af88d2ddd,3ff043cd-2914-4a20-b190-768a023acf10,Udaan,headquarters,Udaan (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+8621baab-db32-411e-8a51-e01baaf5c62e,9753dcb6-216c-4c07-8196-7ae7efe49160,Jumbotail,headquarters,Jumbotail (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+2c83ce78-0fae-4079-bba8-748502d67aff,d3a35474-e0ae-47ca-9e2b-fd747299d8ac,Zetwerk,headquarters,Zetwerk (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+c4852985-f44c-42c0-a186-1ac657061277,3a0d73e2-dfd5-4277-9221-e22c9a62dc18,Licious,headquarters,Licious (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+921b322b-0546-47e1-a319-1eedb65fac1a,6fc11139-4e8d-4a3c-b637-f29f504fe193,Wakefit,headquarters,Wakefit (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+d92ae8a3-1031-47d4-8eba-3b1fb0dcef4f,47b716f8-7dd4-437b-befe-d0e341633e8c,Mensa Brands,headquarters,Mensa Brands (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+6a01bdee-c1f2-451f-b621-536199820653,42a5f66d-8776-4e5a-9b5e-225de0de9c70,BlueStone,headquarters,BlueStone (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+7c751b34-9647-48a2-97e3-2ff1ea4a94c1,c44a4382-d78a-4573-94d4-70316d283e86,Acko,headquarters,Acko (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+597d4e13-3f6e-4d91-9cbf-839ee7ac3a52,72dd5e07-cca6-49cc-aea2-b1d32cd584e5,Practo,headquarters,Practo (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+b8d6e53a-15e8-4adb-a462-87503fe0c1f5,ffc5b50a-46ed-4494-a7a8-98bd3e7eed66,HealthifyMe,headquarters,HealthifyMe (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+a5d419ca-f888-489c-9a90-6771375bdf0d,e319e6e0-bf9c-430e-bb28-a6675cfe5c7f,cult.fit,headquarters,cult.fit (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+0ee29231-6ad3-49e0-9de7-66e54c488482,68c14b83-87d8-4407-9a37-6a18deaf8634,Pixxel,headquarters,Pixxel (Bengaluru),,Bengaluru,,Karnataka,,,city_only,pending_verification,
+355ca205-79a3-4c4d-9ae2-9b1b19fecfb2,2da9de80-05a3-4cdb-be4d-e9cdc01d3be5,CaratLane,headquarters,CaratLane (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+a5bcd392-c4f6-4afa-876b-32004e13f200,c8a6317f-406b-45d5-925a-a1d1a1e1ce7e,Samunnati,headquarters,Samunnati (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+6b290061-4f40-435f-814e-97637bcf05f9,7e92ee57-1c4b-45c6-826e-85827f979ac0,WayCool,headquarters,WayCool (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+50acaa92-9788-4630-ad6c-19ae8a71dcb9,a81ddf62-8fb3-446e-8d91-e92c3da7e2f4,Yubi,headquarters,Yubi (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+fdfb426a-e15f-4b7d-8b63-78a9cc788aef,5c38c7ca-319c-4160-8bb0-66f4bf713467,M2P Fintech,headquarters,M2P Fintech (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+129c4094-d2be-421f-9aa3-1ea30cd936f4,a45870a0-3fad-46c3-957b-24fe25a1b9f2,BankBazaar,headquarters,BankBazaar (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+687ded74-6fda-40a9-83c0-c3e6ad03b1ae,1db0fc2d-e2b3-452d-87c7-6706c410ab4a,Netmeds,headquarters,Netmeds (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+75c894d2-a75d-4075-9fe4-0be5f159cbde,cd3baf15-ab94-442e-ab4e-c835dadfe715,Shopo,headquarters,Shopo (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+75ed48ca-426d-498b-9a0f-172a07f837c4,d3edc542-c44d-466c-936a-adfd6e4362b0,Veranda Learning,headquarters,Veranda Learning (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+f5e575df-65cf-419b-8ba3-96c4b283f6bf,4fd48843-7ca6-47a6-ae75-bf0ef129ccd7,Agnikul Cosmos,headquarters,Agnikul Cosmos (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+10012823-b42c-4845-9ed9-a1cd67e9b9ef,6e93b54d-feb1-4d6a-97d5-7a1cc6152844,Urbanrise Tambaram,headquarters,Urbanrise Tambaram (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+753e8221-6662-419d-bfef-c95af2182ed8,78efbb75-c84b-4e04-81d8-f8093bd57361,Mad Street Den,headquarters,Mad Street Den (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+ec156ca2-0c1d-4940-9ddd-bccaee5d924d,94afdb7a-3947-4445-88fd-fd922c187823,Kaleidofin,headquarters,Kaleidofin (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+f9b9abe7-7111-4632-93ff-dde4a1fb002b,5d5096f5-d429-4a65-9d1c-2727562e2be8,Wiz Freight,headquarters,Wiz Freight (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+a405870b-ed58-4cdf-9bab-c7012ed46430,47b8834e-9db4-47ea-9119-6ed379821002,Asirvad Microfinance,headquarters,Asirvad Microfinance (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+a2176980-c8c3-4faa-9f19-8e877bc8eae9,d5a5fba9-7c20-4212-984c-08d8c1eba5cc,Dreamteam,headquarters,Dreamteam (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+979eac07-527f-4d43-848a-ece2096d7d1f,9257a9a8-7d08-497a-9af8-1219b1ca2d83,Disprz,headquarters,Disprz (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+18468d46-a76a-42bd-bd8c-147400e664cf,d8067ffa-662a-40af-aada-f344d62713a6,Digifin,headquarters,Digifin (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+a376c31b-32e1-4185-8d14-75469daa8c04,9ccbd838-ebda-40ec-8efe-7de3f986b5f5,KaarTech,headquarters,KaarTech (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+ceb7b486-d30d-451e-b0c1-90658cc9d9a5,01b88b6d-e265-461e-ae23-4ff0343d033b,Sulekha.com,headquarters,Sulekha.com (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+6060cd1b-e9f4-4b55-b9eb-f827acc006f2,9debc183-829f-4cec-b559-cc0c565649b2,Detect Technologies,headquarters,Detect Technologies (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+bf29042f-339c-4889-bad4-e3eddbbdcae1,cfe1cfad-6ee9-4d77-a477-c08eff9fcdb1,LifeCell International,headquarters,LifeCell International (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+c6c68db1-8e31-4a92-8120-2a6b95c84068,81fe8ea0-4772-463e-8cea-e84ff2eb836e,Zoho,headquarters,Zoho (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+60b7b61f-289f-4e29-b793-338207aa82ca,07ea7c47-3d3e-4c0b-b1f6-38c9c185876b,Kissflow,headquarters,Kissflow (Chennai),,Chennai,,Tamil Nadu,,,city_only,pending_verification,
+39c794d6-5672-4ea6-8fe8-b118d75066f4,e8dca6e6-53a7-44d5-8ce3-338555e17569,Zomato (Eternal),headquarters,Zomato (Eternal) (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+de37c84c-029e-415e-b6d6-b2c2ba36a867,9586512c-bed1-4cc7-ba06-dc8711a1348c,Blinkit,headquarters,Blinkit (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+18199d49-557c-4fe9-aed3-04d394292398,d61a91e0-88b1-4ba0-9084-33e712ffd4e8,Paytm (One97 Communications),headquarters,Paytm (One97 Communications) (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+7340e0cd-5bd6-4fb0-9b30-03b7cc5e216a,32fbfcb1-c0b7-428b-9ebd-faf1e3787f00,PolicyBazaar (PB Fintech),headquarters,PolicyBazaar (PB Fintech) (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+3b759b9d-1754-465a-bb0b-246dc6021b54,4c832f19-8fd7-45d4-a286-376d05938de2,OYO,headquarters,OYO (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+0b6e2b98-31cf-4a5b-8564-dd17f500fa9f,4946b603-d090-4145-895f-e66aa3aa545e,Ixigo,headquarters,Ixigo (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+e6a8f008-9604-4363-9cf5-7617297204bb,d68236de-6d44-43c2-bf12-99cb4fbda39b,MakeMyTrip,headquarters,MakeMyTrip (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+1ded0397-89eb-4541-b470-0609ccedb556,ca2c4681-f6bb-4232-8a29-e3aed5622a85,EaseMyTrip,headquarters,EaseMyTrip (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+cf5f4404-3067-48e3-9e06-feb9aeb4d2e9,4cd81067-6c47-4da6-80a7-cf1d767f2cc9,Yatra Online,headquarters,Yatra Online (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+3e421562-ca13-4838-8b49-289609b0bfa5,b3de52b3-8c90-4f05-a9c1-e3255486bc08,Delhivery,headquarters,Delhivery (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+5e57e8b7-2652-4dde-8a00-164c3db88771,49b3b724-571e-46c1-a525-c982eedc4ef2,Ecom Express,headquarters,Ecom Express (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+82c2aca0-43b8-4af3-94b5-4c18315437b0,4e546780-7f4c-43c9-b24e-14c68124ac86,Shiprocket,headquarters,Shiprocket (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+54d719ae-987a-46b9-a915-37db729034ef,06a0dfd7-e752-4132-a2e5-8c82023a73bd,Rivigo,headquarters,Rivigo (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+f8e727bb-3ad1-4269-981b-6251dca0e50e,9b9d4fbb-995e-4003-a065-7e0e990a89d9,CARS24,headquarters,CARS24 (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+b124d264-57a4-4f92-850e-a0e31f57a3b7,85a7d4b0-3b62-4da3-85f8-c468d609c93f,Spinny,headquarters,Spinny (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+619f8685-85c9-407f-a8d4-493b8a021c55,7a787bc9-a871-4f3f-9774-b1f857e9110f,Droom,headquarters,Droom (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+1a33f1d1-ebcb-4298-93ec-2b90dcd7d362,910be5e1-cd47-4c9d-8730-29de0adcf6da,Pristyn Care,headquarters,Pristyn Care (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+03233a01-6b7c-4615-8ab1-04b2368c79cc,92e2fc4d-529c-45ae-86cc-be1c6bc9eceb,HealthKart,headquarters,HealthKart (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+7101482a-fe95-4a71-8b9e-3dd0c5a7a6f9,20cc3db1-df32-4a18-9316-e97d3db01a25,Snapdeal,headquarters,Snapdeal (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+7c553b27-9f5e-4ba6-9cfa-6275bfbfc478,3f2976a7-f023-4bb4-ae53-266c65c59b80,ShopClues,headquarters,ShopClues (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+cb2b50bc-9264-4ad2-a253-06ada659a08a,55cddea1-176a-4caa-bdf4-7df646c8856a,Honasa Consumer (Mamaearth),headquarters,Honasa Consumer (Mamaearth) (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+411f649f-2424-45d2-895b-b0a23b206e75,7cd1e4b8-5088-4b6d-af23-63ec8592fcbc,boAt (Imagine Marketing),headquarters,boAt (Imagine Marketing) (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+6f20e928-8a49-488a-ab25-3447b8ff0f56,6bd4e19d-2297-4f96-afb0-d4bc4aa18dd9,Chaayos,headquarters,Chaayos (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+dd19dd74-775e-4cc0-ae44-3889d50c18c4,7c0e7036-534a-4f95-ac3f-015a8eab0711,Country Delight,headquarters,Country Delight (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+ea7680da-5840-40b0-a3b7-e88c80822223,4aac816f-6d11-4b49-90b9-fa06f9e3f60e,Fashinza,headquarters,Fashinza (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+6060cafd-c821-482a-8fb6-9ec9dc0fbd64,d7215675-ea13-49cd-915f-2294b5e64ec5,Awfis,headquarters,Awfis (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+4e04ec4d-a37e-462c-b63e-34059dd58314,b63b021e-3c0b-4d79-bb6f-c7740608d799,MobiKwik,headquarters,MobiKwik (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+b60fafdc-5aa9-47ff-ba0e-a1c6ff444ea6,30126190-b68c-4743-a514-04acc306072b,OfBusiness,headquarters,OfBusiness (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+cffebc88-4c63-4bf0-9603-d17090e9755b,d3ead0f8-e68e-4735-8101-f30a0ec3e632,Moglix,headquarters,Moglix (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+eea4cdaf-3a71-4cba-8085-23ba749ff3d9,6718277c-0819-432d-9f33-1a87320847c9,Info Edge (Naukri),headquarters,Info Edge (Naukri) (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+a70cf0b6-ce7b-425d-ab76-37867ad001ac,bf49b9de-cdf2-436e-b88c-28632384eb35,IndiaMART,headquarters,IndiaMART (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+a4d29991-5f6d-4ab0-8589-1377e9fe3701,c5489391-99b2-474f-a8af-56754c06f76e,MapmyIndia (CE Info Systems),headquarters,MapmyIndia (CE Info Systems) (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+3f8441c5-d4c2-40c4-96fc-1142b49eee63,81f8f9fb-9c69-45dc-b6ab-e80c657fc6af,RateGain,headquarters,RateGain (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+8e7c2fcf-ccc0-4d79-ba01-7854fc483b65,3553799b-2b8a-4ae5-88f6-5945577f76ca,PhysicsWallah,headquarters,PhysicsWallah (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+fadb98ce-3baa-4497-aa0d-9cc80d4885c2,5f2ccc16-7e39-4ea1-ad41-d44b8beb0206,Classplus,headquarters,Classplus (Noida),,Noida,,Uttar Pradesh,,,city_only,pending_verification,
+7e8c61bc-57d8-4c2b-9927-8415c975da25,7362cd4c-4ff6-4291-9342-6a36a9f78508,BluSmart,headquarters,BluSmart (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+c67b4128-9dbc-47f3-9c99-f1b567df9045,410f9be2-6466-44d9-b6ca-8de3994de886,Battery Smart,headquarters,Battery Smart (Delhi),,Delhi,,Delhi,,,city_only,pending_verification,
+f508f29e-ba2c-4140-8ec4-704b04caeb19,e1f3b45b-957e-4e97-b773-9e548681f7d0,WinZO,headquarters,WinZO (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+71455dca-88ce-4b57-8b7a-0ca02b3bb62d,008d15b8-970c-428d-86f2-18cf2a73dcf6,Zupee,headquarters,Zupee (Gurugram),,Gurugram,,Haryana,,,city_only,pending_verification,
+cb9297ca-92fb-48fd-80b8-47f59f5becb3,bc33fd5b-0f8b-4556-a141-597742b2715d,Blaize,headquarters,Blaize (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+c5237a47-dfde-4dd9-9133-513cbd8b39a6,6f73caf9-307e-4889-982c-143dcd11fad3,Smartron,headquarters,Smartron (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+4827b029-40e7-4a9b-9a91-418773fa020a,9cb1e20d-16e6-449a-bbd1-b6db42ac5635,Vivifi India,headquarters,Vivifi India (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+adc135b6-7125-4096-9e52-664ddeadb366,f9fa7c53-0210-4957-b2e7-52e621146712,StanPlus,headquarters,StanPlus (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+dce333ca-732a-40e3-9427-93a3ad0bcf4d,0a362ced-27eb-49e3-ba09-4918fb715d7c,Omega Hospitals,headquarters,Omega Hospitals (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+d0b08541-ab8f-4b5e-b93c-300fc8283067,6607db15-0c17-496d-b98a-2520d327a2ec,GMW,headquarters,GMW (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+4c6abb25-2841-469a-98e1-03f743baf3c3,6e3438d1-fd8f-4dee-9c33-67a16724d00a,Gati KWE,headquarters,Gati KWE (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+c54fe6a4-8f8c-48fc-948e-6e66d3d7ff62,b526625d-9f31-448f-b221-7a10172ebd7f,CallHealth,headquarters,CallHealth (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+3cc514fa-8b3e-4066-8429-a9f63a01aed9,627206de-dc70-4fa5-b3b9-b54ee020c809,Raghu Vamsi Aerospace Group,headquarters,Raghu Vamsi Aerospace Group (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+12f70717-abf0-49ef-b93f-e80d0bbb3dd2,06381fc4-e1b0-4131-b6f4-4ced70c94988,Leap India Food & Logistics,headquarters,Leap India Food & Logistics (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+b007a4e8-29ed-41b7-9271-e2d10cd348a9,a88b1339-4c79-4946-a291-50118ca91499,Lemurian Labs,headquarters,Lemurian Labs (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+2c22391b-3f99-4243-8ded-f9933720ec72,c6d8fe88-8bed-4676-a139-71dc52a8fef3,Neovantage Innovation Parks,headquarters,Neovantage Innovation Parks (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+f3c048b2-c017-4fcc-8843-29671e67b9f9,73539861-4fde-42b2-b797-7e6bea4136c1,Dhruva Space,headquarters,Dhruva Space (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+07bdc62a-a91b-4551-8e98-371cf4c42aea,ec4bee0e-9af3-416c-9b40-69d75f56b9cc,Pure EV,headquarters,Pure EV (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+3ff2870d-f6d8-48a9-aef1-3f97a5e8f3e4,cb1d8989-4523-46c5-a2e6-1c8c1d05bc54,RED.Health,headquarters,RED.Health (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+15ccda86-377a-49a7-b2fc-66ac34713319,e2ba515b-1534-48a2-948a-73fdd362b163,UrbanKisaan,headquarters,UrbanKisaan (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+045e706d-08a1-492f-be1d-e67a5209a301,f8c2ce6d-f1ad-4681-88bb-bbc0b9490b63,Donatekart,headquarters,Donatekart (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+f2f0a5e2-349d-4009-95b3-51f55baf0218,899eeb46-6d63-4fe9-ae49-7d5d57fa6ae7,Liquidnitro Games,headquarters,Liquidnitro Games (Hyderabad),,Hyderabad,,Telangana,,,city_only,pending_verification,
+8c8d48da-a7c6-44d5-8c4d-fc04d651784b,043d4a82-be71-4431-926d-fac2c71aeb2d,Nykaa (FSN E-Commerce),headquarters,Nykaa (FSN E-Commerce) (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+f8de3ef3-1207-4cee-80a1-335be0df017a,473b2bb5-dae2-4480-9b58-68cd68392dd3,Dream11 (Dream Sports),headquarters,Dream11 (Dream Sports) (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+b40d7553-2d5d-4eba-9ffe-e1d6bf1d32db,89334c4f-143c-418d-918f-6a50ecd56eec,PharmEasy,headquarters,PharmEasy (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+a6eb90e6-2f56-4ed4-a686-e78285491f7c,05b6855e-7bf8-425a-a28a-c70ab30f0e20,Eruditus,headquarters,Eruditus (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+b44a7bc2-f6b8-47e5-94ef-aa1e9886c6da,22fadf07-6272-4939-91fa-3e315ea90b99,Rebel Foods,headquarters,Rebel Foods (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+0bb3d4b1-2aa0-4368-88e8-2cf47a78ce84,9d1591e6-ce91-400e-b065-033613cc7cca,SUGAR Cosmetics,headquarters,SUGAR Cosmetics (Mumbai),,Mumbai,,Maharashtra,,,city_only,pending_verification,
+57dca7cd-5ad4-42af-bd3c-b942664b859f,258d113c-0a70-4a7e-80f8-555485dce858,FirstCry (Brainbees),headquarters,FirstCry (Brainbees) (Pune),,Pune,,Maharashtra,,,city_only,pending_verification,
+f27f9eab-e0d5-4de0-a4f7-2711d2437350,e26a2647-8421-4fb2-82f7-8e3ecb93e6a7,Entri,headquarters,Entri (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+48a77a6e-5540-4f14-bec4-074cc4939d2c,70ab54a7-a7cc-4d6d-a901-368654c2ac46,Intergrow,headquarters,Intergrow (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+866ab4e1-d426-41a1-a154-a477c162a94d,c7801ce7-d598-41fe-8c3b-93844a3b52e0,EyeROV,headquarters,EyeROV (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+354ed2c0-81fa-4a75-85a3-a792e136dd89,7f31b0a9-56f9-480a-a03b-396f0df98716,Chillr,headquarters,Chillr (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+4960e51e-f598-450d-affd-8d3780808df6,1ca329ef-6ea8-4a26-b26d-861282960825,Eight Times Eight,headquarters,Eight Times Eight (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+0b414c57-ac4d-4bfc-96ba-3869e93fddbf,1f4040ae-24a1-41fe-90ed-8db444b6ee12,Growcoms,headquarters,Growcoms (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+2e0685f4-9fe9-4484-b0ed-4e73be4fd8bf,c87a29b8-6014-4296-9784-34f6094cff3e,BuildNext,headquarters,BuildNext (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+a530f0ea-087d-4a67-a5cb-0b13e3fa3568,fc175b68-60c5-4b8b-b283-84a0e02a1b53,mobME Solutions,headquarters,mobME Solutions (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+b005e308-cbb6-40a3-ba87-d8f7f175d57c,783888fc-0655-47b5-b8ca-f3f7817ec3f0,Bumberry,headquarters,Bumberry (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+8a701e1f-3d41-4fdd-938c-4389225bfc91,3e469f0c-11d7-428f-a64b-00a3834694f4,Mykare Health,headquarters,Mykare Health (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+2805cf43-5c8f-4dc1-9d52-40fa6ab0f078,8dce4991-dd04-4cca-b2dd-ed9d09441f50,Ikin Global,headquarters,Ikin Global (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+2d8c283b-ac83-4d3a-9efc-a6a9dbfba388,3e6d102c-f21d-4c10-90f8-55d38889ca1f,BestDoc,headquarters,BestDoc (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+975a4d30-61a8-48a7-a272-5de5f1e0bdba,b29ea0b0-a8b2-4a17-bc4b-49026a3f101f,Haeal,headquarters,Haeal (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+b95fc96b-d927-4e0b-b2b4-20550be90a38,d9ceed26-e033-4c83-8043-5ec7679e4a93,Farmers Fresh Zone,headquarters,Farmers Fresh Zone (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+83bd0646-0025-47a8-bbc5-ca50c38669b5,b655c451-2b40-4feb-b721-ee140abf895f,Astrek Innovations,headquarters,Astrek Innovations (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+224ff64d-6376-4076-ab4b-3f97a239e338,3cab329b-5197-489d-a325-29932d6eb7bb,ShipNext,headquarters,ShipNext (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+4bad2b5a-b47f-47c5-9bdc-68afc72796a3,887a0a02-14d5-43a6-be14-28df39ad2ed4,iHub Robotics,headquarters,iHub Robotics (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+bfe3798e-cd65-4e58-aacd-62cce7a61981,efcca306-284e-4ad8-8d9b-395bdaeafd9e,Difinity Digital,headquarters,Difinity Digital (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+3d96d7bc-6797-4530-862e-1112da455571,693d4ca8-f882-497c-9e57-eb0a12e4d1bf,Zappyhire,headquarters,Zappyhire (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+115ad243-9878-4152-88b3-c79466a8d0a2,8d2f3e6d-f6ce-4221-be75-a1f9ccc0d575,NumberOne Academy,headquarters,NumberOne Academy (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+401c9a75-45f9-4943-b4cc-5f8a23dcb241,ca5e6069-e72c-4553-972f-f1762d889238,Is Going Online,headquarters,Is Going Online (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+331b757f-a9be-4b1a-b395-47932bd92f68,2195c229-4e0d-4e28-a533-829858f5d0ed,PLiNG,headquarters,PLiNG (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+e9112dbe-59e8-4b4f-8cca-aa605f4e04ec,11f4c0e1-e6f3-48ba-9dd9-2383f0eeac48,SectorQube,headquarters,SectorQube (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+0e36abc1-8fc6-4532-bc7f-6fa47dde708f,7f99efd4-4b54-4b99-a67c-ceb074b7a190,Edurupt,headquarters,Edurupt (Kochi),,Kochi,,Kerala,,,city_only,pending_verification,
+41de83e0-d4cd-4fb4-94c8-a3977be31344,969403bf-a57a-4c44-b950-cd4b82fd68c1,"Toffee Ride (learning app, classes I-IV)",headquarters,"Toffee Ride (learning app, classes I-IV) (Kochi)",,Kochi,,Kerala,,,city_only,pending_verification,
+23f3abbe-0635-44db-936b-6a9fe63b92bb,430eaebc-c874-4e03-be45-6660467b5f90,Genrobotics,headquarters,Genrobotics (Thiruvananthapuram),,Thiruvananthapuram,,Kerala,,,city_only,pending_verification,
+514d5fd3-43dc-4dac-bdac-18b8ae8d837e,119844a0-0f34-443d-9fa6-e892429c936f,IBS Software,headquarters,IBS Software (Thiruvananthapuram),,Thiruvananthapuram,,Kerala,,,city_only,pending_verification,
+5121f356-bdce-4618-b2a1-4c7b43637cd3,38690654-978e-4efa-b301-b3ae7cc2bddf,Fopple Technologies,headquarters,Fopple Technologies Headquarters,,,,Andhra Pradesh,,,address_unavailable,pending_verification,
+49f9a658-045a-4573-9adf-1d246a42d8f2,4080577e-f698-4f30-833d-0f0c41261b37,Dronamaps,headquarters,Dronamaps Headquarters,,,,Andhra Pradesh,,,address_unavailable,pending_verification,
+8fc78017-6b22-42d8-945d-b6407e22db27,aec81abc-c427-40c4-afca-31e65f020a7a,Saif Seas,headquarters,Saif Seas Headquarters,,,,Andhra Pradesh,,,address_unavailable,pending_verification,
+2c332f9e-39d7-4e78-8877-2166d83fce08,94a096ce-b81b-4eb0-82c7-4b7da0090905,Botclub,headquarters,Botclub Headquarters,,,,Andhra Pradesh,,,address_unavailable,pending_verification,
+55910883-c49a-448e-8d7b-f3731deac1ea,4458268d-c28c-4022-a377-1ce1b482460f,CareStack,headquarters,CareStack Headquarters,,,,Kerala,,,address_unavailable,pending_verification,
+e88c5530-ef9d-4e3d-a0eb-a86dcbc91c6d,681c675c-4407-4f9c-aca8-2b74124dd6de,Open (Open Financial),headquarters,Open (Open Financial) Headquarters,,,,Kerala,,,address_unavailable,pending_verification,
+e5cf2d12-54a3-46db-89e5-f65665933426,571a1856-32d3-4bf6-a4f3-ee4d7c3e2aa1,SurveySparrow,headquarters,SurveySparrow Headquarters,,,,Kerala,,,address_unavailable,pending_verification,
