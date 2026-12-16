@@ -4,6 +4,7 @@ import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import Link from 'next/link'
 import CompanyCard from '@/components/companies/CompanyCard'
+import CompanyLogo from '@/components/companies/CompanyLogo'
 import EmptyState from '@/components/ui/EmptyState'
 import { CompanyService } from '@/services/company-service'
 import { JobService } from '@/services/job-service'
@@ -25,20 +26,20 @@ function availabilityBadge(status?: string, activeCount = 0) {
   const s = (status || (activeCount > 0 ? 'AVAILABLE' : 'VERIFICATION REQUIRED')).toUpperCase()
   if (s === 'AVAILABLE') {
     return (
-      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 whitespace-nowrap">
         Available ({activeCount})
       </span>
     )
   }
   if (s === 'NOT AVAILABLE') {
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-secondary text-muted border border-subtle">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-secondary text-muted border border-subtle whitespace-nowrap">
         Not Available
       </span>
     )
   }
   return (
-    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20">
+    <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 whitespace-nowrap">
       Check Status
     </span>
   )
@@ -59,6 +60,8 @@ function CompaniesContent() {
   const [selectedAvailability, setSelectedAvailability] = useState('')
   const [hasActiveJobs, setHasActiveJobs] = useState(false)
   const [viewMode, setViewMode] = useState<'table' | 'cards'>('table')
+  const [page, setPage] = useState(1)
+  const [totalPages, setTotalPages] = useState(1)
 
   const [companies, setCompanies] = useState<CompanyListItem[]>([])
   const [industries, setIndustries] = useState<IndustryCount[]>([])
@@ -83,6 +86,10 @@ function CompaniesContent() {
   }, [])
 
   useEffect(() => {
+    setPage(1)
+  }, [q, selectedIndustry, selectedState, selectedCity, selectedStage, selectedVerification, selectedAvailability, hasActiveJobs])
+
+  useEffect(() => {
     async function loadCompanies() {
       setLoading(true)
       try {
@@ -95,10 +102,12 @@ function CompaniesContent() {
           verification_status: selectedVerification || undefined,
           job_availability: selectedAvailability || undefined,
           has_active_jobs: hasActiveJobs ? true : undefined,
-          limit: 100,
+          page,
+          limit: 50,
         })
         setCompanies(res.items)
         setTotal(res.pagination.total)
+        setTotalPages(res.pagination.totalPages || 1)
       } catch (err) {
         console.error('Failed to load companies:', err)
       } finally {
@@ -110,7 +119,7 @@ function CompaniesContent() {
       loadCompanies()
     }, 150)
     return () => clearTimeout(timer)
-  }, [q, selectedIndustry, selectedState, selectedCity, selectedStage, selectedVerification, selectedAvailability, hasActiveJobs])
+  }, [q, selectedIndustry, selectedState, selectedCity, selectedStage, selectedVerification, selectedAvailability, hasActiveJobs, page])
 
   const resetFilters = () => {
     setQ('')
@@ -129,7 +138,7 @@ function CompaniesContent() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -283,10 +292,10 @@ function CompaniesContent() {
             <button
               type="button"
               onClick={() => setHasActiveJobs(!hasActiveJobs)}
-              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer ${
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold flex items-center gap-1 transition-colors cursor-pointer border ${
                 hasActiveJobs
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25'
+                  ? 'bg-emerald-600 text-white border-emerald-600'
+                  : 'bg-background text-muted border-subtle hover:text-main hover:bg-secondary'
               }`}
             >
               <Briefcase className="w-3 h-3" />
@@ -332,16 +341,16 @@ function CompaniesContent() {
                   <tr key={c.id} className="hover:bg-secondary/30 transition-colors">
                     <td className="py-3 px-4">
                       <Link href={`/companies/${c.slug}`} className="flex items-center gap-2.5 group">
-                        {c.logo_url ? (
-                          <img src={c.logo_url} alt={c.name} className="w-8 h-8 rounded-lg object-cover border border-subtle flex-shrink-0" />
-                        ) : (
-                          <div className="w-8 h-8 rounded-lg bg-[#4F46E5]/10 text-[#4F46E5] font-bold flex items-center justify-center flex-shrink-0">
-                            {c.name.charAt(0).toUpperCase()}
-                          </div>
-                        )}
-                        <div>
-                          <span className="font-bold text-main group-hover:text-[#4F46E5] block">{c.name}</span>
-                          {c.company_stage && <span className="text-[10px] text-muted">{c.company_stage}</span>}
+                        <CompanyLogo
+                          name={c.name}
+                          logoUrl={c.logo_url}
+                          websiteUrl={c.website_url}
+                          accentColor={c.brand_primary_color || '#4F46E5'}
+                          sizeClass="w-8 h-8"
+                        />
+                        <div className="min-w-0">
+                          <span className="font-bold text-main group-hover:text-[#4F46E5] block truncate">{c.name}</span>
+                          {c.company_stage && <span className="text-[10px] text-muted block truncate max-w-[220px]">{c.company_stage}</span>}
                         </div>
                       </Link>
                     </td>
@@ -351,50 +360,45 @@ function CompaniesContent() {
                     <td className="py-3 px-4 text-main">{sector}</td>
                     <td className="py-3 px-4">
                       {c.verification_status === 'verified' ? (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
                           Verified
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 whitespace-nowrap">
                           Verification Required
                         </span>
                       )}
                     </td>
                     <td className="py-3 px-4">{availabilityBadge(c.job_availability, c.active_jobs_count)}</td>
                     <td className="py-3 px-4 text-right">
-                      <div className="inline-flex items-center gap-2">
-                        {avail === 'AVAILABLE' ? (
+                      <div className="inline-flex items-center justify-end gap-1.5">
+                        {avail === 'AVAILABLE' || c.active_jobs_count > 0 ? (
                           <Link
                             href={`/companies/${c.slug}#jobs`}
-                            className="px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[11px] font-semibold"
+                            className="px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[11px] font-semibold whitespace-nowrap transition-colors"
                           >
                             View Jobs
-                          </Link>
-                        ) : avail === 'NOT AVAILABLE' ? (
-                          <Link
-                            href={`/companies/${c.slug}`}
-                            className="px-3 py-1.5 rounded-lg border border-subtle bg-background hover:bg-secondary text-main text-[11px] font-semibold"
-                          >
-                            View Company
                           </Link>
                         ) : (
                           <Link
                             href={`/companies/${c.slug}`}
-                            className="px-3 py-1.5 rounded-lg border border-amber-500/30 text-amber-700 dark:text-amber-400 text-[11px] font-semibold"
+                            className="px-3 py-1.5 rounded-lg border border-subtle bg-background hover:bg-secondary text-main text-[11px] font-semibold whitespace-nowrap transition-colors"
                           >
-                            Verify
+                            View Company
                           </Link>
                         )}
-                        {c.careers_url && (
+                        {c.careers_url ? (
                           <a
                             href={c.careers_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="p-1.5 rounded-lg text-muted hover:text-main"
+                            className="p-1.5 rounded-lg text-muted hover:text-main hover:bg-secondary transition-colors"
                             title="Official Careers Portal"
                           >
                             <ExternalLink className="w-3.5 h-3.5" />
                           </a>
+                        ) : (
+                          <span className="w-[26px] inline-block" aria-hidden="true" />
                         )}
                       </div>
                     </td>
@@ -409,6 +413,32 @@ function CompaniesContent() {
           {companies.map(company => (
             <CompanyCard key={company.id} company={company} />
           ))}
+        </div>
+      )}
+
+      {!loading && totalPages > 1 && (
+        <div className="mt-6 flex items-center justify-between text-xs text-muted">
+          <span>
+            Page {page} of {totalPages} ({total} startups)
+          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={page <= 1}
+              onClick={() => setPage(p => Math.max(1, p - 1))}
+              className="px-3 py-1.5 rounded-lg border border-subtle bg-surface text-main font-medium disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-secondary"
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={page >= totalPages}
+              onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+              className="px-3 py-1.5 rounded-lg border border-subtle bg-surface text-main font-medium disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed hover:bg-secondary"
+            >
+              Next
+            </button>
+          </div>
         </div>
       )}
     </div>
