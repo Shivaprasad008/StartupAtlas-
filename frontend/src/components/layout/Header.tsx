@@ -10,7 +10,7 @@ import {
   Building2,
   Home,
   Briefcase,
-  Sparkles,
+  MessageSquare,
   Target,
   FileUser,
   ClipboardList,
@@ -29,7 +29,7 @@ import {
 const NAV_LINKS = [
   { href: '/', label: 'Overview', icon: Home },
   { href: '/jobs', label: 'Find Jobs', icon: Briefcase },
-  { href: '/ai-agent', label: 'AI Agent', icon: Sparkles },
+  { href: '/ai-agent', label: 'AI Agent', icon: MessageSquare },
   { href: '/ai-agent/recommendations', label: 'Matches', icon: Target },
   { href: '/dashboard/resume', label: 'Resume', icon: FileUser },
   { href: '/dashboard/applications', label: 'Applications', icon: ClipboardList },

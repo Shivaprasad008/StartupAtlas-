@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ShieldCheck, Sparkles, Compass, Share2, Globe } from 'lucide-react'
+import { ShieldCheck, FileText, Compass, Share2, Globe } from 'lucide-react'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -51,7 +51,7 @@ export default function Footer() {
         {/* Company & Legal */}
         <div>
           <h4 className="text-main font-bold text-xs tracking-wider uppercase mb-3.5 flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-purple-500" />
+            <FileText className="w-3.5 h-3.5 text-[#4F46E5]" />
             <span>Company &amp; Legal</span>
           </h4>
           <ul className="space-y-2 text-xs">

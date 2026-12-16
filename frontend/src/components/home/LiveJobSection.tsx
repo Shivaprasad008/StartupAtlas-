@@ -11,7 +11,7 @@ import {
   ArrowRight,
   ExternalLink,
   Calendar,
-  Sparkles,
+  GraduationCap,
 } from 'lucide-react'
 
 const QUICK_FILTERS = [
@@ -232,7 +232,7 @@ export default function LiveJobSection() {
                     </span>
                     {job.fresher_eligible && (
                       <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-semibold">
-                        <Sparkles className="w-3 h-3" /> Fresher-friendly
+                        <GraduationCap className="w-3 h-3" /> Fresher-friendly
                       </span>
                     )}
                   </div>

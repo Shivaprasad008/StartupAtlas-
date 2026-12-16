@@ -69,7 +69,7 @@ function LoginContent() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-3xl overflow-hidden glass-panel border border-subtle shadow-2xl min-h-[580px]">
+      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden glass-panel border border-subtle shadow-sm min-h-[580px]">
         {/* LEFT COLUMN: SIGN IN FORM */}
         <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-surface z-10">
           <div>

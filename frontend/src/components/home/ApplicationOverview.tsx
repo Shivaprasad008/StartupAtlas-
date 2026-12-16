@@ -39,7 +39,7 @@ export default function ApplicationOverview() {
   }))
 
   return (
-    <section className="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 shadow-sm space-y-5">
+    <section className="rounded-xl bg-surface border border-subtle p-6 sm:p-8 shadow-xs space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">

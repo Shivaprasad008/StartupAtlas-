@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { AuthService } from '@/services/auth-service'
 import { AIService } from '@/services/ai-service'
 import { JobRecommendationItem } from '@/types'
-import { Target, Sparkles, ArrowRight, CheckCircle2, MapPin } from 'lucide-react'
+import { Target, MessageSquare, ArrowRight, CheckCircle2, MapPin } from 'lucide-react'
 
 export default function RecommendedJobsSection() {
   const [items, setItems] = useState<JobRecommendationItem[]>([])
@@ -26,7 +26,7 @@ export default function RecommendedJobsSection() {
   }, [])
 
   return (
-    <section className="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 shadow-sm space-y-5">
+    <section className="rounded-xl bg-surface border border-subtle p-6 sm:p-8 shadow-xs space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
@@ -45,8 +45,8 @@ export default function RecommendedJobsSection() {
           href="/ai-agent"
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors self-start sm:self-auto"
         >
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Open AI Career Agent</span>
+          <MessageSquare className="w-3.5 h-3.5" />
+          <span>Open Career Assistant</span>
         </Link>
       </div>
 

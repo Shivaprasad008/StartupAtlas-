@@ -51,7 +51,7 @@ function ResetPasswordContent() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full glass-panel p-8 rounded-3xl border border-subtle shadow-2xl">
+      <div className="max-w-md w-full glass-panel p-8 rounded-xl border border-subtle shadow-sm">
         <h2 className="text-2xl font-extrabold text-main tracking-tight">
           Create New Password
         </h2>

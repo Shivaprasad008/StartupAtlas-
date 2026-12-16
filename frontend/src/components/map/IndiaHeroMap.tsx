@@ -202,7 +202,7 @@ export default function IndiaHeroMap({
 
   return (
     <div
-      className={`rounded-3xl border border-subtle bg-surface shadow-lg overflow-hidden select-none ${className}`}
+      className={`rounded-xl border border-subtle bg-surface shadow-sm overflow-hidden select-none ${className}`}
     >
       {/* 1. Dashboard Header */}
       <div className="px-4 sm:px-5 py-3 bg-white dark:bg-surface border-b border-subtle flex flex-wrap items-center justify-between gap-3">
@@ -318,7 +318,7 @@ export default function IndiaHeroMap({
           {/* Centre: Interactive India SVG Map */}
           <div className="lg:col-span-6 relative flex flex-col items-center justify-center">
             {/* Zoom Controls */}
-            <div className="absolute top-1 left-1 z-20 flex items-center gap-1 bg-white/10 backdrop-blur-md border border-white/15 rounded-xl p-1">
+            <div className="absolute top-1 left-1 z-20 flex items-center gap-1 bg-slate-900/90 border border-white/15 rounded-lg p-1">
               <button
                 type="button"
                 onClick={() => setZoom(z => Math.min(2.2, +(z + 0.25).toFixed(2)))}
@@ -427,7 +427,7 @@ export default function IndiaHeroMap({
             </div>
 
             {/* Compact City Info Popup */}
-            <div className="w-full max-w-sm rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <div className="w-full max-w-sm rounded-xl bg-slate-900/90 border border-white/15 px-3.5 py-2.5 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-xs font-extrabold text-white truncate">
                   {activeHub.name} <span className="font-normal text-indigo-200">• {activeHub.state}</span>
@@ -448,7 +448,7 @@ export default function IndiaHeroMap({
 
           {/* Right Side: Startup Density Legend */}
           <div className="lg:col-span-3 z-10">
-            <div className="rounded-2xl bg-white/10 backdrop-blur-md border border-white/15 p-3.5 space-y-2.5">
+            <div className="rounded-xl bg-slate-900/90 border border-white/15 p-3.5 space-y-2.5">
               <button
                 type="button"
                 onClick={() => setLegendOpenMobile(!legendOpenMobile)}
