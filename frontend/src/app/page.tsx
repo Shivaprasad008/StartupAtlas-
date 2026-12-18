@@ -19,8 +19,8 @@ export default function HomePage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16 pb-12">
-      {/* Section A: Asymmetrical Editorial Hero + Interactive India Startup Atlas */}
-      <HeroSection stats={stats} />
+      {/* Section A: Editorial Hero */}
+      <HeroSection />
 
       {/* Section B: Refined Startup Ecosystem Statistics Strip */}
       <EcosystemStatistics stats={stats} />

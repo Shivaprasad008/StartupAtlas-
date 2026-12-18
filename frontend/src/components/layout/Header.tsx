@@ -14,7 +14,6 @@ import {
   Target,
   FileUser,
   ClipboardList,
-  MapPin,
   Search,
   Bell,
   UserRound,
@@ -34,7 +33,6 @@ const NAV_LINKS = [
   { href: '/dashboard/resume', label: 'Resume', icon: FileUser },
   { href: '/dashboard/applications', label: 'Applications', icon: ClipboardList },
   { href: '/companies', label: 'Companies', icon: Building2 },
-  { href: '/map', label: 'Map', icon: MapPin },
 ]
 
 export default function Header() {

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { ShieldCheck, FileText, Compass, Share2, Globe } from 'lucide-react'
+import { ShieldCheck, FileText, Compass, Share2 } from 'lucide-react'
 
 export default function Footer() {
   const pathname = usePathname()
@@ -44,7 +44,6 @@ export default function Footer() {
             <li><Link href="/jobs" className="hover:text-main transition-colors">Explore Jobs</Link></li>
             <li><Link href="/companies" className="hover:text-main transition-colors">Explore Startups</Link></li>
             <li><Link href="/ai-agent" className="hover:text-main transition-colors">AI Career Agent</Link></li>
-            <li><Link href="/map" className="hover:text-main transition-colors">Startup Map</Link></li>
           </ul>
         </div>
 
@@ -78,15 +77,6 @@ export default function Footer() {
                 <Share2 className="w-3.5 h-3.5 text-indigo-500" />
                 <span>LinkedIn</span>
               </a>
-            </li>
-            <li>
-              <Link
-                href="/map"
-                className="inline-flex items-center gap-2 hover:text-main transition-colors"
-              >
-                <Globe className="w-3.5 h-3.5 text-emerald-500" />
-                <span>All 36 States &amp; UTs Map</span>
-              </Link>
             </li>
           </ul>
         </div>

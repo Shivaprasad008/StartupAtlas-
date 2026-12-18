@@ -3,7 +3,6 @@
 import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import { AuthService } from '@/services/auth-service'
 import { 
   Eye, 
@@ -15,8 +14,6 @@ import {
   CheckCircle2, 
   AlertCircle 
 } from 'lucide-react'
-
-import IndiaHeroMap from '@/components/map/IndiaHeroMap'
 
 function LoginContent() {
   const router = useRouter()
@@ -33,9 +30,6 @@ function LoginContent() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
-  // Animated 3D Globe Login Transition state
-  const [isTransitioning, setIsTransitioning] = useState(false)
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
@@ -48,11 +42,8 @@ function LoginContent() {
     setLoading(true)
 
     try {
-      // Authenticate with real backend API
-      const authRes = await AuthService.login({ email, password, remember_me: rememberMe })
-
-      // Successfully authenticated! Trigger the distinctive 3D globe transition
-      setIsTransitioning(true)
+      await AuthService.login({ email, password, remember_me: rememberMe })
+      router.push(redirectPath)
     } catch (err: any) {
       console.error('Login error:', err)
       setError(err?.message || 'Invalid email or password. Please verify your credentials.')
@@ -60,19 +51,9 @@ function LoginContent() {
     }
   }
 
-  const handleTransitionComplete = () => {
-    router.push(redirectPath)
-  }
-
-  const handleSkipAnimation = () => {
-    router.push(redirectPath)
-  }
-
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden glass-panel border border-subtle shadow-sm min-h-[580px]">
-        {/* LEFT COLUMN: SIGN IN FORM */}
-        <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-surface z-10">
+      <div className="max-w-md w-full rounded-xl glass-panel border border-subtle shadow-sm bg-surface p-8 sm:p-10 flex flex-col justify-between gap-6">
           <div>
             {/* Header Brand */}
             <div className="flex items-center gap-2 mb-8">
@@ -170,15 +151,10 @@ function LoginContent() {
               {/* Sign In Button */}
               <button
                 type="submit"
-                disabled={loading || isTransitioning}
+                disabled={loading}
                 className="btn-primary w-full py-2.5 text-xs font-bold flex items-center justify-center gap-2 shadow-lg shadow-startup-purple/20 cursor-pointer"
               >
                 {loading ? (
-                  <>
-                    <div className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
-                    <span>Verifying Credentials...</span>
-                  </>
-                ) : isTransitioning ? (
                   <>
                     <div className="w-3.5 h-3.5 rounded-full border-2 border-white/30 border-t-white animate-spin" />
                     <span>Signing In...</span>
@@ -200,21 +176,6 @@ function LoginContent() {
               Create an Account
             </Link>
           </div>
-        </div>
-
-        {/* RIGHT COLUMN: INTERACTIVE INDIA MAP */}
-        <div className="lg:col-span-6 bg-surface border-l border-subtle relative flex items-center justify-center overflow-hidden min-h-[350px] lg:min-h-full">
-
-          {/* Interactive India Map Visual */}
-          <IndiaHeroMap
-            interactive={!isTransitioning}
-            triggerTransition={isTransitioning}
-            onTransitionComplete={handleTransitionComplete}
-            onSkip={handleSkipAnimation}
-          />
-
-
-        </div>
       </div>
     </div>
 

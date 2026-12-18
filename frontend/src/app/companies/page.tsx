@@ -14,7 +14,6 @@ import {
   Briefcase,
   RotateCcw,
   CheckCircle2,
-  Compass,
   LayoutGrid,
   Table2,
   ExternalLink,
@@ -179,11 +178,6 @@ function CompaniesContent() {
               <span>Cards</span>
             </button>
           </div>
-
-          <Link href="/map" className="btn-secondary text-xs px-3.5 py-1.5 flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-[#4F46E5]" />
-            <span className="hidden sm:inline">Startup Map</span>
-          </Link>
 
           {hasFilters && (
             <button

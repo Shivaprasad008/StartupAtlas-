@@ -21,8 +21,7 @@ import {
   Calendar, 
   Users, 
   Sparkles,
-  ArrowLeft,
-  Compass
+  ArrowLeft
 } from 'lucide-react'
 
 export default function CompanyProfilePage() {
@@ -369,14 +368,6 @@ export default function CompanyProfilePage() {
                 <ExternalLink className="w-3 h-3 text-dim" />
               </a>
             )}
-
-            <Link
-              href={`/map?area=${encodeURIComponent(company.city || 'Bengaluru')}`}
-              className="btn-primary text-xs w-full justify-center flex items-center gap-1.5 mt-2"
-            >
-              <Compass className="w-3.5 h-3.5" />
-              <span>Explore {company.city || 'Regional'} Startups Map →</span>
-            </Link>
           </div>
 
           {/* Public Recruitment Contacts */}

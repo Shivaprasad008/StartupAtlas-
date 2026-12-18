@@ -312,8 +312,8 @@ function DashboardInner() {
           title="Explore Startup Hubs"
           subtitle="Top Indian tech corridors with confirmed openings directly from official talent pages"
           icon={<MapPin className="w-4 h-4 text-startup-coral" />}
-          actionLabel="View 3D Startup Map"
-          actionHref="/map"
+          actionLabel="Explore Companies"
+          actionHref="/companies"
         />
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">

@@ -3,7 +3,6 @@
 import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import dynamic from 'next/dynamic'
 import { AuthService } from '@/services/auth-service'
 import { 
   User, 
@@ -17,8 +16,6 @@ import {
   Building2, 
   GraduationCap 
 } from 'lucide-react'
-
-import IndiaHeroMap from '@/components/map/IndiaHeroMap'
 
 function RegisterContent() {
   const router = useRouter()
@@ -72,9 +69,7 @@ function RegisterContent() {
 
   return (
     <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-8 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 rounded-xl overflow-hidden glass-panel border border-subtle shadow-sm min-h-[620px]">
-        {/* LEFT COLUMN: REGISTRATION FORM */}
-        <div className="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between bg-surface z-10">
+      <div className="max-w-md w-full rounded-xl glass-panel border border-subtle shadow-sm bg-surface p-8 sm:p-10 flex flex-col justify-between gap-6">
           <div>
             {/* Header Brand */}
             <div className="flex items-center gap-2 mb-6">
@@ -262,12 +257,6 @@ function RegisterContent() {
               Sign In Instead
             </Link>
           </div>
-        </div>
-
-        {/* RIGHT COLUMN: INDIA STARTUP MAP VISUAL */}
-        <div className="lg:col-span-6 bg-surface/50 border-l border-subtle relative flex items-center justify-center overflow-hidden min-h-[350px] lg:min-h-full">
-          <IndiaHeroMap interactive={true} isHeroMode={false} />
-        </div>
       </div>
     </div>
   )
