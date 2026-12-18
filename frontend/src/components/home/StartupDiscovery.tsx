@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import CompanyLogo from '@/components/companies/CompanyLogo'
 import { CompanyService } from '@/services/company-service'
 import { CompanyListItem } from '@/types'
 import { Search, MapPin, Globe, Briefcase, ArrowRight, ExternalLink } from 'lucide-react'
@@ -136,17 +137,13 @@ export default function StartupDiscovery() {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
-                      {c.logo_url ? (
-                        <img
-                          src={c.logo_url}
-                          alt={c.name}
-                          className="w-11 h-11 rounded-xl object-cover border border-subtle flex-shrink-0"
-                        />
-                      ) : (
-                        <div className="w-11 h-11 rounded-xl bg-secondary text-main font-extrabold text-base flex items-center justify-center border border-subtle flex-shrink-0">
-                          {c.name.charAt(0).toUpperCase()}
-                        </div>
-                      )}
+                      <CompanyLogo
+                        name={c.name}
+                        logoUrl={c.logo_url}
+                        websiteUrl={c.website_url}
+                        accentColor={c.brand_primary_color || '#4F46E5'}
+                        sizeClass="w-11 h-11"
+                      />
                       <div className="min-w-0">
                         <Link
                           href={`/companies/${c.slug}`}

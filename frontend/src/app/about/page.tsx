@@ -1,16 +1,12 @@
-import { ShieldCheck, Lock, FileText, Mail, Sparkles, Building2 } from 'lucide-react'
+import { ShieldCheck, Lock, FileText, Mail, Building2 } from 'lucide-react'
 
 export default function AboutPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
       <div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-startup-purple/15 text-startup-purple text-xs font-semibold mb-2 border border-startup-purple/30">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Ecosystem Mission & Governance</span>
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-main tracking-tight">About StartupJobs India</h1>
-        <p className="text-sm text-muted mt-2 leading-relaxed max-w-2xl">
-          The centralized startup discovery and employment intelligence platform built specifically for India's high-velocity technology ecosystem.
+        <h1 className="text-2xl sm:text-3xl font-bold text-main tracking-tight">About StartupAtlas India</h1>
+        <p className="text-sm text-muted mt-1.5 leading-relaxed max-w-2xl">
+          The centralized startup discovery and employment intelligence platform built specifically for India&apos;s high-velocity technology ecosystem.
         </p>
       </div>
 
@@ -20,7 +16,7 @@ export default function AboutPage() {
           <span>Our Mission</span>
         </h2>
         <p>
-          Unlike generic job portals filled with duplicate agency reposts or stale listings, StartupJobs India tightly couples startup intelligence with verified career discovery.
+          Unlike generic job portals filled with duplicate agency reposts or stale listings, StartupAtlas India tightly couples startup intelligence with verified career discovery.
         </p>
         <p>
           Candidates can research what an Indian startup actually builds, explore its verified stage, city hubs, and technology stack, and apply directly via its official career portal—with complete transparency on source provenance and verification timestamps.

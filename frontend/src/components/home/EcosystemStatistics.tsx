@@ -38,18 +38,18 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
   ]
 
   return (
-    <section className="rounded-xl bg-surface border border-subtle px-4 py-3.5 shadow-xs">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-subtle">
+    <section className="rounded-xl bg-surface border border-subtle px-4 py-4 shadow-sm">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 lg:gap-0 lg:divide-x divide-subtle">
         {metrics.map(m => {
           const Icon = m.icon
           return (
-            <div key={m.label} className="flex items-center gap-3 pt-2 sm:pt-0 sm:pl-4 first:pl-0 first:pt-0">
-              <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 ${m.tone}`}>
+            <div key={m.label} className="flex items-center gap-3 lg:px-4 first:lg:pl-0 last:lg:pr-0">
+              <div className={`w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 ${m.tone}`}>
                 <Icon className="w-4 h-4" />
               </div>
-              <div>
+              <div className="min-w-0">
                 <p className="text-base sm:text-lg font-bold text-main leading-tight">{m.value}</p>
-                <p className="text-[11px] text-muted">{m.label}</p>
+                <p className="text-[11px] text-muted truncate">{m.label}</p>
               </div>
             </div>
           )

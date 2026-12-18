@@ -104,7 +104,7 @@ function JobsContent() {
   const hasActiveFilters = Boolean(q || fresherOnly || verifiedOnly || roleCategory || workMode || city || experienceLevel || initialSkill)
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
       {/* Page Title & Count Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -131,7 +131,7 @@ function JobsContent() {
       </div>
 
       {/* Compact Unified Search & Filter Toolbar */}
-      <div className="glass-panel p-3 mb-4 rounded-xl border border-subtle shadow-md">
+      <div className="glass-panel p-3 mb-4 rounded-xl border border-subtle shadow-sm">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5">
           {/* Search Keywords */}
           <div className="lg:col-span-5 relative">
