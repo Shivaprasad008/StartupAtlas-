@@ -14,6 +14,8 @@ def _build_cors_origins() -> List[str]:
     origins = [
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "http://localhost:3001",
+        "http://127.0.0.1:3001",
         "https://startupatlas-frontend-shiva.onrender.com",
     ]
     frontend_url = os.getenv("FRONTEND_URL", "").strip()
