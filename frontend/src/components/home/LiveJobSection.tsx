@@ -51,7 +51,7 @@ export default function LiveJobSection() {
     async function fetchJobs() {
       setLoading(true)
       try {
-        const params: Record<string, any> = { limit: 10 }
+        const params: Record<string, any> = { limit: 6 }
         if (activeFilter === 'fresher') params.fresher_only = true
         if (activeFilter === 'internship') params.employment_type = 'internship'
         if (activeFilter === 'full_time') params.employment_type = 'full_time'
@@ -168,7 +168,7 @@ export default function LiveJobSection() {
         </div>
       </div>
 
-      {/* Horizontal Scroll / Modern Compact Cards */}
+      {/* Responsive 3-Column Job Grid */}
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {[1, 2, 3].map(i => (
@@ -180,7 +180,7 @@ export default function LiveJobSection() {
           No active jobs matched these filters. Try resetting to &ldquo;All Open Roles&rdquo;.
         </div>
       ) : (
-        <div className="flex gap-4 overflow-x-auto pb-3 snap-x snap-mandatory">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {jobs.map(job => {
             const companyName = job.company?.name || 'Startup'
             const isSaved = savedIds.includes(job.id)
@@ -200,7 +200,7 @@ export default function LiveJobSection() {
             return (
               <div
                 key={job.id}
-                className="min-w-[300px] sm:min-w-[330px] max-w-[340px] snap-start rounded-2xl bg-surface border border-subtle hover:border-indigo-500/40 p-4 flex flex-col justify-between gap-3 shadow-sm transition-all flex-shrink-0"
+                className="rounded-2xl bg-surface border border-subtle hover:border-indigo-500/40 p-4 flex flex-col justify-between gap-3 shadow-sm transition-all"
               >
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">

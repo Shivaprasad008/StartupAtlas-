@@ -32,18 +32,18 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative pt-4 pb-8 lg:pt-8 lg:pb-12">
-      <div className="max-w-4xl space-y-6">
+    <section className="relative pt-4 pb-2 lg:pt-8 lg:pb-4">
+      <div className="max-w-[1040px] mx-auto text-center space-y-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-subtle text-muted text-[11px] font-semibold tracking-wider uppercase">
           <span>India Startup Directory</span>
         </div>
 
         <div className="space-y-3">
-          <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-main leading-[1.15]">
+          <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-main leading-[1.15]">
             Find your next role in{' '}
             <span className="text-[#4F46E5] dark:text-indigo-400">India&apos;s startup ecosystem.</span>
           </h1>
-          <p className="text-sm sm:text-base text-muted max-w-2xl leading-relaxed">
+          <p className="text-sm sm:text-base text-muted max-w-2xl mx-auto leading-relaxed">
             Browse verified Indian startups, explore open engineering and product roles, and track your applications in one place.
           </p>
         </div>
@@ -51,7 +51,7 @@ export default function HeroSection() {
         {/* Compact SaaS Search Interface */}
         <form
           onSubmit={handleSearchSubmit}
-          className="rounded-2xl bg-surface border border-subtle shadow-sm p-2.5 sm:p-3 space-y-2.5"
+          className="max-w-4xl mx-auto text-left rounded-2xl bg-surface border border-subtle shadow-sm p-3 sm:p-4 space-y-2.5"
         >
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
@@ -66,7 +66,7 @@ export default function HeroSection() {
             </div>
             <button
               type="submit"
-              className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer flex-shrink-0"
+              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer flex-shrink-0"
             >
               <span>Search Jobs</span>
               <ArrowRight className="w-4 h-4" />
@@ -126,7 +126,7 @@ export default function HeroSection() {
         </form>
 
         {/* Compact Trending Keywords */}
-        <div className="flex flex-wrap items-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
           <span className="text-muted font-medium">Trending:</span>
           {TRENDING_KEYWORDS.map((kw, idx) => (
             <span key={kw.label} className="inline-flex items-center gap-2">
