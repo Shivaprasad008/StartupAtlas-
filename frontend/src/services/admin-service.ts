@@ -1,4 +1,4 @@
-import { apiClient } from './api-client'
+import { API_BASE_URL, apiClient } from './api-client'
 
 export const AdminService = {
   async importCompaniesCsv(file: File, dryRun: boolean, adminKey: string): Promise<any> {
@@ -98,8 +98,7 @@ export const AdminService = {
   },
 
   getExportCsvUrl(adminKey: string): string {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001/api/v1'
-    return `${apiBase}/admin/export/verified-jobs-csv`
+    return `${API_BASE_URL}/admin/export/verified-jobs-csv`
   },
 
   async getCoverage(adminKey: string): Promise<any> {

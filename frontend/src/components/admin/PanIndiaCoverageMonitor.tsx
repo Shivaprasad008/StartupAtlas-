@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { AdminService } from '@/services/admin-service'
+import { API_BASE_URL } from '@/services/api-client'
 import { RefreshCw, MapPin, AlertCircle, Download } from 'lucide-react'
 
 const EXPORT_BUTTONS = [
@@ -78,8 +79,7 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
 
   const handleExportCsv = async (dataset: string) => {
     try {
-      const apiBase = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001/api/v1'
-      const res = await fetch(`${apiBase}/admin/pan-india/export/${dataset}`, {
+      const res = await fetch(`${API_BASE_URL}/admin/pan-india/export/${dataset}`, {
         headers: { 'X-Admin-Key': adminKey },
       })
       if (!res.ok) throw new Error('Export failed')

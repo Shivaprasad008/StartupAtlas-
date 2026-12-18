@@ -1,9 +1,37 @@
+import json
 import os
 from typing import List, Optional
+from pydantic import model_validator
 from pydantic_settings import BaseSettings
 
 _DEFAULT_DB_PATH = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "startupatlas.db"))
 _DEFAULT_DB_URL = f"sqlite:///{_DEFAULT_DB_PATH.replace(os.sep, '/')}"
+_DEV_ADMIN_KEY = "startupatlas-admin-secret-2026"
+_DEV_JWT_SECRET = "startupjobs-india-super-secret-key-2026-prod-secure"
+
+
+def _build_cors_origins() -> List[str]:
+    origins = [
+        "http://localhost:3000",
+        "http://127.0.0.1:3000",
+        "https://startupatlas-frontend-shiva.onrender.com",
+    ]
+    frontend_url = os.getenv("FRONTEND_URL", "").strip()
+    if frontend_url:
+        origins.append(frontend_url.rstrip("/"))
+    raw_cors = os.getenv("CORS_ORIGINS", "").strip()
+    if raw_cors:
+        try:
+            parsed = json.loads(raw_cors)
+            if isinstance(parsed, list):
+                origins.extend(str(item).strip().rstrip("/") for item in parsed if item)
+        except Exception:
+            origins.extend(item.strip().rstrip("/") for item in raw_cors.split(",") if item.strip())
+    deduped: List[str] = []
+    for origin in origins:
+        if origin and origin != "*" and origin not in deduped:
+            deduped.append(origin)
+    return deduped
 
 class Settings(BaseSettings):
     PROJECT_NAME: str = "StartupJobs India API"
@@ -14,15 +42,13 @@ class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv("DATABASE_URL", _DEFAULT_DB_URL)
     
     # Security
-    ADMIN_API_KEY: str = os.getenv("ADMIN_API_KEY", "startupatlas-admin-secret-2026")
-    JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", "startupjobs-india-super-secret-key-2026-prod-secure")
+    ADMIN_API_KEY: str = os.getenv("ADMIN_API_KEY", _DEV_ADMIN_KEY)
+    JWT_SECRET_KEY: str = os.getenv("JWT_SECRET_KEY", _DEV_JWT_SECRET)
     JWT_ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60 * 24 * 7  # 7 days
     
     # CORS (never use wildcard '*' with allow_credentials=True)
-    CORS_ORIGINS: List[str] = [
-        o for o in ["http://localhost:3000", "http://127.0.0.1:3000", os.getenv("FRONTEND_URL", "")] if o
-    ]
+    CORS_ORIGINS: List[str] = _build_cors_origins()
     
     # Environment
     ENVIRONMENT: str = os.getenv("ENVIRONMENT", "development")
@@ -66,5 +92,18 @@ class Settings(BaseSettings):
         "env_file": ".env",
         "extra": "ignore"
     }
+
+    @model_validator(mode="after")
+    def validate_production_secrets(self) -> "Settings":
+        if self.ENVIRONMENT.strip().lower() == "production":
+            if self.JWT_SECRET_KEY == _DEV_JWT_SECRET or len(self.JWT_SECRET_KEY.strip()) < 32:
+                raise ValueError(
+                    "JWT_SECRET_KEY must be set to a strong (>=32 chars) secret in production."
+                )
+            if self.ADMIN_API_KEY == _DEV_ADMIN_KEY or len(self.ADMIN_API_KEY.strip()) < 16:
+                raise ValueError(
+                    "ADMIN_API_KEY must be set to a strong (>=16 chars) secret in production."
+                )
+        return self
 
 settings = Settings()

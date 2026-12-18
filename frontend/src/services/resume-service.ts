@@ -1,8 +1,6 @@
-import { apiClient } from './api-client'
+import { API_BASE_URL, apiClient } from './api-client'
 import { AuthService } from './auth-service'
 import { CandidateProfile, ResumeItem } from '@/types'
-
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001/api/v1'
 
 export const ResumeService = {
   async uploadResume(file: File): Promise<ResumeItem> {

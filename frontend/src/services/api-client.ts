@@ -1,4 +1,8 @@
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:8001/api/v1'
+const PRODUCTION_API_URL = 'https://startupatlas-duvf.onrender.com/api/v1'
+
+export const API_BASE_URL =
+  process.env.NEXT_PUBLIC_API_URL ||
+  (process.env.NODE_ENV === 'production' ? PRODUCTION_API_URL : 'http://localhost:8001/api/v1')
 
 export async function apiClient<T>(
   endpoint: string,
