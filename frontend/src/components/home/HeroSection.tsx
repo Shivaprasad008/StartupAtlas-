@@ -32,14 +32,14 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative pt-4 pb-2 lg:pt-8 lg:pb-4">
-      <div className="max-w-[1040px] mx-auto text-center space-y-6">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-subtle text-muted text-[11px] font-semibold tracking-wider uppercase">
+    <section className="relative pt-2 pb-0 lg:pt-4 lg:pb-0">
+      <div className="w-full mx-auto text-center space-y-4">
+        <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-surface border border-subtle text-muted text-[11px] font-semibold tracking-wider uppercase">
           <span>India Startup Directory</span>
         </div>
 
-        <div className="space-y-3">
-          <h1 className="text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-main leading-[1.15]">
+        <div className="space-y-2">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-main leading-[1.15]">
             Find your next role in{' '}
             <span className="text-[#4F46E5] dark:text-indigo-400">India&apos;s startup ecosystem.</span>
           </h1>
@@ -51,7 +51,7 @@ export default function HeroSection() {
         {/* Compact SaaS Search Interface */}
         <form
           onSubmit={handleSearchSubmit}
-          className="max-w-4xl mx-auto text-left rounded-2xl bg-surface border border-subtle shadow-sm p-3 sm:p-4 space-y-2.5"
+          className="w-full text-left rounded-xl bg-surface border border-subtle shadow-sm p-3 sm:p-3.5 space-y-2.5"
         >
           <div className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
@@ -61,12 +61,12 @@ export default function HeroSection() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search job title, company or skill..."
-                className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-background border border-subtle text-xs sm:text-sm text-main placeholder:text-muted focus:outline-none focus:border-indigo-500"
+                className="w-full h-10 pl-9 pr-3 rounded-lg bg-background border border-subtle text-xs sm:text-sm text-main placeholder:text-muted focus:outline-none focus:border-indigo-500"
               />
             </div>
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer flex-shrink-0"
+              className="h-10 px-6 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-1.5 shadow-sm transition-colors cursor-pointer flex-shrink-0"
             >
               <span>Search Jobs</span>
               <ArrowRight className="w-4 h-4" />
@@ -80,7 +80,7 @@ export default function HeroSection() {
                 value={selectedCity}
                 onChange={e => setSelectedCity(e.target.value)}
                 aria-label="Select location"
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-8 pr-3 rounded-lg bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
               >
                 <option value="">All India Locations</option>
                 <option value="Bengaluru">Bengaluru</option>
@@ -98,7 +98,7 @@ export default function HeroSection() {
                 value={selectedExperience}
                 onChange={e => setSelectedExperience(e.target.value)}
                 aria-label="Select experience level"
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-8 pr-3 rounded-lg bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
               >
                 <option value="">Any Experience</option>
                 <option value="fresher">Fresher (0–1 yrs)</option>
@@ -114,7 +114,7 @@ export default function HeroSection() {
                 value={selectedWorkMode}
                 onChange={e => setSelectedWorkMode(e.target.value)}
                 aria-label="Select work mode"
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
+                className="w-full h-9 pl-8 pr-3 rounded-lg bg-background border border-subtle text-xs text-main focus:outline-none focus:border-indigo-500"
               >
                 <option value="">Any Work Mode</option>
                 <option value="remote">Remote</option>
@@ -126,7 +126,7 @@ export default function HeroSection() {
         </form>
 
         {/* Compact Trending Keywords */}
-        <div className="flex flex-wrap items-center justify-center gap-2 text-xs">
+        <div className="flex flex-wrap items-center justify-center gap-2 text-xs pt-0.5">
           <span className="text-muted font-medium">Trending:</span>
           {TRENDING_KEYWORDS.map((kw, idx) => (
             <span key={kw.label} className="inline-flex items-center gap-2">

@@ -18,18 +18,24 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12 pb-12">
-      {/* Section A: Editorial Hero */}
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-2 pb-12">
+      {/* Section A: Centered Editorial Hero */}
       <HeroSection />
 
-      {/* Section B: Refined Startup Ecosystem Statistics Strip */}
-      <EcosystemStatistics stats={stats} />
+      {/* Section B: Compact Startup Ecosystem Statistics Strip */}
+      <div className="mt-7 sm:mt-8">
+        <EcosystemStatistics stats={stats} />
+      </div>
 
       {/* Section C: Live Job Discovery ("Opportunities Worth Exploring") */}
-      <LiveJobSection />
+      <div className="mt-10 sm:mt-11">
+        <LiveJobSection />
+      </div>
 
       {/* Section D: Startup Discovery ("Explore Companies Building the Future") */}
-      <StartupDiscovery />
+      <div className="mt-12 sm:mt-14">
+        <StartupDiscovery />
+      </div>
     </div>
   )
 }
