@@ -1,7 +1,7 @@
 import json
 from typing import Optional, List
 from sqlalchemy.orm import Session, joinedload
-from sqlalchemy import or_, func
+from sqlalchemy import or_, func, case
 from app.models.company import Company, CompanyIndustry, Industry
 from app.models.job import Job
 from app.schemas.company import CompanyCreate, CompanyUpdate, CompanyListItem, CompanyDetail, CompanyOfficeLocationItem, IndustryBrief
@@ -96,9 +96,47 @@ class CompanyRepository:
                 )
             )
 
+        if has_active_jobs:
+            query = query.filter(
+                Company.jobs.any(
+                    (Job.deleted_at.is_(None)) & (Job.status == "open")
+                )
+            )
+
+        verified_priority = case(
+            (
+                (func.upper(Company.job_availability) == "AVAILABLE")
+                & func.lower(Company.verification_status).in_([
+                    "verified",
+                    "dpiit_recognized",
+                    "state_gov_recognized",
+                    "incubator_backed",
+                    "verified_official_startup",
+                ]),
+                0,
+            ),
+            (func.upper(Company.job_availability) == "AVAILABLE", 1),
+            (
+                func.lower(Company.verification_status).in_([
+                    "verified",
+                    "dpiit_recognized",
+                    "state_gov_recognized",
+                    "incubator_backed",
+                    "verified_official_startup",
+                ]),
+                2,
+            ),
+            else_=3,
+        )
+
         total = query.count()
         offset = (page - 1) * limit
-        companies = query.order_by(Company.name.asc()).offset(offset).limit(limit).all()
+        companies = (
+            query.order_by(verified_priority.asc(), Company.name.asc())
+            .offset(offset)
+            .limit(limit)
+            .all()
+        )
 
         # Map to items with active jobs count
         items = []
