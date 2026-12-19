@@ -362,14 +362,22 @@ class ResumeUploadService:
         if existing_same:
             db.query(Resume).filter(Resume.user_id == user.id, Resume.is_active == True).update({"is_active": False})
             existing_same.is_active = True
-            profile = db.query(CandidateProfile).filter(CandidateProfile.user_id == user.id).first()
-            if profile:
-                profile.active_resume_id = existing_same.id
+            CandidateProfileService.apply_resume_to_profile(db, user, existing_same, commit=False)
             db.commit()
             db.refresh(existing_same)
             return existing_same
 
         raw_text = ResumeParsingService.extract_text_from_bytes(content, ext)
+        if not raw_text or len(raw_text.strip()) < 20:
+            if ext == ".pdf":
+                raise HTTPException(
+                    status_code=400,
+                    detail="No selectable text could be extracted from this PDF (it may be scanned or image-only). Please upload a text-based PDF, DOCX, or TXT resume.",
+                )
+            raise HTTPException(
+                status_code=400,
+                detail="The uploaded resume appears to be empty. Please upload a valid resume with text content.",
+            )
         extracted = ResumeParsingService.parse_resume_text(raw_text)
 
         user_dir = os.path.join(settings.RESUME_UPLOAD_DIR, str(user.id))
@@ -400,34 +408,8 @@ class ResumeUploadService:
         )
         db.add(resume)
 
-        # Pre-populate or link CandidateProfile as unconfirmed until candidate reviews
-        profile = db.query(CandidateProfile).filter(CandidateProfile.user_id == user.id).first()
-        if not profile:
-            profile = CandidateProfile(
-                user_id=user.id,
-                active_resume_id=resume.id,
-                full_name=extracted.full_name or user.name,
-                email=extracted.email or user.email,
-                phone=extracted.phone,
-                location_city=extracted.location_city,
-                location_state=extracted.location_state,
-                linkedin_url=extracted.linkedin_url,
-                github_url=extracted.github_url,
-                portfolio_url=extracted.portfolio_url,
-                education_json=json.dumps([e.model_dump() for e in extracted.education]),
-                skills_json=extracted.skills.model_dump_json(),
-                experience_json=json.dumps([e.model_dump() for e in extracted.experience]),
-                projects_json=json.dumps([p.model_dump() for p in extracted.projects]),
-                certifications_json=json.dumps(extracted.certifications),
-                achievements_json=json.dumps(extracted.achievements),
-                experience_years=extracted.experience_years,
-                experience_level=extracted.experience_level,
-                is_confirmed=False,
-            )
-            db.add(profile)
-        else:
-            profile.active_resume_id = resume.id
-            profile.is_confirmed = False
+        # Pre-populate or update CandidateProfile from the newly uploaded resume (provisional until confirmed)
+        CandidateProfileService.apply_resume_to_profile(db, user, resume, extracted=extracted, commit=False)
 
         db.commit()
         db.refresh(resume)
@@ -491,6 +473,64 @@ class ResumeUploadService:
 
 
 class CandidateProfileService:
+    @staticmethod
+    def apply_resume_to_profile(
+        db: Session,
+        user: User,
+        resume: Resume,
+        extracted: Optional[ExtractedResumeData] = None,
+        commit: bool = True,
+    ) -> CandidateProfile:
+        if extracted is None:
+            if resume.extracted_data:
+                try:
+                    extracted = ExtractedResumeData(**json.loads(resume.extracted_data))
+                except Exception:
+                    extracted = ExtractedResumeData()
+            else:
+                extracted = ExtractedResumeData()
+
+        profile = db.query(CandidateProfile).filter(CandidateProfile.user_id == user.id).first()
+        if not profile:
+            profile = CandidateProfile(user_id=user.id)
+            db.add(profile)
+
+        profile.active_resume_id = resume.id
+        profile.full_name = extracted.full_name or profile.full_name or user.name
+        profile.email = extracted.email or profile.email or user.email
+        profile.phone = extracted.phone
+        profile.location_city = extracted.location_city
+        profile.location_state = extracted.location_state
+        profile.linkedin_url = extracted.linkedin_url
+        profile.github_url = extracted.github_url
+        profile.portfolio_url = extracted.portfolio_url
+        profile.education_json = json.dumps([e.model_dump() for e in extracted.education])
+        profile.skills_json = extracted.skills.model_dump_json()
+        profile.experience_json = json.dumps([e.model_dump() for e in extracted.experience])
+        profile.projects_json = json.dumps([p.model_dump() for p in extracted.projects])
+        profile.certifications_json = json.dumps(extracted.certifications)
+        profile.achievements_json = json.dumps(extracted.achievements)
+        profile.experience_years = extracted.experience_years
+        profile.experience_level = extracted.experience_level
+        profile.is_confirmed = resume.review_status == "confirmed"
+
+        # Sync User.skills with extracted technical skills
+        all_skills = list(
+            dict.fromkeys(
+                extracted.skills.languages
+                + extracted.skills.frameworks
+                + extracted.skills.tools
+                + extracted.skills.technical_skills
+            )
+        )
+        if all_skills:
+            setattr(user, "skills", json.dumps(all_skills))
+
+        if commit:
+            db.commit()
+            db.refresh(profile)
+        return profile
+
     @staticmethod
     def get_or_create_profile(db: Session, user: User) -> CandidateProfile:
         profile = db.query(CandidateProfile).filter(CandidateProfile.user_id == user.id).first()

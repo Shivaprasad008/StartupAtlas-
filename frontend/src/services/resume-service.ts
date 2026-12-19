@@ -1,6 +1,6 @@
 import { API_BASE_URL, apiClient } from './api-client'
 import { AuthService } from './auth-service'
-import { CandidateProfile, ResumeItem } from '@/types'
+import { CandidateProfile, ResumeDiscoveryResponse, ResumeItem } from '@/types'
 
 export const ResumeService = {
   async uploadResume(file: File): Promise<ResumeItem> {
@@ -23,6 +23,35 @@ export const ResumeService = {
       throw new Error(msg)
     }
     return res.json()
+  },
+
+  async discoverJobs(file: File): Promise<ResumeDiscoveryResponse> {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const token = AuthService.getToken()
+    const res = await fetch(`${API_BASE_URL}/resumes/discover`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      body: formData,
+    })
+
+    if (!res.ok) {
+      let msg = 'Failed to analyze resume and discover matching jobs'
+      try {
+        const err = await res.json()
+        if (err.detail) msg = err.detail
+      } catch {}
+      throw new Error(msg)
+    }
+    return res.json()
+  },
+
+  async discoverForResume(resumeId: string): Promise<ResumeDiscoveryResponse> {
+    return apiClient<ResumeDiscoveryResponse>(`/resumes/${resumeId}/discover`, {
+      method: 'POST',
+      headers: AuthService.getAuthHeaders(),
+    })
   },
 
   async listResumes(): Promise<ResumeItem[]> {

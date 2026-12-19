@@ -412,6 +412,14 @@ export interface RecommendationsResponse {
   items: JobRecommendationItem[]
 }
 
+export interface ResumeDiscoveryResponse {
+  resume: ResumeItem
+  profile: CandidateProfile
+  recommendations: RecommendationsResponse
+  jobs_analyzed: number
+  provisional: boolean
+}
+
 export interface GmailStatus {
   connected: boolean
   oauth_configured: boolean

@@ -2,7 +2,7 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from pydantic import BaseModel, Field
 from app.schemas.job import JobListItem
-from app.schemas.resume import JobPreferences
+from app.schemas.resume import CandidateProfileResponse, JobPreferences, ResumeResponse
 
 
 class OnboardingQuestion(BaseModel):
@@ -99,6 +99,14 @@ class RecommendationsResponse(BaseModel):
     good_count: int
     potential_count: int
     items: List[JobRecommendationItem] = Field(default_factory=list)
+
+
+class ResumeDiscoveryResponse(BaseModel):
+    resume: ResumeResponse
+    profile: CandidateProfileResponse
+    recommendations: RecommendationsResponse
+    jobs_analyzed: int = 0
+    provisional: bool = True
 
 
 class AIChatRequest(BaseModel):
