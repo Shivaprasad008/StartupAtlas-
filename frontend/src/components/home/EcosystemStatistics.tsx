@@ -60,7 +60,7 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
   ]
 
   return (
-    <section className="rounded-lg bg-surface border border-subtle px-4 py-3 shadow-sm space-y-2">
+    <section className="rounded-lg bg-surface border border-subtle px-4 py-3 shadow-sm">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 lg:gap-0 lg:divide-x divide-subtle">
         {metrics.map(m => {
           const Icon = m.icon
@@ -84,9 +84,6 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
             </div>
           )
         })}
-      </div>
-      <div className="flex items-center justify-end pt-2 border-t border-subtle text-[11px] text-muted">
-        <span>Last updated: {stats?.last_updated || '—'}</span>
       </div>
     </section>
   )

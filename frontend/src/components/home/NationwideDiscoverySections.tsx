@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import CompanyLogo from '@/components/companies/CompanyLogo'
 import { JobService } from '@/services/job-service'
-import { IndustryCount, JobListItem, LocationCount, StateBenchmarkItem } from '@/types'
+import { IndustryCount, JobListItem, StateBenchmarkItem } from '@/types'
 import {
   ArrowRight,
   Briefcase,
@@ -16,16 +16,13 @@ import {
 } from 'lucide-react'
 
 export default function NationwideDiscoverySections() {
-  const [locations, setLocations] = useState<LocationCount[]>([])
   const [industries, setIndustries] = useState<IndustryCount[]>([])
   const [fresherJobs, setFresherJobs] = useState<JobListItem[]>([])
   const [states, setStates] = useState<StateBenchmarkItem[]>([])
-  const [citySearch, setCitySearch] = useState('')
   const [stateSearch, setStateSearch] = useState('')
   const [showAllStates, setShowAllStates] = useState(false)
 
   useEffect(() => {
-    JobService.getLocations().then(setLocations).catch(() => setLocations([]))
     JobService.getIndustries().then(setIndustries).catch(() => setIndustries([]))
     JobService.getFeaturedJobs({ fresher_only: true, limit: 6, max_per_company: 1 })
       .then(res => setFresherJobs(res.items || []))
@@ -34,18 +31,6 @@ export default function NationwideDiscoverySections() {
       .then(res => setStates(res.regions || []))
       .catch(() => setStates([]))
   }, [])
-
-  const filteredCities = useMemo(() => {
-    const q = citySearch.trim().toLowerCase()
-    const list = q
-      ? locations.filter(
-          l =>
-            l.city.toLowerCase().includes(q) ||
-            (l.state && l.state.toLowerCase().includes(q)),
-        )
-      : locations
-    return list.slice(0, 12)
-  }, [locations, citySearch])
 
   const topIndustries = useMemo(() => industries.filter(i => i.company_count > 0).slice(0, 12), [industries])
 
@@ -63,50 +48,6 @@ export default function NationwideDiscoverySections() {
 
   return (
     <div className="space-y-12 sm:space-y-14">
-      {/* Explore Startups by City */}
-      <section className="space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <h2 className="text-xl sm:text-2xl font-semibold text-main tracking-tight">
-              Explore Startups by City
-            </h2>
-            <p className="text-sm text-muted">
-              Browse Indian startup hubs and active open roles derived from our verified directory.
-            </p>
-          </div>
-          <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2" />
-            <input
-              type="text"
-              value={citySearch}
-              onChange={e => setCitySearch(e.target.value)}
-              placeholder="Filter cities..."
-              className="w-full pl-8 pr-3 py-2 rounded-md bg-surface border border-subtle text-xs text-main placeholder:text-muted focus:outline-none focus:border-[#2563EB]"
-            />
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-          {filteredCities.map(loc => (
-            <Link
-              key={`${loc.city}-${loc.state || ''}`}
-              href={`/companies?city=${encodeURIComponent(loc.city)}`}
-              className="rounded-lg bg-surface border border-subtle hover:border-[#2563EB]/40 p-3.5 transition-colors shadow-sm"
-            >
-              <div className="flex items-center gap-2 text-sm font-semibold text-main">
-                <MapPin className="w-3.5 h-3.5 text-[#2563EB] flex-shrink-0" />
-                <span className="truncate">{loc.city}</span>
-              </div>
-              {loc.state && <p className="text-[11px] text-muted mt-0.5 truncate">{loc.state}</p>}
-              <div className="flex items-center justify-between text-xs text-muted mt-2.5 pt-2 border-t border-subtle">
-                <span>{loc.company_count} startups</span>
-                <span className="text-[#0F766E] dark:text-teal-400 font-medium">{loc.job_count} jobs</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* Explore by Industry */}
       {topIndustries.length > 0 && (
         <section className="space-y-4">
