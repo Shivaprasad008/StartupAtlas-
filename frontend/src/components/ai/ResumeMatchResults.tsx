@@ -38,6 +38,7 @@ interface ResumeMatchResultsProps {
   recommendations: RecommendationsResponse
   jobsAnalyzed: number
   provisional: boolean
+  isGuest?: boolean
   onReplaceResume: () => void
   onOpenChat: (initialPrompt?: string) => void
   onProfileUpdated: (nextProfile: CandidateProfile, nextRecs: RecommendationsResponse) => void
@@ -78,6 +79,7 @@ export default function ResumeMatchResults({
   recommendations,
   jobsAnalyzed,
   provisional,
+  isGuest = false,
   onReplaceResume,
   onOpenChat,
   onProfileUpdated,
@@ -88,7 +90,8 @@ export default function ResumeMatchResults({
   const [workModeFilter, setWorkModeFilter] = useState('')
   const [fresherOnly, setFresherOnly] = useState(false)
   const [sortBy, setSortBy] = useState<'score' | 'recent' | 'fresher'>('score')
-  const [visibleCount, setVisibleCount] = useState(10)
+  const [visibleCount, setVisibleCount] = useState(5)
+  const [applyAuthJob, setApplyAuthJob] = useState<JobRecommendationItem | null>(null)
 
   const [savedIds, setSavedIds] = useState<string[]>(() => {
     if (typeof window === 'undefined') return []
@@ -180,18 +183,47 @@ export default function ResumeMatchResults({
   }, [recommendations.items, categoryFilter, searchTerm, cityFilter, workModeFilter, fresherOnly, sortBy])
 
   const toggleSave = async (jobId: string) => {
+    if (!AuthService.getToken()) {
+      const target = recommendations.items.find(i => i.job_id === jobId) || null
+      if (target) setApplyAuthJob(target)
+      return
+    }
     const isSaved = savedIds.includes(jobId)
     const next = isSaved ? savedIds.filter(x => x !== jobId) : [...savedIds, jobId]
     setSavedIds(next)
     try {
       localStorage.setItem('startupatlas_saved_jobs', JSON.stringify(next))
     } catch {}
-    if (AuthService.getToken()) {
-      try {
-        if (isSaved) await AuthService.unsaveJob(jobId)
-        else await AuthService.saveJob(jobId)
-      } catch {}
+    try {
+      if (isSaved) await AuthService.unsaveJob(jobId)
+      else await AuthService.saveJob(jobId)
+    } catch {}
+  }
+
+  const handleApplyClick = (item: JobRecommendationItem) => {
+    if (!AuthService.getToken()) {
+      setApplyAuthJob(item)
+      return
     }
+    if (item.job.application_url) {
+      window.open(item.job.application_url, '_blank', 'noopener,noreferrer')
+    }
+  }
+
+  const handleAuthRedirect = (path: '/login' | '/register') => {
+    if (!applyAuthJob) return
+    try {
+      sessionStorage.setItem(
+        'startupatlas_pending_apply',
+        JSON.stringify({
+          job_id: applyAuthJob.job.id,
+          title: applyAuthJob.job.title,
+          application_url: applyAuthJob.job.application_url || null,
+        })
+      )
+    } catch {}
+    const redirectTarget = encodeURIComponent(`/jobs/${applyAuthJob.job.id}`)
+    window.location.href = `${path}?redirect=${redirectTarget}`
   }
 
   const handleConfirmProfile = async (e: React.FormEvent) => {
@@ -265,7 +297,7 @@ export default function ResumeMatchResults({
           <div className="space-y-1">
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-xl sm:text-2xl font-semibold text-main tracking-tight">
-                Jobs matched to your resume
+                {visibleCount <= 5 ? 'Your Top 5 Job Matches' : 'Jobs matched to your resume'}
               </h1>
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium border ${
@@ -275,10 +307,13 @@ export default function ResumeMatchResults({
                 }`}
               >
                 <CheckCircle2 className="w-3 h-3" />
-                <span>{provisional ? 'Provisional Profile' : 'Confirmed Profile'}</span>
+                <span>{isGuest ? 'Guest Analysis' : provisional ? 'Provisional Profile' : 'Confirmed Profile'}</span>
               </span>
             </div>
-            <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
+            <p className="text-xs text-muted">
+              These opportunities have been ranked based on your resume, skills, experience and projects.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 text-xs text-muted pt-0.5">
               <span className="inline-flex items-center gap-1 font-medium text-main">
                 <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
                 {resume.filename}
@@ -488,7 +523,7 @@ export default function ResumeMatchResults({
               type="button"
               onClick={() => {
                 setCategoryFilter(tab.key)
-                setVisibleCount(10)
+                setVisibleCount(5)
               }}
               className={`px-2.5 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
                 categoryFilter === tab.key
@@ -737,17 +772,14 @@ export default function ResumeMatchResults({
                     >
                       View Job
                     </Link>
-                    {item.job.application_url && (
-                      <a
-                        href={item.job.application_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-3 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium inline-flex items-center gap-1"
-                      >
-                        <span>Apply Now</span>
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => handleApplyClick(item)}
+                      className="px-3 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-medium inline-flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Apply Now</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </button>
                   </div>
                 </div>
               </div>
@@ -758,13 +790,62 @@ export default function ResumeMatchResults({
             <div className="text-center pt-2">
               <button
                 type="button"
-                onClick={() => setVisibleCount(v => v + 10)}
+                onClick={() => setVisibleCount(v => v + 5)}
                 className="px-4 py-2 rounded-md border border-subtle bg-surface hover:bg-secondary text-xs font-medium text-main cursor-pointer"
               >
-                Show more matches ({filteredItems.length - visibleCount} remaining)
+                Find More Jobs ({filteredItems.length - visibleCount} more available)
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {/* Apply Now Auth Modal (Only shown when unauthenticated) */}
+      {applyAuthJob && (
+        <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+          <div className="max-w-md w-full rounded-xl bg-surface border border-subtle shadow-xl p-6 space-y-4">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="text-base font-semibold text-main">Create an account to apply</h3>
+                <p className="text-xs text-muted mt-1 leading-relaxed">
+                  Sign in or create your free StartupAtlas account to continue with{' '}
+                  <strong className="text-main">{applyAuthJob.job.title}</strong> and track your application.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setApplyAuthJob(null)}
+                className="p-1 rounded hover:bg-secondary text-muted cursor-pointer"
+                aria-label="Close modal"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => handleAuthRedirect('/login')}
+                className="w-full py-2 px-4 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium cursor-pointer"
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                onClick={() => handleAuthRedirect('/register')}
+                className="w-full py-2 px-4 rounded-md border border-subtle bg-background hover:bg-secondary text-main text-xs font-medium cursor-pointer"
+              >
+                Create Free Account
+              </button>
+              <button
+                type="button"
+                onClick={() => setApplyAuthJob(null)}
+                className="w-full py-2 px-4 rounded-md text-muted hover:text-main text-xs font-medium cursor-pointer"
+              >
+                Continue Browsing
+              </button>
+            </div>
+          </div>
         </div>
       )}
 

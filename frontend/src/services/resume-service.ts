@@ -1,6 +1,6 @@
 import { API_BASE_URL, apiClient } from './api-client'
 import { AuthService } from './auth-service'
-import { CandidateProfile, ResumeDiscoveryResponse, ResumeItem } from '@/types'
+import { CandidateProfile, GuestResumeDiscoveryResponse, ResumeDiscoveryResponse, ResumeItem } from '@/types'
 
 export const ResumeService = {
   async uploadResume(file: File): Promise<ResumeItem> {
@@ -45,6 +45,46 @@ export const ResumeService = {
       throw new Error(msg)
     }
     return res.json()
+  },
+
+  async guestDiscoverJobs(file: File): Promise<ResumeDiscoveryResponse> {
+    const formData = new FormData()
+    formData.append('file', file)
+
+    const res = await fetch(`${API_BASE_URL}/ai/guest-resume-match`, {
+      method: 'POST',
+      body: formData,
+    })
+
+    if (!res.ok) {
+      let msg = 'Failed to analyze resume and discover matching jobs'
+      try {
+        const err = await res.json()
+        if (err.detail) msg = err.detail
+      } catch {}
+      throw new Error(msg)
+    }
+    const data: GuestResumeDiscoveryResponse = await res.json()
+    return {
+      resume: {
+        id: 'guest-temp',
+        user_id: 'guest-temp',
+        filename: data.filename,
+        content_type: file.type || 'application/pdf',
+        file_size_bytes: data.file_size_bytes,
+        file_hash: 'guest',
+        version: 1,
+        review_status: 'pending_review',
+        is_active: true,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+      },
+      profile: data.profile,
+      recommendations: data.recommendations,
+      jobs_analyzed: data.jobs_analyzed,
+      provisional: data.provisional,
+      is_guest: true,
+    }
   },
 
   async discoverForResume(resumeId: string): Promise<ResumeDiscoveryResponse> {

@@ -109,6 +109,16 @@ class ResumeDiscoveryResponse(BaseModel):
     provisional: bool = True
 
 
+class GuestResumeDiscoveryResponse(BaseModel):
+    filename: str
+    file_size_bytes: int
+    is_guest: bool = True
+    provisional: bool = True
+    profile: CandidateProfileResponse
+    recommendations: RecommendationsResponse
+    jobs_analyzed: int = 0
+
+
 class AIChatRequest(BaseModel):
     message: str
     conversation_id: Optional[str] = None

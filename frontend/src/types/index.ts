@@ -418,6 +418,17 @@ export interface ResumeDiscoveryResponse {
   recommendations: RecommendationsResponse
   jobs_analyzed: number
   provisional: boolean
+  is_guest?: boolean
+}
+
+export interface GuestResumeDiscoveryResponse {
+  filename: string
+  file_size_bytes: number
+  is_guest: boolean
+  provisional: boolean
+  profile: CandidateProfile
+  recommendations: RecommendationsResponse
+  jobs_analyzed: number
 }
 
 export interface GmailStatus {

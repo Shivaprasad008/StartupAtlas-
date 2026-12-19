@@ -1,11 +1,16 @@
-from typing import List, Optional
-from fastapi import APIRouter, Depends, File, Query, UploadFile
-from sqlalchemy.orm import Session
+import json
+import time
+from collections import defaultdict
+from datetime import datetime
+from typing import Dict, List, Optional
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile
+from sqlalchemy.orm import Session, joinedload
 
 from app.core.config import settings
 from app.core.security import get_current_user, get_optional_current_user
 from app.db.session import get_db
 from app.models.job import Job
+from app.models.resume import CandidateProfile
 from app.models.user import User
 from app.schemas.ai import (
     AIChatRequest,
@@ -16,12 +21,37 @@ from app.schemas.ai import (
     AIConversationUpdateRequest,
     AISearchRequest,
     AISearchResponse,
+    GuestResumeDiscoveryResponse,
+    JobRecommendationItem,
     OnboardingAnswerRequest,
     OnboardingStateResponse,
+    RecommendationsResponse,
+    ScoreBreakdown,
+    SkillGapDetail,
 )
+from app.schemas.resume import CandidateProfileResponse, JobPreferences
 from app.services.ai_search_service import AIChatService, AIConversationService, JobSearchAgent
+from app.services.job_service import JobService
+from app.services.matching_service import JobMatchingEngine
+from app.services.resume_service import ResumeParsingService, ResumeUploadService
 
 router = APIRouter()
+
+_GUEST_UPLOAD_WINDOW_SECONDS = 600
+_GUEST_UPLOAD_MAX_REQUESTS = 15
+_guest_upload_timestamps: Dict[str, List[float]] = defaultdict(list)
+
+
+def _enforce_guest_rate_limit(client_ip: str) -> None:
+    now = time.time()
+    recent = [ts for ts in _guest_upload_timestamps[client_ip] if now - ts < _GUEST_UPLOAD_WINDOW_SECONDS]
+    if len(recent) >= _GUEST_UPLOAD_MAX_REQUESTS:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many resume uploads from this IP. Please wait a few minutes and try again.",
+        )
+    recent.append(now)
+    _guest_upload_timestamps[client_ip] = recent
 
 
 @router.get("/health")
@@ -179,3 +209,145 @@ def delete_ai_conversation(
     """Delete a specific AI conversation."""
     AIChatService.delete_conversation(db, current_user, conversation_id)
     return {"success": True, "message": "Conversation deleted."}
+
+
+@router.post("/guest-resume-match", response_model=GuestResumeDiscoveryResponse)
+async def guest_resume_match(
+    request: Request,
+    file: UploadFile = File(...),
+    db: Session = Depends(get_db),
+):
+    """Analyze a guest candidate's resume in-memory and return ranked live job matches without requiring login."""
+    client_ip = request.client.host if request.client else "unknown"
+    _enforce_guest_rate_limit(client_ip)
+
+    content = await file.read()
+    ext, _ = ResumeUploadService.validate_and_read(file, content)
+    raw_text = ResumeParsingService.extract_text_from_bytes(content, ext)
+    if not raw_text or len(raw_text.strip()) < 20:
+        if ext == ".pdf":
+            raise HTTPException(
+                status_code=400,
+                detail="No selectable text could be extracted from this PDF (it may be scanned or image-only). Please upload a text-based PDF, DOCX, or TXT resume.",
+            )
+        raise HTTPException(
+            status_code=400,
+            detail="The uploaded resume appears to be empty. Please upload a valid resume with text content.",
+        )
+
+    extracted = ResumeParsingService.parse_resume_text(raw_text)
+    now = datetime.utcnow()
+
+    # Temporary in-memory CandidateProfile (not added to DB session)
+    temp_profile = CandidateProfile(
+        id="guest-temp",
+        user_id="guest-temp",
+        full_name=extracted.full_name,
+        email=extracted.email,
+        phone=extracted.phone,
+        location_city=extracted.location_city,
+        location_state=extracted.location_state,
+        linkedin_url=extracted.linkedin_url,
+        github_url=extracted.github_url,
+        portfolio_url=extracted.portfolio_url,
+        education_json=json.dumps([e.model_dump() for e in extracted.education]),
+        skills_json=extracted.skills.model_dump_json(),
+        experience_json=json.dumps([e.model_dump() for e in extracted.experience]),
+        projects_json=json.dumps([p.model_dump() for p in extracted.projects]),
+        certifications_json=json.dumps(extracted.certifications),
+        achievements_json=json.dumps(extracted.achievements),
+        experience_years=extracted.experience_years,
+        experience_level=extracted.experience_level,
+        preferences_json=JobPreferences().model_dump_json(),
+        is_confirmed=False,
+    )
+
+    jobs = (
+        db.query(Job)
+        .options(joinedload(Job.company))
+        .filter(
+            Job.deleted_at.is_(None),
+            Job.status == "open",
+            Job.lifecycle_status.notin_(["expired", "source_unavailable"]),
+        )
+        .all()
+    )
+
+    evaluated: List[JobRecommendationItem] = []
+    for job in jobs:
+        ev = JobMatchingEngine.evaluate_job(temp_profile, job)
+        evaluated.append(
+            JobRecommendationItem(
+                id=f"guest-{job.id}",
+                job_id=job.id,
+                match_score=ev["match_score"],
+                match_category=ev["match_category"],
+                mandatory_eligible=ev["mandatory_eligible"],
+                mandatory_gaps=ev["mandatory_gaps"],
+                score_breakdown=ScoreBreakdown(**ev["score_breakdown"]),
+                skill_gap=SkillGapDetail(
+                    skills_matched=ev["skills_matched"],
+                    skills_missing_required=ev["skills_missing_required"],
+                    skills_missing_preferred=ev["skills_missing_preferred"],
+                    experience_compatibility=ev["experience_compatibility"],
+                    education_compatibility=ev["education_compatibility"],
+                    location_compatibility=ev["location_compatibility"],
+                    learning_suggestions=ev["learning_suggestions"],
+                ),
+                reasons=ev["reasons"],
+                alternative_role_reason=ev.get("alternative_role_reason"),
+                recommended_at=now,
+                job=JobService.serialize_list_item(job),
+            )
+        )
+
+    evaluated.sort(key=lambda item: (item.mandatory_eligible, item.match_score), reverse=True)
+    top_matches = evaluated[:20]
+
+    exc_count = sum(1 for item in top_matches if item.match_category == "excellent")
+    good_count = sum(1 for item in top_matches if item.match_category == "good")
+    pot_count = sum(1 for item in top_matches if item.match_category == "potential")
+
+    profile_response = CandidateProfileResponse(
+        id="guest-temp",
+        user_id="guest-temp",
+        active_resume_id=None,
+        full_name=extracted.full_name,
+        email=extracted.email,
+        phone=extracted.phone,
+        location_city=extracted.location_city,
+        location_state=extracted.location_state,
+        linkedin_url=extracted.linkedin_url,
+        github_url=extracted.github_url,
+        portfolio_url=extracted.portfolio_url,
+        education=extracted.education,
+        skills=extracted.skills,
+        experience=extracted.experience,
+        projects=extracted.projects,
+        certifications=extracted.certifications,
+        achievements=extracted.achievements,
+        experience_years=extracted.experience_years,
+        experience_level=extracted.experience_level,
+        preferences=JobPreferences(),
+        is_confirmed=False,
+        confirmed_at=None,
+        updated_at=now,
+    )
+
+    safe_filename = (file.filename or f"resume{ext}").split("/")[-1].split("\\")[-1]
+    return GuestResumeDiscoveryResponse(
+        filename=safe_filename,
+        file_size_bytes=len(content),
+        is_guest=True,
+        provisional=True,
+        profile=profile_response,
+        recommendations=RecommendationsResponse(
+            last_updated_at=now,
+            total=len(top_matches),
+            excellent_count=exc_count,
+            good_count=good_count,
+            potential_count=pot_count,
+            items=top_matches,
+        ),
+        jobs_analyzed=len(jobs),
+    )

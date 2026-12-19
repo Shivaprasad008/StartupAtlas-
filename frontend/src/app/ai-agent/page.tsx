@@ -24,7 +24,6 @@ import {
   CheckCircle2,
   Copy,
   FileText,
-  Lock,
   MessageSquare,
   Mic,
   MicOff,
@@ -111,9 +110,13 @@ interface ChatMsg {
 }
 
 const PROGRESS_STEPS = [
-  'Uploading resume securely...',
-  'Extracting text & building candidate profile...',
-  'Searching live jobs & calculating match scores...',
+  'Uploading resume...',
+  'Extracting resume information...',
+  'Analyzing candidate profile...',
+  'Searching live vacancies...',
+  'Comparing job descriptions...',
+  'Ranking matching opportunities...',
+  'Preparing your Top 5 matches...',
 ]
 
 export default function AIAgentPage() {
@@ -177,6 +180,14 @@ export default function AIAgentPage() {
     setUser(AuthService.getUser())
     checkHealth()
     loadSidebarData()
+    if (!AuthService.getToken()) {
+      try {
+        const cached = sessionStorage.getItem('startupatlas_guest_discovery')
+        if (cached) {
+          setDiscoveryResult(JSON.parse(cached))
+        }
+      } catch {}
+    }
     const onAuth = () => {
       setUser(AuthService.getUser())
       loadSidebarData()
@@ -192,11 +203,11 @@ export default function AIAgentPage() {
   useEffect(() => {
     if (!discovering) return
     setProgressIdx(0)
-    const t1 = setTimeout(() => setProgressIdx(1), 900)
-    const t2 = setTimeout(() => setProgressIdx(2), 2000)
+    const timers = [1, 2, 3, 4, 5, 6].map(step =>
+      setTimeout(() => setProgressIdx(step), step * 650)
+    )
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
+      timers.forEach(clearTimeout)
     }
   }, [discovering])
 
@@ -231,18 +242,23 @@ export default function AIAgentPage() {
   const handleRunDiscovery = async (fileToUse?: File) => {
     const targetFile = fileToUse || selectedFile
     if (!targetFile) return
-    if (!AuthService.getToken()) {
-      setDiscoveryError('Please sign in or create a free account to analyze your resume and match jobs.')
-      return
-    }
     setDiscoveryError(null)
     setDiscovering(true)
     try {
-      const result = await ResumeService.discoverJobs(targetFile)
+      const isAuthed = Boolean(AuthService.getToken())
+      const result = isAuthed
+        ? await ResumeService.discoverJobs(targetFile)
+        : await ResumeService.guestDiscoverJobs(targetFile)
       setDiscoveryResult(result)
-      setActiveResumeId(result.resume.id)
+      if (!isAuthed) {
+        try {
+          sessionStorage.setItem('startupatlas_guest_discovery', JSON.stringify(result))
+        } catch {}
+      } else {
+        setActiveResumeId(result.resume.id)
+        await loadSidebarData()
+      }
       setWorkspaceMode('discovery')
-      await loadSidebarData()
     } catch (err: any) {
       setDiscoveryError(err?.message || 'Failed to analyze resume. Please verify your file and try again.')
     } finally {
@@ -271,6 +287,9 @@ export default function AIAgentPage() {
     setDiscoveryResult(null)
     setSelectedFile(null)
     setDiscoveryError(null)
+    try {
+      sessionStorage.removeItem('startupatlas_guest_discovery')
+    } catch {}
     setWorkspaceMode('discovery')
   }
 
@@ -667,6 +686,7 @@ export default function AIAgentPage() {
                   recommendations={discoveryResult.recommendations}
                   jobsAnalyzed={discoveryResult.jobs_analyzed}
                   provisional={discoveryResult.provisional}
+                  isGuest={discoveryResult.is_guest}
                   onReplaceResume={handleNewResumeSearch}
                   onOpenChat={handleOpenChatWithPrompt}
                   onProfileUpdated={(nextProfile, nextRecs) =>
@@ -690,33 +710,9 @@ export default function AIAgentPage() {
                       Discover jobs matched to your resume
                     </h1>
                     <p className="text-sm text-muted max-w-2xl">
-                      Upload your resume. Our AI analyzes your experience and finds relevant job opportunities across India&apos;s startup ecosystem.
+                      Upload your resume without creating an account. Our AI analyzes your experience and ranks your Top 5 live job matches across India&apos;s startup ecosystem.
                     </p>
                   </div>
-
-                  {/* Auth notice for unauthenticated visitors */}
-                  {!user && (
-                    <div className="rounded-lg bg-surface border border-subtle p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div className="flex items-center gap-2.5 text-xs text-muted">
-                        <Lock className="w-4 h-4 text-[#2563EB] flex-shrink-0" />
-                        <span>Sign in or create a free account to keep your resume private and save matched jobs.</span>
-                      </div>
-                      <div className="flex items-center gap-2 flex-shrink-0">
-                        <Link
-                          href="/login?redirect=/ai-agent"
-                          className="px-3 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium"
-                        >
-                          Sign In
-                        </Link>
-                        <Link
-                          href="/register?redirect=/ai-agent"
-                          className="px-3 py-1.5 rounded-md border border-subtle bg-background hover:bg-secondary text-main text-xs font-medium"
-                        >
-                          Create Account
-                        </Link>
-                      </div>
-                    </div>
-                  )}
 
                   {/* Rezi/Jev-inspired Two-Column Upload + What Happens Next */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
