@@ -4,14 +4,14 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { AuthService } from '@/services/auth-service'
-import { AlertsFeedResponse, User } from '@/types'
+import { ApplicationService } from '@/services/application-service'
+import { AlertsFeedResponse, NotificationsFeedResponse, User } from '@/types'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import {
   Building2,
   Home,
   Briefcase,
   MessageSquare,
-  Target,
   FileUser,
   ClipboardList,
   Search,
@@ -29,7 +29,6 @@ const NAV_LINKS = [
   { href: '/', label: 'Overview', icon: Home },
   { href: '/jobs', label: 'Find Jobs', icon: Briefcase },
   { href: '/ai-agent', label: 'AI Agent', icon: MessageSquare },
-  { href: '/ai-agent/recommendations', label: 'Matches', icon: Target },
   { href: '/dashboard/resume', label: 'Resume', icon: FileUser },
   { href: '/dashboard/applications', label: 'Applications', icon: ClipboardList },
   { href: '/companies', label: 'Companies', icon: Building2 },
@@ -43,6 +42,7 @@ export default function Header() {
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [alertsFeed, setAlertsFeed] = useState<AlertsFeedResponse | null>(null)
+  const [appNotifs, setAppNotifs] = useState<NotificationsFeedResponse | null>(null)
   const notifRef = useRef<HTMLDivElement>(null)
   const userMenuRef = useRef<HTMLDivElement>(null)
 
@@ -52,8 +52,10 @@ export default function Header() {
       setUser(u)
       if (u && AuthService.getToken()) {
         AuthService.getAlertsFeed().then(setAlertsFeed).catch(() => {})
+        ApplicationService.getNotificationsFeed().then(setAppNotifs).catch(() => {})
       } else {
         setAlertsFeed(null)
+        setAppNotifs(null)
       }
     }
     syncAuth()
@@ -140,56 +142,63 @@ export default function Header() {
               className="relative w-8 h-8 rounded-lg bg-secondary border border-subtle text-muted hover:text-main flex items-center justify-center transition-colors cursor-pointer"
             >
               <Bell className="w-4 h-4" />
-              <span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 rounded-full bg-rose-500" />
+              {(appNotifs?.unread_count || 0) > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-[#2563EB] text-white text-[10px] font-semibold flex items-center justify-center">
+                  {appNotifs?.unread_count}
+                </span>
+              )}
             </button>
 
             {notificationsOpen && (
-              <div className="absolute right-0 mt-2 w-72 rounded-lg bg-surface border border-subtle shadow-lg p-3 text-xs z-50">
+              <div className="absolute right-0 mt-2 w-80 rounded-lg bg-surface border border-subtle shadow-lg p-3 text-xs z-50">
                 <div className="flex items-center justify-between pb-2 mb-2 border-b border-subtle">
-                  <span className="font-semibold text-main">Saved Jobs &amp; Alerts</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-semibold">
-                    {alertsFeed ? `${alertsFeed.total_matched_jobs} matches` : 'Live'}
-                  </span>
-                </div>
-                <div className="space-y-1">
-                  {alertsFeed && alertsFeed.alerts.length > 0 ? (
-                    alertsFeed.alerts.slice(0, 3).map(a => {
-                      const qs = new URLSearchParams()
-                      if (a.query) qs.set('q', a.query)
-                      if (a.city) qs.set('city', a.city)
-                      if (a.work_mode) qs.set('work_mode', a.work_mode)
-                      if (a.fresher_only) qs.set('fresher_only', 'true')
-                      return (
-                        <Link
-                          key={a.id}
-                          href={`/jobs?${qs.toString()}`}
-                          onClick={() => setNotificationsOpen(false)}
-                          className="block p-2 rounded-md hover:bg-secondary transition-colors"
-                        >
-                          <p className="font-medium text-main truncate">{a.title}</p>
-                          <p className="text-[11px] text-muted">
-                            {a.matched_jobs_count} matching roles â€¢ {a.frequency}
-                          </p>
-                        </Link>
-                      )
-                    })
-                  ) : (
-                    <Link
-                      href="/ai-agent/recommendations"
-                      onClick={() => setNotificationsOpen(false)}
-                      className="block p-2 rounded-md hover:bg-secondary transition-colors"
+                  <span className="font-semibold text-main">Application Notifications</span>
+                  {appNotifs && appNotifs.unread_count > 0 && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        await ApplicationService.markAllNotificationsRead().catch(() => {})
+                        ApplicationService.getNotificationsFeed().then(setAppNotifs).catch(() => {})
+                      }}
+                      className="text-[11px] text-[#2563EB] hover:underline font-medium cursor-pointer"
                     >
-                      <p className="font-medium text-main">Job Matches Ready</p>
-                      <p className="text-[11px] text-muted">View personalized startup roles</p>
-                    </Link>
+                      Mark all read
+                    </button>
+                  )}
+                </div>
+                <div className="space-y-1 max-h-64 overflow-y-auto">
+                  {appNotifs && appNotifs.items.length > 0 ? (
+                    appNotifs.items.slice(0, 5).map(n => (
+                      <Link
+                        key={n.id}
+                        href={`/dashboard/applications?app=${n.application_id}`}
+                        onClick={async () => {
+                          setNotificationsOpen(false)
+                          if (!n.is_read) {
+                            await ApplicationService.markNotificationRead(n.id).catch(() => {})
+                            ApplicationService.getNotificationsFeed().then(setAppNotifs).catch(() => {})
+                          }
+                        }}
+                        className={`block p-2 rounded-md hover:bg-secondary transition-colors ${
+                          !n.is_read ? 'bg-[#2563EB]/5 border border-[#2563EB]/15' : ''
+                        }`}
+                      >
+                        <p className="font-medium text-main truncate">{n.title}</p>
+                        <p className="text-[11px] text-muted line-clamp-2">{n.message}</p>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="p-2 text-[11px] text-muted">
+                      No application status updates yet.
+                    </p>
                   )}
                   <Link
-                    href="/profile#alerts"
+                    href="/dashboard/applications"
                     onClick={() => setNotificationsOpen(false)}
                     className="block p-2 rounded-md hover:bg-secondary transition-colors border-t border-subtle mt-1 pt-2"
                   >
                     <p className="font-medium text-[#2563EB] dark:text-blue-400">
-                      Manage Saved Jobs ({alertsFeed?.saved_jobs_count ?? 0}) &amp; Alerts
+                      Open My Job Applications ({alertsFeed?.saved_jobs_count ?? 0} saved)
                     </p>
                   </Link>
                 </div>

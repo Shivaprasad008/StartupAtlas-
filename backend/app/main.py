@@ -21,6 +21,11 @@ def _ensure_schema_columns():
             ("resume_id", "VARCHAR(36)"),
         ],
         "job_applications": [
+            ("application_status", "VARCHAR(50) DEFAULT 'ready_to_apply' NOT NULL"),
+            ("status_updated_at", "DATETIME"),
+            ("status_source", "VARCHAR(50)"),
+            ("external_confirmed_at", "DATETIME"),
+            ("employer_viewed_at", "DATETIME"),
             ("user_status", "VARCHAR(50)"),
             ("interview_date", "VARCHAR(100)"),
             ("follow_up_date", "VARCHAR(100)"),
@@ -51,6 +56,13 @@ def _ensure_schema_columns():
             for col_name, col_def in cols:
                 if col_name not in existing_cols:
                     conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {col_name} {col_def}"))
+
+
+try:
+    Base.metadata.create_all(bind=engine)
+    _ensure_schema_columns()
+except Exception:
+    pass
 
 
 # Auto-create tables on startup (with graceful fallback if using Alembic)

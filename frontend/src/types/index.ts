@@ -470,12 +470,71 @@ export interface JobApplicationItem {
   ai_match_score?: number | null
   approval_status: string
   sending_status: string
+  application_status?: string
+  status_updated_at?: string | null
+  status_source?: string | null
+  external_confirmed_at?: string | null
+  employer_viewed_at?: string | null
+  user_status?: string | null
+  interview_date?: string | null
+  follow_up_date?: string | null
+  notes?: string | null
   gmail_message_id?: string | null
   error_message?: string | null
   submitted_at?: string | null
   created_at: string
   updated_at: string
   audits: ApplicationAuditItem[]
+  status_events?: ApplicationStatusEventItem[]
+  notifications?: ApplicationNotificationItem[]
+}
+
+export interface ApplicationStatusEventItem {
+  id: string
+  application_id: string
+  previous_status?: string | null
+  new_status: string
+  event_type: string
+  update_source: string
+  updated_by_user_id?: string | null
+  updated_by_role: string
+  notes?: string | null
+  evidence_ref?: string | null
+  created_at: string
+}
+
+export interface ApplicationNotificationItem {
+  id: string
+  user_id: string
+  application_id: string
+  status_event_id?: string | null
+  recipient_email: string
+  notification_type: string
+  title: string
+  message: string
+  is_read: boolean
+  delivery_status: string
+  provider_message_id?: string | null
+  retry_count: number
+  error_details?: string | null
+  sent_at?: string | null
+  created_at: string
+}
+
+export interface NotificationPreference {
+  email_enabled: boolean
+  in_app_enabled: boolean
+  notify_on_submitted: boolean
+  notify_on_under_review: boolean
+  notify_on_shortlisted: boolean
+  notify_on_interview: boolean
+  notify_on_decision: boolean
+}
+
+export interface NotificationsFeedResponse {
+  unread_count: number
+  total: number
+  items: ApplicationNotificationItem[]
 }
 
 export interface ApplicationsDashboard {
@@ -487,5 +546,16 @@ export interface ApplicationsDashboard {
   failed_count: number
   rejected_count: number
   ats_opened_count: number
+  saved_count?: number
+  ready_to_apply_count?: number
+  submitted_count?: number
+  viewed_count?: number
+  under_review_count?: number
+  shortlisted_count?: number
+  interview_count?: number
+  offer_count?: number
+  selected_count?: number
+  withdrawn_count?: number
+  unread_notifications_count?: number
   items: JobApplicationItem[]
 }

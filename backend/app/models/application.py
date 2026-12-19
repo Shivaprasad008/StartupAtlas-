@@ -1,7 +1,7 @@
 from datetime import datetime
 import uuid
 from typing import List, Optional
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, String, Text
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, String, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
@@ -37,6 +37,11 @@ class JobApplication(Base):
 
     approval_status: Mapped[str] = mapped_column(String(50), default="pending_review", nullable=False, index=True)
     sending_status: Mapped[str] = mapped_column(String(50), default="draft", nullable=False, index=True)
+    application_status: Mapped[str] = mapped_column(String(50), default="ready_to_apply", nullable=False, index=True)
+    status_updated_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    status_source: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    external_confirmed_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    employer_viewed_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
     user_status: Mapped[Optional[str]] = mapped_column(String(50), nullable=True, index=True)
     interview_date: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
     follow_up_date: Mapped[Optional[str]] = mapped_column(String(100), nullable=True)
@@ -55,6 +60,8 @@ class JobApplication(Base):
     resume = relationship("Resume")
     approvals: Mapped[List["EmailApproval"]] = relationship("EmailApproval", back_populates="application", cascade="all, delete-orphan")
     audits: Mapped[List["ApplicationAudit"]] = relationship("ApplicationAudit", back_populates="application", cascade="all, delete-orphan")
+    status_events: Mapped[List["ApplicationStatusEvent"]] = relationship("ApplicationStatusEvent", back_populates="application", cascade="all, delete-orphan")
+    notifications: Mapped[List["ApplicationNotification"]] = relationship("ApplicationNotification", back_populates="application", cascade="all, delete-orphan")
 
 
 class EmailApproval(Base):
@@ -94,3 +101,60 @@ class ApplicationAudit(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     application = relationship("JobApplication", back_populates="audits")
+
+
+class ApplicationStatusEvent(Base):
+    __tablename__ = "application_status_events"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    application_id: Mapped[str] = mapped_column(String(36), ForeignKey("job_applications.id", ondelete="CASCADE"), nullable=False, index=True)
+    previous_status: Mapped[Optional[str]] = mapped_column(String(50), nullable=True)
+    new_status: Mapped[str] = mapped_column(String(50), nullable=False, index=True)
+    event_type: Mapped[str] = mapped_column(String(80), nullable=False)
+    update_source: Mapped[str] = mapped_column(String(50), nullable=False)  # candidate | admin_manual | recruiter_manual | ats_webhook | email_delivery | system
+    updated_by_user_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("users.id", ondelete="SET NULL"), nullable=True)
+    updated_by_role: Mapped[str] = mapped_column(String(40), default="system", nullable=False)
+    notes: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    evidence_ref: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+
+    application = relationship("JobApplication", back_populates="status_events")
+
+
+class ApplicationNotification(Base):
+    __tablename__ = "application_notifications"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"), nullable=False, index=True)
+    application_id: Mapped[str] = mapped_column(String(36), ForeignKey("job_applications.id", ondelete="CASCADE"), nullable=False, index=True)
+    status_event_id: Mapped[Optional[str]] = mapped_column(String(36), ForeignKey("application_status_events.id", ondelete="SET NULL"), nullable=True)
+
+    recipient_email: Mapped[str] = mapped_column(String(255), nullable=False)
+    notification_type: Mapped[str] = mapped_column(String(60), nullable=False)
+    title: Mapped[str] = mapped_column(String(250), nullable=False)
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    is_read: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False, index=True)
+
+    delivery_status: Mapped[str] = mapped_column(String(40), default="pending", nullable=False)  # sent | logged_no_smtp | skipped_preference | failed
+    provider_message_id: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
+    retry_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    error_details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    sent_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
+
+    application = relationship("JobApplication", back_populates="notifications")
+
+
+class NotificationPreference(Base):
+    __tablename__ = "notification_preferences"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    user_id: Mapped[str] = mapped_column(String(36), ForeignKey("users.id", ondelete="CASCADE"), unique=True, nullable=False, index=True)
+    email_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    in_app_enabled: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notify_on_submitted: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notify_on_under_review: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notify_on_shortlisted: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notify_on_interview: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    notify_on_decision: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

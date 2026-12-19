@@ -12,7 +12,13 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.encryption import sha256_hex
 from app.core.logging import logger
-from app.models.application import ApplicationAudit, EmailApproval, JobApplication
+from app.models.application import (
+    ApplicationAudit,
+    ApplicationNotification,
+    ApplicationStatusEvent,
+    EmailApproval,
+    JobApplication,
+)
 from app.models.contact import RecruitmentContact
 from app.models.gmail import GmailConnection
 from app.models.job import Job
@@ -28,6 +34,102 @@ from app.schemas.applications import (
 )
 from app.services.gmail_service import GmailSendingService
 from app.services.matching_service import JobMatchingEngine
+from app.services.notification_service import ApplicationNotificationService
+
+VALID_APPLICATION_STATUSES = {
+    "saved",
+    "ready_to_apply",
+    "application_submitted",
+    "employer_viewed",
+    "under_review",
+    "shortlisted",
+    "interview_scheduled",
+    "interview_completed",
+    "offer_received",
+    "selected",
+    "rejected",
+    "withdrawn",
+}
+
+EMPLOYER_ONLY_STATUSES = {
+    "employer_viewed",
+    "under_review",
+    "shortlisted",
+    "interview_scheduled",
+    "interview_completed",
+    "offer_received",
+    "selected",
+    "rejected",
+}
+
+ACTIVE_STAGES = {
+    "saved",
+    "ready_to_apply",
+    "application_submitted",
+    "employer_viewed",
+    "under_review",
+    "shortlisted",
+    "interview_scheduled",
+    "interview_completed",
+}
+
+ALLOWED_TRANSITIONS = {
+    "saved": {"ready_to_apply", "application_submitted", "withdrawn"},
+    "ready_to_apply": {"saved", "application_submitted", "withdrawn"},
+    "application_submitted": {
+        "ready_to_apply",  # candidate corrects accidental confirmation
+        "employer_viewed",
+        "under_review",
+        "shortlisted",
+        "interview_scheduled",
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "employer_viewed": {
+        "under_review",
+        "shortlisted",
+        "interview_scheduled",
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "under_review": {
+        "shortlisted",
+        "interview_scheduled",
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "shortlisted": {
+        "interview_scheduled",
+        "interview_completed",
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "interview_scheduled": {
+        "interview_completed",
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "interview_completed": {
+        "offer_received",
+        "selected",
+        "rejected",
+        "withdrawn",
+    },
+    "offer_received": {"selected", "rejected", "withdrawn"},
+    "selected": set(),
+    "rejected": set(),
+    "withdrawn": set(),
+}
 
 EMAIL_REGEX = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
@@ -541,6 +643,19 @@ class ApplicationTrackingService:
             app.sending_status = "sent"
             app.submitted_at = datetime.now(timezone.utc).replace(tzinfo=None)
             _log_audit(db, app.id, uid, "gmail_sent", "success", f"gmail_message_id={msg_id}")
+            owner = db.query(User).filter(User.id == uid).first()
+            ApplicationTrackingService.record_status_change(
+                db=db,
+                app=app,
+                new_status="application_submitted",
+                update_source="email_delivery",
+                updated_by_user_id=uid,
+                updated_by_role="system",
+                notes=f"Sent via approved Gmail workflow (message_id={msg_id}).",
+                evidence_ref=msg_id,
+                notify_user=owner,
+                commit=False,
+            )
         except Exception as exc:
             app.sending_status = "delivery_failure"
             app.error_message = str(exc)
@@ -551,21 +666,198 @@ class ApplicationTrackingService:
         return app
 
     @staticmethod
-    def get_dashboard(db: Session, user: User) -> ApplicationsDashboardResponse:
-        apps = (
+    def record_status_change(
+        db: Session,
+        app: JobApplication,
+        new_status: str,
+        update_source: str,
+        updated_by_user_id: Optional[str] = None,
+        updated_by_role: str = "system",
+        notes: Optional[str] = None,
+        evidence_ref: Optional[str] = None,
+        interview_date: Optional[str] = None,
+        notify_user: Optional[User] = None,
+        commit: bool = True,
+    ) -> ApplicationStatusEvent:
+        if new_status not in VALID_APPLICATION_STATUSES:
+            raise HTTPException(status_code=400, detail=f"Unsupported application status: {new_status}")
+
+        prev_status = app.application_status or "ready_to_apply"
+        if prev_status == new_status:
+            # Idempotent: avoid duplicate transitions/notifications
+            existing = (
+                db.query(ApplicationStatusEvent)
+                .filter(
+                    ApplicationStatusEvent.application_id == app.id,
+                    ApplicationStatusEvent.new_status == new_status,
+                )
+                .order_by(ApplicationStatusEvent.created_at.desc())
+                .first()
+            )
+            if existing:
+                return existing
+
+        allowed = ALLOWED_TRANSITIONS.get(prev_status, set())
+        if prev_status != new_status and new_status not in allowed:
+            raise HTTPException(
+                status_code=400,
+                detail=f"Invalid status transition from '{prev_status}' to '{new_status}'.",
+            )
+
+        now_utc = datetime.now(timezone.utc).replace(tzinfo=None)
+        app.application_status = new_status
+        app.status_updated_at = now_utc
+        app.status_source = update_source
+        if interview_date is not None:
+            app.interview_date = interview_date
+        if new_status == "application_submitted":
+            if not app.submitted_at:
+                app.submitted_at = now_utc
+            if update_source == "candidate":
+                app.external_confirmed_at = now_utc
+        if new_status == "employer_viewed" and not app.employer_viewed_at:
+            app.employer_viewed_at = now_utc
+
+        event = ApplicationStatusEvent(
+            application_id=app.id,
+            previous_status=prev_status,
+            new_status=new_status,
+            event_type=f"status_{new_status}",
+            update_source=update_source,
+            updated_by_user_id=updated_by_user_id,
+            updated_by_role=updated_by_role,
+            notes=notes,
+            evidence_ref=evidence_ref,
+        )
+        db.add(event)
+        db.flush()
+
+        _log_audit(
+            db,
+            app.id,
+            app.user_id,
+            f"status_changed_{new_status}",
+            "success",
+            f"{prev_status} -> {new_status} via {update_source}",
+        )
+
+        if notify_user is not None:
+            ApplicationNotificationService.notify_status_change(db, notify_user, app, event)
+
+        if commit:
+            db.commit()
+            db.refresh(event)
+        return event
+
+    @staticmethod
+    def confirm_external_submission(
+        db: Session, user: User, app_id: str, submitted: bool, notes: Optional[str] = None
+    ) -> JobApplication:
+        app = db.query(JobApplication).filter(JobApplication.id == app_id, JobApplication.user_id == user.id).first()
+        if not app:
+            raise HTTPException(status_code=404, detail="Application not found.")
+
+        target_status = "application_submitted" if submitted else "ready_to_apply"
+        if submitted:
+            app.sending_status = "ats_submitted"
+        else:
+            app.sending_status = "ats_opened"
+            app.submitted_at = None
+            app.external_confirmed_at = None
+
+        ApplicationTrackingService.record_status_change(
+            db=db,
+            app=app,
+            new_status=target_status,
+            update_source="candidate",
+            updated_by_user_id=user.id,
+            updated_by_role="candidate",
+            notes=notes or ("Candidate confirmed external ATS submission." if submitted else "Candidate reverted submission confirmation."),
+            notify_user=user if submitted else None,
+            commit=True,
+        )
+        db.refresh(app)
+        return app
+
+    @staticmethod
+    def withdraw_application(
+        db: Session, user: User, app_id: str, notes: Optional[str] = None
+    ) -> JobApplication:
+        app = db.query(JobApplication).filter(JobApplication.id == app_id, JobApplication.user_id == user.id).first()
+        if not app:
+            raise HTTPException(status_code=404, detail="Application not found.")
+        ApplicationTrackingService.record_status_change(
+            db=db,
+            app=app,
+            new_status="withdrawn",
+            update_source="candidate",
+            updated_by_user_id=user.id,
+            updated_by_role="candidate",
+            notes=notes or "Candidate withdrew application.",
+            notify_user=user,
+            commit=True,
+        )
+        db.refresh(app)
+        return app
+
+    @staticmethod
+    def get_dashboard(
+        db: Session,
+        user: User,
+        q: Optional[str] = None,
+        status: Optional[str] = None,
+        sort: str = "newest",
+    ) -> ApplicationsDashboardResponse:
+        all_apps = (
             db.query(JobApplication)
             .filter(JobApplication.user_id == user.id)
             .order_by(JobApplication.updated_at.desc())
             .all()
         )
+        filtered = list(all_apps)
+        if q and q.strip():
+            term = q.strip().lower()
+            filtered = [
+                a for a in filtered
+                if term in (a.job_title or "").lower() or term in (a.company_name or "").lower()
+            ]
+        if status and status.strip():
+            st = status.strip().lower()
+            filtered = [a for a in filtered if (a.application_status or "ready_to_apply").lower() == st]
+        if sort == "oldest":
+            filtered.sort(key=lambda a: a.created_at)
+
+        unread_notifs = (
+            db.query(ApplicationNotification)
+            .filter(
+                ApplicationNotification.user_id == user.id,
+                ApplicationNotification.is_read == False,
+            )
+            .count()
+        )
+
+        def _count_status(s: str) -> int:
+            return sum(1 for a in all_apps if (a.application_status or "ready_to_apply") == s)
+
         return ApplicationsDashboardResponse(
-            total_applications=len(apps),
-            draft_count=sum(1 for a in apps if a.sending_status == "draft"),
-            awaiting_confirmation_count=sum(1 for a in apps if a.sending_status == "awaiting_confirmation"),
-            approved_count=sum(1 for a in apps if a.approval_status == "approved"),
-            sent_count=sum(1 for a in apps if a.sending_status == "sent"),
-            failed_count=sum(1 for a in apps if a.sending_status == "delivery_failure"),
-            rejected_count=sum(1 for a in apps if a.sending_status == "rejected"),
-            ats_opened_count=sum(1 for a in apps if a.sending_status == "ats_opened"),
-            items=[ApplicationResponse.model_validate(a) for a in apps],
+            total_applications=len(all_apps),
+            draft_count=sum(1 for a in all_apps if a.sending_status == "draft"),
+            awaiting_confirmation_count=sum(1 for a in all_apps if a.sending_status == "awaiting_confirmation"),
+            approved_count=sum(1 for a in all_apps if a.approval_status == "approved"),
+            sent_count=sum(1 for a in all_apps if a.sending_status == "sent"),
+            failed_count=sum(1 for a in all_apps if a.sending_status == "delivery_failure"),
+            rejected_count=_count_status("rejected") or sum(1 for a in all_apps if a.sending_status == "rejected"),
+            ats_opened_count=sum(1 for a in all_apps if a.sending_status == "ats_opened"),
+            saved_count=_count_status("saved"),
+            ready_to_apply_count=_count_status("ready_to_apply"),
+            submitted_count=_count_status("application_submitted"),
+            viewed_count=_count_status("employer_viewed"),
+            under_review_count=_count_status("under_review"),
+            shortlisted_count=_count_status("shortlisted"),
+            interview_count=_count_status("interview_scheduled") + _count_status("interview_completed"),
+            offer_count=_count_status("offer_received"),
+            selected_count=_count_status("selected"),
+            withdrawn_count=_count_status("withdrawn"),
+            unread_notifications_count=unread_notifs,
+            items=[ApplicationResponse.model_validate(a) for a in filtered],
         )

@@ -1,6 +1,13 @@
 import { apiClient } from './api-client'
 import { AuthService } from './auth-service'
-import { ApplicationsDashboard, GmailStatus, JobApplicationItem } from '@/types'
+import {
+  ApplicationsDashboard,
+  ApplicationStatusEventItem,
+  GmailStatus,
+  JobApplicationItem,
+  NotificationPreference,
+  NotificationsFeedResponse,
+} from '@/types'
 
 export const ApplicationService = {
   async getGmailStatus(): Promise<GmailStatus> {
@@ -75,9 +82,102 @@ export const ApplicationService = {
     })
   },
 
-  async getDashboard(): Promise<ApplicationsDashboard> {
-    return apiClient<ApplicationsDashboard>('/applications', {
+  async getDashboard(params?: {
+    q?: string
+    status?: string
+    sort?: 'newest' | 'oldest'
+  }): Promise<ApplicationsDashboard> {
+    const qs = new URLSearchParams()
+    if (params?.q) qs.set('q', params.q)
+    if (params?.status) qs.set('status', params.status)
+    if (params?.sort) qs.set('sort', params.sort)
+    const query = qs.toString()
+    return apiClient<ApplicationsDashboard>(`/applications${query ? `?${query}` : ''}`, {
       headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async confirmExternalSubmission(
+    appId: string,
+    submitted: boolean,
+    notes?: string
+  ): Promise<JobApplicationItem> {
+    return apiClient<JobApplicationItem>(`/applications/${appId}/confirm-external`, {
+      method: 'POST',
+      headers: AuthService.getAuthHeaders(),
+      body: JSON.stringify({ submitted, notes }),
+    })
+  },
+
+  async withdrawApplication(appId: string): Promise<JobApplicationItem> {
+    return apiClient<JobApplicationItem>(`/applications/${appId}/withdraw`, {
+      method: 'POST',
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async getTimeline(appId: string): Promise<ApplicationStatusEventItem[]> {
+    return apiClient<ApplicationStatusEventItem[]>(`/applications/${appId}/timeline`, {
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async getNotificationsFeed(): Promise<NotificationsFeedResponse> {
+    return apiClient<NotificationsFeedResponse>('/applications/notifications/feed', {
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async markNotificationRead(notifId: string): Promise<{ success: boolean }> {
+    return apiClient(`/applications/notifications/${notifId}/read`, {
+      method: 'POST',
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async markAllNotificationsRead(): Promise<{ success: boolean }> {
+    return apiClient('/applications/notifications/read-all', {
+      method: 'POST',
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async getNotificationPreferences(): Promise<NotificationPreference> {
+    return apiClient<NotificationPreference>('/applications/notifications/preferences', {
+      headers: AuthService.getAuthHeaders(),
+    })
+  },
+
+  async updateNotificationPreferences(payload: NotificationPreference): Promise<NotificationPreference> {
+    return apiClient<NotificationPreference>('/applications/notifications/preferences', {
+      method: 'PUT',
+      headers: AuthService.getAuthHeaders(),
+      body: JSON.stringify(payload),
+    })
+  },
+
+  async adminListApplications(adminKey: string, q?: string): Promise<JobApplicationItem[]> {
+    const qs = q ? `?q=${encodeURIComponent(q)}` : ''
+    return apiClient<JobApplicationItem[]>(`/applications/admin/all${qs}`, {
+      headers: {
+        ...AuthService.getAuthHeaders(),
+        'x-admin-key': adminKey,
+      },
+    })
+  },
+
+  async adminUpdateEmployerStatus(
+    appId: string,
+    payload: { new_status: string; notes?: string; interview_date?: string; evidence_ref?: string },
+    adminKey: string
+  ): Promise<JobApplicationItem> {
+    return apiClient<JobApplicationItem>(`/applications/${appId}/employer-status`, {
+      method: 'POST',
+      headers: {
+        ...AuthService.getAuthHeaders(),
+        'x-admin-key': adminKey,
+      },
+      body: JSON.stringify(payload),
     })
   },
 
