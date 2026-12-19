@@ -59,17 +59,19 @@ module.exports = {
         subtle: 'var(--border-subtle)',
         'hover-border': 'var(--border-hover)',
 
-        // Curated Brand Accents
+        // Curated Brand Accents (Restrained Navy / Blue / Teal SaaS)
         startup: {
-          purple: '#8B5CF6',
-          coral: '#FF6B6B',
-          orange: '#FF9F43',
-          emerald: '#10B981',
-          yellow: '#FACC15',
-          pink: '#EC4899',
-          teal: '#14B8A6',
-          indigo: '#6366F1',
-          cyan: '#06B6D4',
+          navy: '#0F172A',
+          blue: '#2563EB',
+          purple: '#2563EB',
+          coral: '#DC2626',
+          orange: '#D97706',
+          emerald: '#15803D',
+          yellow: '#D97706',
+          pink: '#0F766E',
+          teal: '#0F766E',
+          indigo: '#2563EB',
+          cyan: '#0F766E',
         },
         charcoal: {
           900: 'var(--charcoal-900)',

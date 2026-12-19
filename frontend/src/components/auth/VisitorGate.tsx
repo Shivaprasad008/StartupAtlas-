@@ -87,7 +87,7 @@ export default function VisitorGate() {
       {/* Subtle visitor preview countdown pill while within 60 seconds */}
       {!expired && (
         <div className="fixed bottom-5 left-5 z-40 px-3 py-1.5 rounded-full bg-surface/95 border border-subtle shadow-sm text-[11px] font-medium text-muted flex items-center gap-1.5">
-          <Clock className="w-3.5 h-3.5 text-[#4F46E5]" />
+          <Clock className="w-3.5 h-3.5 text-[#2563EB]" />
           <span>Preview: {secondsLeft}s remaining</span>
         </div>
       )}
@@ -101,7 +101,7 @@ export default function VisitorGate() {
           aria-labelledby="visitor-gate-title"
         >
           <div className="max-w-md w-full rounded-2xl bg-surface border border-subtle shadow-2xl p-6 sm:p-7 space-y-5 text-center">
-            <div className="w-11 h-11 mx-auto rounded-xl bg-[#4F46E5]/10 text-[#4F46E5] flex items-center justify-center">
+            <div className="w-11 h-11 mx-auto rounded-xl bg-[#2563EB]/10 text-[#2563EB] flex items-center justify-center">
               <Lock className="w-5 h-5" />
             </div>
 
@@ -117,7 +117,7 @@ export default function VisitorGate() {
             <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
               <Link
                 href={`/login?redirect=${returnTarget}`}
-                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-sm font-semibold transition-colors"
+                className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold transition-colors"
               >
                 <LogIn className="w-4 h-4" />
                 <span>Sign In</span>

@@ -163,17 +163,17 @@ function ApplicationsContent() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-10">
+      <div className="max-w-6xl mx-auto px-4 py-10">
         <div className="glass-panel p-6 rounded-xl animate-pulse h-48" />
       </div>
     )
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-500">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
             <Send className="w-3.5 h-3.5" />
             <span>Email Approval Center & Tracker</span>
           </div>
@@ -210,7 +210,7 @@ function ApplicationsContent() {
       {/* Gmail Connection Card */}
       <div className="glass-panel p-4 rounded-xl border border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${gmail?.connected ? 'bg-emerald-500/15 text-emerald-500' : 'bg-indigo-500/15 text-indigo-500'}`}>
+          <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${gmail?.connected ? 'bg-emerald-500/15 text-emerald-500' : 'bg-indigo-500/15 text-[#2563EB]'}`}>
             <Mail className="w-5 h-5" />
           </div>
           <div>
@@ -219,7 +219,7 @@ function ApplicationsContent() {
             </div>
             <div className="text-[11px] text-muted">
               {gmail?.connected
-                ? `Status: ${gmail.status} • Least-privilege gmail.send scope • Tokens encrypted on backend`
+                ? `Status: ${gmail.status} â€¢ Least-privilege gmail.send scope â€¢ Tokens encrypted on backend`
                 : gmail?.oauth_configured
                 ? 'Authorize Gmail via Google OAuth 2.0 to receive confirmation emails and send approved applications.'
                 : 'Google OAuth credentials (GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET) not yet configured in backend/.env.'}
@@ -287,14 +287,14 @@ function ApplicationsContent() {
                 }}
                 className={`w-full text-left p-3.5 rounded-xl border transition-all ${
                   selectedApp?.id === item.id
-                    ? 'border-indigo-500 bg-indigo-500/5'
-                    : 'border-subtle glass-panel hover:border-indigo-500/40'
+                    ? 'border-[#2563EB] bg-indigo-500/5'
+                    : 'border-subtle glass-panel hover:border-[#2563EB]/40'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <div className="text-xs font-bold text-main truncate">{item.job_title}</div>
-                    <div className="text-[11px] text-muted truncate">{item.company_name} • {item.location_text || 'India'}</div>
+                    <div className="text-[11px] text-muted truncate">{item.company_name} â€¢ {item.location_text || 'India'}</div>
                   </div>
                   <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase bg-secondary text-main border border-subtle flex-shrink-0">
                     {item.sending_status.replace(/_/g, ' ')}
@@ -303,7 +303,7 @@ function ApplicationsContent() {
                 <div className="mt-2 flex items-center justify-between text-[10px] text-muted">
                   <span>{item.application_method === 'email_application' ? `HR: ${item.recipient_email || 'Pending'}` : 'Official ATS Portal'}</span>
                   {item.ai_match_score !== null && item.ai_match_score !== undefined && (
-                    <span className="font-semibold text-indigo-500">{item.ai_match_score}% Match</span>
+                    <span className="font-semibold text-[#2563EB]">{item.ai_match_score}% Match</span>
                   )}
                 </div>
               </button>
@@ -318,7 +318,7 @@ function ApplicationsContent() {
                 <div>
                   <h3 className="text-base font-bold text-main font-heading">{selectedApp.job_title}</h3>
                   <p className="text-xs text-muted">
-                    {selectedApp.company_name} • Method:{' '}
+                    {selectedApp.company_name} â€¢ Method:{' '}
                     <span className="font-semibold text-main">
                       {selectedApp.application_method === 'email_application' ? 'Email Application' : 'Official ATS Application'}
                     </span>
@@ -338,7 +338,7 @@ function ApplicationsContent() {
               </div>
 
               {selectedApp.application_method === 'official_ats_application' ? (
-                <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/20 space-y-2 text-xs">
+                <div className="p-4 rounded-xl bg-indigo-500/10 border border-[#2563EB]/20 space-y-2 text-xs">
                   <div className="font-bold text-main">Official ATS Application Required</div>
                   <p className="text-muted">
                     HR email is not published for this vacancy. Use the official job application link above to submit your reviewed profile directly on the employer&apos;s ATS portal.
@@ -409,7 +409,7 @@ function ApplicationsContent() {
 
                   {selectedApp.gmail_message_id && (
                     <div className="text-[11px] text-emerald-500 font-medium">
-                      Gmail API accepted send request • Message ID: {selectedApp.gmail_message_id}
+                      Gmail API accepted send request â€¢ Message ID: {selectedApp.gmail_message_id}
                     </div>
                   )}
                 </div>
@@ -426,7 +426,7 @@ function ApplicationsContent() {
                     {selectedApp.audits.map(a => (
                       <div key={a.id} className="text-[11px] text-muted flex items-center justify-between">
                         <span>
-                          <span className="font-semibold text-main">{a.event_type}</span> ({a.result}) — {a.details}
+                          <span className="font-semibold text-main">{a.event_type}</span> ({a.result}) â€” {a.details}
                         </span>
                         <span className="text-[10px]">{new Date(a.created_at).toLocaleString()}</span>
                       </div>
@@ -448,7 +448,7 @@ function ApplicationsContent() {
 
 export default function ApplicationsPage() {
   return (
-    <Suspense fallback={<div className="max-w-7xl mx-auto px-4 py-10 text-xs text-muted">Loading...</div>}>
+    <Suspense fallback={<div className="max-w-6xl mx-auto px-4 py-10 text-xs text-muted">Loading...</div>}>
       <ApplicationsContent />
     </Suspense>
   )

@@ -226,7 +226,7 @@ export default function ResumeCenterPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-500">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB]">
             <FileText className="w-3.5 h-3.5" />
             <span>Resume Center & Profile Review</span>
           </div>
@@ -267,10 +267,10 @@ export default function ResumeCenterPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         <div className="lg:col-span-5 glass-panel p-4 rounded-xl border border-subtle space-y-3">
           <h2 className="text-sm font-bold text-main font-heading flex items-center gap-2">
-            <Upload className="w-4 h-4 text-indigo-500" />
+            <Upload className="w-4 h-4 text-[#2563EB]" />
             <span>Upload Resume (PDF / DOCX)</span>
           </h2>
-          <label className="block border-2 border-dashed border-border hover:border-indigo-500 rounded-xl p-5 text-center cursor-pointer transition-colors">
+          <label className="block border-2 border-dashed border-border hover:border-[#2563EB] rounded-xl p-5 text-center cursor-pointer transition-colors">
             <input
               type="file"
               accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
@@ -278,7 +278,7 @@ export default function ResumeCenterPage() {
               disabled={uploading}
               className="hidden"
             />
-            <Upload className="w-6 h-6 text-indigo-500 mx-auto mb-2" />
+            <Upload className="w-6 h-6 text-[#2563EB] mx-auto mb-2" />
             <div className="text-xs font-semibold text-main">
               {uploading ? 'Analyzing resume...' : 'Click to upload PDF or DOCX (max 5 MB)'}
             </div>
@@ -298,7 +298,7 @@ export default function ResumeCenterPage() {
                 <div
                   key={r.id}
                   className={`p-2.5 rounded-lg border flex items-center justify-between gap-2 text-xs ${
-                    r.is_active ? 'border-indigo-500/50 bg-indigo-500/5' : 'border-subtle bg-secondary/40'
+                    r.is_active ? 'border-[#2563EB]/50 bg-indigo-500/5' : 'border-subtle bg-secondary/40'
                   }`}
                 >
                   <div className="min-w-0">
@@ -307,7 +307,7 @@ export default function ResumeCenterPage() {
                     </div>
                     <div className="text-[11px] text-muted flex items-center gap-2">
                       <span>{(r.file_size_bytes / 1024).toFixed(1)} KB</span>
-                      <span>•</span>
+                      <span>â€¢</span>
                       <span className={r.review_status === 'confirmed' ? 'text-emerald-500 font-medium' : 'text-amber-500 font-medium'}>
                         {r.review_status === 'confirmed' ? 'Confirmed' : 'Pending Review'}
                       </span>
@@ -326,7 +326,7 @@ export default function ResumeCenterPage() {
                       </button>
                     )}
                     {r.is_active && (
-                      <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-500 text-[10px] font-bold">
+                      <span className="px-2 py-0.5 rounded bg-indigo-500/15 text-[#2563EB] text-[10px] font-bold">
                         ACTIVE
                       </span>
                     )}
@@ -395,10 +395,10 @@ export default function ResumeCenterPage() {
             <select value={expLevel} onChange={e => setExpLevel(e.target.value)} className="w-full h-10 px-3 rounded-lg bg-input border border-border text-xs text-main">
               <option value="fresher">Fresher</option>
               <option value="internship">Internship Experience</option>
-              <option value="0-1">0–1 years</option>
-              <option value="1-3">1–3 years</option>
-              <option value="3-5">3–5 years</option>
-              <option value="5-10">5–10 years</option>
+              <option value="0-1">0â€“1 years</option>
+              <option value="1-3">1â€“3 years</option>
+              <option value="3-5">3â€“5 years</option>
+              <option value="5-10">5â€“10 years</option>
               <option value="10+">10+ years</option>
             </select>
           </div>
@@ -431,7 +431,7 @@ export default function ResumeCenterPage() {
             <button
               type="button"
               onClick={() => setEducation([...education, { degree: '', institution: '', graduation_year: '' }])}
-              className="text-[11px] text-indigo-500 font-semibold flex items-center gap-1"
+              className="text-[11px] text-[#2563EB] font-semibold flex items-center gap-1"
             >
               <Plus className="w-3 h-3" /> Add Education
             </button>
@@ -463,7 +463,7 @@ export default function ResumeCenterPage() {
             <button
               type="button"
               onClick={() => setProjects([...projects, { name: '', description: '', tech_stack: [] }])}
-              className="text-[11px] text-indigo-500 font-semibold flex items-center gap-1"
+              className="text-[11px] text-[#2563EB] font-semibold flex items-center gap-1"
             >
               <Plus className="w-3 h-3" /> Add Project
             </button>
@@ -515,7 +515,7 @@ export default function ResumeCenterPage() {
               <span>{saving ? 'Saving...' : 'Confirm & Save Profile'}</span>
             </button>
           </div>
-          <Link href="/dashboard" className="text-xs font-semibold text-indigo-500 hover:underline flex items-center gap-1">
+          <Link href="/dashboard" className="text-xs font-semibold text-[#2563EB] hover:underline flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Continue to AI Job Assistant & Recommendations</span>
             <ArrowRight className="w-3.5 h-3.5" />

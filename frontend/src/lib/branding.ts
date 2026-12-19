@@ -1,5 +1,5 @@
 /**
- * Brand Atlas — StartupAtlas India Brand Identity & Color System
+ * Brand Atlas â€” StartupAtlas India Brand Identity & Color System
  * 
  * Provides verified official brand colors for recognized Indian startups,
  * deterministic stable fallbacks for unverified entities, and accessible
@@ -235,18 +235,18 @@ export const VERIFIED_COMPANY_BRANDS: Record<string, VerifiedBrandDef> = {
   // Sarvam AI: Deep Sovereign Indigo & Electric Cyan
   'sarvam-ai': {
     name: 'Sarvam AI',
-    primary: '#4F46E5',
+    primary: '#2563EB',
     secondary: '#06B6D4',
-    accent: '#4F46E5',
-    border: '#4F46E5',
+    accent: '#2563EB',
+    border: '#2563EB',
     surfaceTint: 'rgba(79, 70, 229, 0.08)'
   },
   'sarvam': {
     name: 'Sarvam AI',
-    primary: '#4F46E5',
+    primary: '#2563EB',
     secondary: '#06B6D4',
-    accent: '#4F46E5',
-    border: '#4F46E5',
+    accent: '#2563EB',
+    border: '#2563EB',
     surfaceTint: 'rgba(79, 70, 229, 0.08)'
   },
   // Krutrim: Krutrim Flame Orange
@@ -609,7 +609,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'ai-ml': {
     name: 'AI & Machine Learning',
     slug: 'ai-ml',
-    icon: '🤖',
+    icon: 'ðŸ¤–',
     colorClass: 'text-purple-400',
     chipClass: 'domain-chip-ai',
     description: 'Generative AI, Computer Vision, Indic LLMs & Automation',
@@ -618,8 +618,8 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'backend': {
     name: 'Backend & Full Stack',
     slug: 'backend',
-    icon: '💻',
-    colorClass: 'text-indigo-400',
+    icon: 'ðŸ’»',
+    colorClass: 'text-blue-400',
     chipClass: 'domain-chip-backend',
     description: 'APIs, Distributed Systems, Cloud & Full Stack',
     queryUrl: '/jobs?role_category=Software+%26+Backend'
@@ -627,7 +627,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'fintech': {
     name: 'Fintech & Payments',
     slug: 'fintech',
-    icon: '💳',
+    icon: 'ðŸ’³',
     colorClass: 'text-emerald-400',
     chipClass: 'domain-chip-fintech',
     description: 'Payments, Neobanking, Lending & Wealth Management',
@@ -636,7 +636,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'saas': {
     name: 'B2B SaaS',
     slug: 'saas',
-    icon: '☁️',
+    icon: 'â˜ï¸',
     colorClass: 'text-teal-400',
     chipClass: 'domain-chip-saas',
     description: 'Enterprise workflows, Developer Tools & Cloud Software',
@@ -645,7 +645,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'data': {
     name: 'Data Analytics',
     slug: 'data',
-    icon: '📊',
+    icon: 'ðŸ“Š',
     colorClass: 'text-cyan-400',
     chipClass: 'domain-chip-data',
     description: 'Data Engineering, BI, Analytics & Pipelines',
@@ -654,7 +654,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'product': {
     name: 'Product Management',
     slug: 'product',
-    icon: '🎯',
+    icon: 'ðŸŽ¯',
     colorClass: 'text-amber-400',
     chipClass: 'domain-chip-product',
     description: 'Product Strategy, UX Roadmap & Technical PM',
@@ -663,7 +663,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'marketing': {
     name: 'Marketing & Growth',
     slug: 'marketing',
-    icon: '🚀',
+    icon: 'ðŸš€',
     colorClass: 'text-pink-400',
     chipClass: 'domain-chip-growth',
     description: 'Performance Marketing, Developer Relations & Growth',
@@ -672,7 +672,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'fresher': {
     name: 'Fresher Graduate Roles',
     slug: 'fresher',
-    icon: '🎓',
+    icon: 'ðŸŽ“',
     colorClass: 'text-emerald-400',
     chipClass: 'domain-chip-fresher',
     description: '0 Years / Early Career / Campus Graduate Openings',
@@ -681,7 +681,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'edtech': {
     name: 'EdTech & Upskilling',
     slug: 'edtech',
-    icon: '📚',
+    icon: 'ðŸ“š',
     colorClass: 'text-orange-400',
     chipClass: 'domain-chip-edtech',
     description: 'Online Learning, Higher Education & Career Acceleration',
@@ -690,7 +690,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'healthtech': {
     name: 'HealthTech & Bio',
     slug: 'healthtech',
-    icon: '🩺',
+    icon: 'ðŸ©º',
     colorClass: 'text-rose-400',
     chipClass: 'domain-chip-healthtech',
     description: 'Digital Health, Diagnostics, Telemedicine & Wellness',
@@ -699,7 +699,7 @@ export const DOMAIN_METAS: Record<string, DomainMeta> = {
   'hrtech': {
     name: 'HRTech & Payroll',
     slug: 'hrtech',
-    icon: '👥',
+    icon: 'ðŸ‘¥',
     colorClass: 'text-pink-400',
     chipClass: 'domain-chip-hrtech',
     description: 'Talent Acquisition, People Operations & Global Payroll',
@@ -712,8 +712,8 @@ export function getDomainMeta(slugOrName?: string): DomainMeta {
     return {
       name: 'Technology',
       slug: 'tech',
-      icon: '🚀',
-      colorClass: 'text-indigo-400',
+      icon: 'ðŸš€',
+      colorClass: 'text-blue-400',
       chipClass: 'domain-chip-saas'
     }
   }
@@ -726,8 +726,8 @@ export function getDomainMeta(slugOrName?: string): DomainMeta {
   return {
     name: slugOrName,
     slug: key,
-    icon: '⚡',
-    colorClass: 'text-indigo-400',
+    icon: 'âš¡',
+    colorClass: 'text-blue-400',
     chipClass: 'domain-chip-saas'
   }
 }

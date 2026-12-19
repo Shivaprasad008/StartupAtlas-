@@ -133,7 +133,7 @@ export function LiveApplyButton({
                 href={safeUrl(activeFallbackUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-primary text-xs px-4 py-2 flex items-center gap-1.5 bg-[#4F46E5] hover:bg-[#4338CA]"
+                className="btn-primary text-xs px-4 py-2 flex items-center gap-1.5 bg-[#2563EB] hover:bg-[#1D4ED8]"
               >
                 <Globe className="w-3.5 h-3.5" />
                 <span>Visit Official Careers Portal</span>

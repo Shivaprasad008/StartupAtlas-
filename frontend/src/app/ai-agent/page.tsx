@@ -52,7 +52,7 @@ function renderInlineMarkdown(line: string) {
           href={linkMatch[2]}
           target="_blank"
           rel="noopener noreferrer"
-          className="underline text-[#4F46E5] dark:text-indigo-400 hover:opacity-80"
+          className="underline text-[#2563EB] dark:text-blue-400 hover:opacity-80"
         >
           {linkMatch[1]}
         </a>
@@ -72,7 +72,7 @@ function renderFormattedMessage(content: string) {
         if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
           return (
             <div key={i} className="flex gap-2 pl-1">
-              <span className="opacity-70">•</span>
+              <span className="opacity-70">â€¢</span>
               <span className="flex-1">{renderInlineMarkdown(trimmed.slice(2))}</span>
             </div>
           )
@@ -495,7 +495,7 @@ export default function AIAgentPage() {
                 <PanelLeftOpen className="w-4 h-4" />
               </button>
             )}
-            <Sparkles className="w-4 h-4 text-[#4F46E5] flex-shrink-0" />
+            <Sparkles className="w-4 h-4 text-[#2563EB] flex-shrink-0" />
             <h1 className="text-xs sm:text-sm font-bold text-main truncate">{activeTitle}</h1>
             <span
               className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 ${
@@ -537,7 +537,7 @@ export default function AIAgentPage() {
           <button
             type="button"
             onClick={startNewChat}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[11px] font-semibold transition-colors cursor-pointer flex-shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-semibold transition-colors cursor-pointer flex-shrink-0"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Chat</span>
@@ -549,7 +549,7 @@ export default function AIAgentPage() {
           <div className={`max-w-3xl mx-auto ${messages.length === 0 ? 'min-h-full flex flex-col justify-end pb-4' : 'space-y-4'}`}>
             {messages.length === 0 ? (
               <div className="flex flex-col items-center justify-center text-center gap-3 py-6">
-                <div className="w-9 h-9 rounded-xl bg-[#4F46E5] flex items-center justify-center text-white shadow-sm">
+                <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div className="space-y-1 max-w-md">
@@ -566,7 +566,7 @@ export default function AIAgentPage() {
                       key={s}
                       type="button"
                       onClick={() => sendMessage(s)}
-                      className="px-3 py-1.5 rounded-full bg-surface border border-subtle hover:border-[#4F46E5] hover:text-[#4F46E5] text-xs font-medium text-main transition-colors cursor-pointer"
+                      className="px-3 py-1.5 rounded-full bg-surface border border-subtle hover:border-[#2563EB] hover:text-[#2563EB] text-xs font-medium text-main transition-colors cursor-pointer"
                     >
                       {s}
                     </button>
@@ -705,7 +705,7 @@ export default function AIAgentPage() {
             {sending && (
               <div className="flex justify-start">
                 <div className="rounded-lg px-3.5 py-2.5 bg-surface border border-subtle text-xs text-muted flex items-center gap-2">
-                  <RefreshCw className="w-3.5 h-3.5 text-[#4F46E5] animate-spin" />
+                  <RefreshCw className="w-3.5 h-3.5 text-[#2563EB] animate-spin" />
                   <span>Generating response...</span>
                 </div>
               </div>
@@ -752,7 +752,7 @@ export default function AIAgentPage() {
                 e.preventDefault()
                 sendMessage(input)
               }}
-              className="flex items-center gap-2 rounded-2xl border border-subtle bg-background px-2.5 py-1.5 shadow-sm focus-within:border-[#4F46E5] transition-colors"
+              className="flex items-center gap-2 rounded-2xl border border-subtle bg-background px-2.5 py-1.5 shadow-sm focus-within:border-[#2563EB] transition-colors"
             >
               <input
                 ref={fileInputRef}
@@ -812,7 +812,7 @@ export default function AIAgentPage() {
                 <button
                   type="submit"
                   disabled={!input.trim() && !pendingFile}
-                  className="p-2.5 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white disabled:opacity-40 transition-colors cursor-pointer flex-shrink-0"
+                  className="p-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40 transition-colors cursor-pointer flex-shrink-0"
                   aria-label="Send message"
                 >
                   <Send className="w-4 h-4" />

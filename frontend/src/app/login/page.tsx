@@ -57,7 +57,7 @@ function LoginContent() {
           <div>
             {/* Header Brand */}
             <div className="flex items-center gap-2 mb-8">
-              <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center font-bold text-white text-sm shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm shadow-sm">
                 S
               </div>
               <span className="font-bold text-main text-sm tracking-tight">StartupAtlas India</span>

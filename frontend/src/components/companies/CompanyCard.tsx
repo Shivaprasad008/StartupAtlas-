@@ -18,11 +18,8 @@ export default function CompanyCard({ company }: CompanyCardProps) {
 
   return (
     <div
-      className="company-brand-card p-3.5 rounded-xl flex flex-col justify-between group transition-all duration-200 relative overflow-hidden"
-      style={{
-        borderTop: `3px solid ${accent}`,
-        ...(brand.cssVars as React.CSSProperties),
-      }}
+      className="company-brand-card p-4 rounded-lg flex flex-col justify-between group transition-colors relative overflow-hidden"
+      style={brand.cssVars as React.CSSProperties}
     >
       <div>
         {/* Top Header: Original Brand Logo + Verification & Stage */}
@@ -36,7 +33,7 @@ export default function CompanyCard({ company }: CompanyCardProps) {
               sizeClass="w-12 h-12"
             />
             <div className="min-w-0">
-              <span className="font-bold text-sm text-main hover:text-[#4F46E5] transition-colors truncate block font-heading">
+              <span className="font-bold text-sm text-main hover:text-[#2563EB] transition-colors truncate block font-heading">
                 {company.name}
               </span>
               {company.company_stage && (
@@ -91,7 +88,7 @@ export default function CompanyCard({ company }: CompanyCardProps) {
           </Link>
           <Link
             href={`/jobs?q=${encodeURIComponent(company.name)}`}
-            className="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-500 text-[11px] font-semibold flex items-center gap-1 transition-colors"
+            className="px-2.5 py-1 rounded-md bg-[#2563EB]/10 hover:bg-[#2563EB]/20 text-[#2563EB] dark:text-blue-400 text-[11px] font-medium flex items-center gap-1 transition-colors"
           >
             <span>Open Jobs</span>
             <ArrowRight className="w-3 h-3" />

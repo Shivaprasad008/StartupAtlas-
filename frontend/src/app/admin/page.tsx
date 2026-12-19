@@ -179,7 +179,7 @@ export default function AdminPage() {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
       {/* Admin Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-white/10 pb-6">
         <div>
@@ -187,7 +187,7 @@ export default function AdminPage() {
             <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
               Live Verification & Operations Engine
             </span>
-            <span className="text-xs text-slate-400">• Authenticated</span>
+            <span className="text-xs text-slate-400">â€¢ Authenticated</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-extrabold text-charcoal dark:text-white tracking-tight">Admin & Source Registry</h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
@@ -227,19 +227,19 @@ export default function AdminPage() {
           <span className="text-2xl font-black text-main">{summary?.total_jobs ?? '...'}</span>
         </div>
         <div className="glass-panel p-4 rounded-xl border border-emerald-500/30 bg-emerald-500/5">
-          <span className="text-[11px] text-emerald-400 block mb-1">✅ Verified Live & Open</span>
+          <span className="text-[11px] text-emerald-400 block mb-1">âœ… Verified Live & Open</span>
           <span className="text-2xl font-black text-emerald-400">{summary?.verified_open ?? '...'}</span>
         </div>
         <div className="glass-panel p-4 rounded-xl border border-rose-500/30 bg-rose-500/5">
-          <span className="text-[11px] text-rose-400 block mb-1">❌ Broken Links (404/410)</span>
+          <span className="text-[11px] text-rose-400 block mb-1">âŒ Broken Links (404/410)</span>
           <span className="text-2xl font-black text-rose-400">{summary?.link_errors ?? '...'}</span>
         </div>
         <div className="glass-panel p-4 rounded-xl border border-amber-500/30 bg-amber-500/5">
-          <span className="text-[11px] text-amber-400 block mb-1">⚠️ Needs Reverification</span>
+          <span className="text-[11px] text-amber-400 block mb-1">âš ï¸ Needs Reverification</span>
           <span className="text-2xl font-black text-amber-400">{summary?.needs_reverification ?? '...'}</span>
         </div>
         <div className="glass-panel p-4 rounded-xl border border-slate-500/30 bg-slate-500/5 col-span-2 sm:col-span-1">
-          <span className="text-[11px] text-slate-400 block mb-1">⛔ Closed / Redirected</span>
+          <span className="text-[11px] text-slate-400 block mb-1">â›” Closed / Redirected</span>
           <span className="text-2xl font-black text-slate-300">{summary?.closed ?? '...'}</span>
         </div>
       </div>
@@ -271,7 +271,7 @@ export default function AdminPage() {
           <button
             onClick={handleTriggerVerifyAll}
             disabled={verifyingAll}
-            className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600/30 transition-all flex items-center gap-2"
+            className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#2563EB]/20 text-indigo-300 border border-[#2563EB]/30 hover:bg-[#2563EB]/30 transition-all flex items-center gap-2"
           >
             <RotateCw className={`w-3.5 h-3.5 ${verifyingAll ? 'animate-spin' : ''}`} />
             <span>{verifyingAll ? 'Verifying URLs...' : 'Re-verify All Links'}</span>
@@ -295,7 +295,7 @@ export default function AdminPage() {
 
         {brokenLinks.length === 0 ? (
           <div className="p-6 rounded-xl bg-emerald-500/5 border border-emerald-500/20 text-center text-xs text-emerald-400">
-            ✅ No broken links currently flagged! All application links have passed verification.
+            âœ… No broken links currently flagged! All application links have passed verification.
           </div>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-subtle">
@@ -338,7 +338,7 @@ export default function AdminPage() {
                           href={item.fallback_careers_url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-indigo-400 hover:underline flex items-center gap-1 text-[11px]"
+                          className="text-blue-400 hover:underline flex items-center gap-1 text-[11px]"
                         >
                           <Globe className="w-3 h-3" />
                           <span className="truncate max-w-[120px]">{item.fallback_careers_url}</span>
@@ -499,7 +499,7 @@ export default function AdminPage() {
                     <div>
                       <p className="font-bold text-charcoal dark:text-white">{src.name}</p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        Type: <span className="capitalize font-medium">{src.source_type}</span> • Health:{' '}
+                        Type: <span className="capitalize font-medium">{src.source_type}</span> â€¢ Health:{' '}
                         <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{src.source_health || 'healthy'}</span>
                       </p>
                     </div>

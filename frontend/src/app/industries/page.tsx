@@ -24,7 +24,7 @@ export default function IndustriesPage() {
   }, [])
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-main tracking-tight">Explore by Startup Industry</h1>
         <p className="text-sm text-muted mt-1">
@@ -61,7 +61,7 @@ export default function IndustriesPage() {
               </div>
               <div className="mt-4 pt-3 border-t border-subtle flex items-center justify-between text-xs text-startup-purple font-semibold">
                 <span>View Startups</span>
-                <span>→</span>
+                <span>â†’</span>
               </div>
             </Link>
           ))}

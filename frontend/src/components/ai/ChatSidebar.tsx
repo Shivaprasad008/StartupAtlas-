@@ -102,7 +102,7 @@ export default function ChatSidebar({
         <div className="p-3.5 border-b border-subtle space-y-2.5">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center text-white shadow-sm">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <div>
@@ -130,7 +130,7 @@ export default function ChatSidebar({
               onNewChat()
               onCloseMobile()
             }}
-            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
+            className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>New Chat</span>
@@ -143,7 +143,7 @@ export default function ChatSidebar({
               value={searchQuery}
               onChange={e => onSearchChange(e.target.value)}
               placeholder="Search conversations..."
-              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-background border border-subtle text-xs text-main placeholder:text-muted focus:outline-none focus:border-[#4F46E5]"
+              className="w-full pl-8 pr-3 py-1.5 rounded-lg bg-background border border-subtle text-xs text-main placeholder:text-muted focus:outline-none focus:border-[#2563EB]"
             />
           </div>
         </div>
@@ -163,7 +163,7 @@ export default function ChatSidebar({
                       key={conv.id}
                       className={`group relative flex items-center gap-2 px-2.5 py-2 rounded-xl text-xs transition-colors ${
                         isActive
-                          ? 'bg-[#4F46E5]/10 text-main border border-[#4F46E5]/25 font-semibold'
+                          ? 'bg-[#2563EB]/10 text-main border border-[#2563EB]/25 font-semibold'
                           : 'text-muted hover:text-main hover:bg-secondary/70 border border-transparent'
                       }`}
                     >
@@ -184,7 +184,7 @@ export default function ChatSidebar({
                             value={renameValue}
                             onChange={e => setRenameValue(e.target.value)}
                             onBlur={() => setRenamingId(null)}
-                            className="w-full px-1.5 py-0.5 rounded bg-background border border-[#4F46E5] text-xs text-main focus:outline-none"
+                            className="w-full px-1.5 py-0.5 rounded bg-background border border-[#2563EB] text-xs text-main focus:outline-none"
                           />
                         </form>
                       ) : (

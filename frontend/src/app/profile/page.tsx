@@ -188,7 +188,7 @@ export default function ProfilePage() {
           <button
             type="button"
             onClick={loadUser}
-            className="px-4 py-2 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold cursor-pointer"
+            className="px-4 py-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -204,7 +204,7 @@ export default function ProfilePage() {
       {/* Top Banner & Header */}
       <div className="glass-panel p-6 sm:p-8 rounded-2xl border border-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#4F46E5] flex items-center justify-center font-bold text-lg text-white flex-shrink-0">
+          <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-[#2563EB] flex items-center justify-center font-bold text-lg text-white flex-shrink-0">
             {(user.name || 'U').charAt(0).toUpperCase()}
           </div>
           <div>
@@ -217,7 +217,7 @@ export default function ProfilePage() {
             <p className="text-xs text-muted mt-0.5 flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-dim" />
               <span>{user.email}</span>
-              <span className="text-dim">•</span>
+              <span className="text-dim">â€¢</span>
               <span>Member since {new Date(user.created_at).toLocaleDateString()}</span>
             </p>
           </div>
@@ -364,7 +364,7 @@ export default function ProfilePage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-subtle">
           <div>
             <h2 className="text-base font-bold text-main flex items-center gap-2">
-              <Bell className="w-4 h-4 text-[#4F46E5]" />
+              <Bell className="w-4 h-4 text-[#2563EB]" />
               <span>Job Alerts</span>
             </h2>
             <p className="text-xs text-muted mt-0.5">
@@ -436,7 +436,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={creatingAlert || !alertTitle.trim()}
-              className="w-full h-[34px] px-3 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
+              className="w-full h-[34px] px-3 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 disabled:opacity-50 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>{creatingAlert ? 'Adding...' : 'Create Alert'}</span>
@@ -493,9 +493,9 @@ export default function ProfilePage() {
                     </div>
                     <p className="text-[11px] text-muted mt-0.5">
                       {a.matched_jobs_count} matching open jobs
-                      {a.city ? ` • ${a.city}` : ''}
-                      {a.work_mode ? ` • ${a.work_mode}` : ''}
-                      {a.fresher_only ? ' • Fresher' : ''}
+                      {a.city ? ` â€¢ ${a.city}` : ''}
+                      {a.work_mode ? ` â€¢ ${a.work_mode}` : ''}
+                      {a.fresher_only ? ' â€¢ Fresher' : ''}
                     </p>
                   </div>
                   <div className="flex items-center gap-2 flex-shrink-0">
@@ -534,10 +534,10 @@ export default function ProfilePage() {
       <div className="glass-panel p-6 sm:p-8 rounded-xl border border-subtle space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-subtle">
           <h2 className="text-base font-bold text-main flex items-center gap-2">
-            <Bookmark className="w-4 h-4 text-[#4F46E5]" />
+            <Bookmark className="w-4 h-4 text-[#2563EB]" />
             <span>Saved Jobs ({savedJobs.length})</span>
           </h2>
-          <Link href="/jobs" className="text-xs text-[#4F46E5] hover:underline font-medium">
+          <Link href="/jobs" className="text-xs text-[#2563EB] hover:underline font-medium">
             Browse Jobs
           </Link>
         </div>
@@ -547,17 +547,17 @@ export default function ProfilePage() {
             {savedJobs.map(s => (
               <div key={s.id} className="p-3.5 flex items-center justify-between gap-3">
                 <div className="min-w-0">
-                  <Link href={`/jobs/${s.job_id}`} className="text-xs font-semibold text-main hover:text-[#4F46E5] truncate block">
+                  <Link href={`/jobs/${s.job_id}`} className="text-xs font-semibold text-main hover:text-[#2563EB] truncate block">
                     {s.job.title}
                   </Link>
                   <p className="text-[11px] text-muted truncate">
-                    {s.job.company?.name || 'Startup'} • {s.job.city || 'India'} • {s.job.work_mode || 'Onsite'}
+                    {s.job.company?.name || 'Startup'} â€¢ {s.job.city || 'India'} â€¢ {s.job.work_mode || 'Onsite'}
                   </p>
                 </div>
                 <div className="flex items-center gap-2 flex-shrink-0">
                   <Link
                     href={`/jobs/${s.job_id}`}
-                    className="px-2.5 py-1 rounded-md bg-[#4F46E5] text-white text-[11px] font-medium"
+                    className="px-2.5 py-1 rounded-md bg-[#2563EB] text-white text-[11px] font-medium"
                   >
                     View
                   </Link>

@@ -300,9 +300,9 @@ export default function FloatingAIAssistant() {
                             key={j.id}
                             href={`/jobs/${j.id}`}
                             onClick={() => setOpen(false)}
-                            className="block p-2 rounded-xl bg-white dark:bg-surface border border-[#E7E6EA] dark:border-subtle hover:border-[#4F46E5] text-[11px] font-semibold text-[#172033] dark:text-main truncate"
+                            className="block p-2 rounded-xl bg-white dark:bg-surface border border-[#E7E6EA] dark:border-subtle hover:border-[#2563EB] text-[11px] font-semibold text-[#172033] dark:text-main truncate"
                           >
-                            {j.title} — {j.company?.name}
+                            {j.title} â€” {j.company?.name}
                           </Link>
                         ))}
                       </div>
@@ -314,7 +314,7 @@ export default function FloatingAIAssistant() {
                             key={act}
                             type="button"
                             onClick={() => handleSend(act)}
-                            className="px-2 py-1 rounded-full bg-white dark:bg-surface border border-[#E7E6EA] dark:border-subtle hover:border-[#4F46E5] hover:text-[#4F46E5] text-[10px] font-medium text-[#172033] dark:text-main transition-colors cursor-pointer"
+                            className="px-2 py-1 rounded-full bg-white dark:bg-surface border border-[#E7E6EA] dark:border-subtle hover:border-[#2563EB] hover:text-[#2563EB] text-[10px] font-medium text-[#172033] dark:text-main transition-colors cursor-pointer"
                           >
                             {act}
                           </button>
@@ -328,7 +328,7 @@ export default function FloatingAIAssistant() {
               {sending && (
                 <div className="flex justify-start">
                   <div className="rounded-lg px-3.5 py-2 bg-[#F2F0FA] dark:bg-secondary border border-[#E7E6EA] dark:border-subtle text-[11px] text-[#687386] dark:text-muted flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-[#4F46E5] animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-[#2563EB] animate-pulse" />
                     <span>Generating response...</span>
                   </div>
                 </div>
@@ -404,7 +404,7 @@ export default function FloatingAIAssistant() {
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="p-2 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] text-white disabled:opacity-40 cursor-pointer flex-shrink-0 transition-colors"
+              className="p-2 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40 cursor-pointer flex-shrink-0 transition-colors"
               aria-label="Send message"
             >
               <Send className="w-4 h-4" />
@@ -415,9 +415,9 @@ export default function FloatingAIAssistant() {
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="h-11 px-4 rounded-full bg-[#171B34] hover:bg-[#23294d] text-white text-xs font-semibold shadow-lg border border-white/10 flex items-center gap-2 transition-colors cursor-pointer"
+          className="h-10 px-4 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-medium shadow-md border border-white/10 flex items-center gap-2 transition-colors cursor-pointer"
         >
-          <MessageSquare className="w-4 h-4 text-indigo-400" />
+          <MessageSquare className="w-4 h-4 text-blue-400" />
           <span>Career Assistant</span>
         </button>
       )}

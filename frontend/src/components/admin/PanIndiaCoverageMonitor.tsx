@@ -54,7 +54,7 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
     setMsg(null)
     try {
       const res = await AdminService.syncStateCoverage(stateName, adminKey)
-      setMsg(`${stateName}: ${res.sync_status} (created ${res.created}, discovered ${res.discovered})${res.error ? ` — ${res.error}` : ''}`)
+      setMsg(`${stateName}: ${res.sync_status} (created ${res.created}, discovered ${res.discovered})${res.error ? ` â€” ${res.error}` : ''}`)
       await loadCoverage()
     } catch (err: any) {
       setMsg(err.message || `Failed to sync ${stateName}`)
@@ -111,12 +111,12 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-bold text-main font-heading flex items-center gap-2">
-            <MapPin className="w-4 h-4 text-indigo-500" />
+            <MapPin className="w-4 h-4 text-[#2563EB]" />
             <span>Pan-India Job Coverage Monitor (All 36 States & UTs)</span>
           </h2>
           <p className="text-xs text-muted">
             {data
-              ? `${data.total_locations} locations • ${data.locations_with_jobs} with live jobs • ${data.zero_result_locations} zero-result • ${data.failed_locations} failed • ${data.pending_locations} pending`
+              ? `${data.total_locations} locations â€¢ ${data.locations_with_jobs} with live jobs â€¢ ${data.zero_result_locations} zero-result â€¢ ${data.failed_locations} failed â€¢ ${data.pending_locations} pending`
               : 'Loading coverage...'}
           </p>
         </div>
@@ -141,8 +141,8 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
       </div>
 
       {msg && (
-        <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-indigo-500/30 text-xs text-main flex items-center gap-2">
-          <AlertCircle className="w-3.5 h-3.5 text-indigo-500 flex-shrink-0" />
+        <div className="p-2.5 rounded-lg bg-indigo-500/10 border border-[#2563EB]/30 text-xs text-main flex items-center gap-2">
+          <AlertCircle className="w-3.5 h-3.5 text-[#2563EB] flex-shrink-0" />
           <span>{msg}</span>
         </div>
       )}
@@ -155,7 +155,7 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
             onClick={() => handleExportCsv(b.key)}
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-secondary hover:bg-secondary/80 border border-subtle text-[11px] font-medium text-main cursor-pointer"
           >
-            <Download className="w-3 h-3 text-[#4F46E5]" />
+            <Download className="w-3 h-3 text-[#2563EB]" />
             <span>{b.label}</span>
           </button>
         ))}
@@ -188,7 +188,7 @@ export default function PanIndiaCoverageMonitor({ adminKey }: { adminKey: string
                 <td className="py-2 px-2 text-muted">{r.office_jobs}</td>
                 <td className="py-2 px-2 text-muted">{r.companies_count}</td>
                 <td className="py-2 px-2 text-muted">
-                  {r.last_successful_sync ? new Date(r.last_successful_sync).toLocaleDateString() : '—'}
+                  {r.last_successful_sync ? new Date(r.last_successful_sync).toLocaleDateString() : 'â€”'}
                 </td>
                 <td className="py-2 px-2">
                   <span

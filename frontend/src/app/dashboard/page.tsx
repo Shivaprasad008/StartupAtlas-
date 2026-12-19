@@ -48,7 +48,7 @@ const STARTUP_HUBS = [
 const TOP_DOMAINS = [
   {
     name: 'AI & Machine Learning',
-    icon: '🤖',
+    icon: 'ðŸ¤–',
     colorClass: 'text-purple-400',
     chipClass: 'domain-chip-ai',
     href: '/jobs?role_category=AI+%26+Machine+Learning',
@@ -56,15 +56,15 @@ const TOP_DOMAINS = [
   },
   {
     name: 'Backend & Full Stack',
-    icon: '💻',
-    colorClass: 'text-indigo-400',
+    icon: 'ðŸ’»',
+    colorClass: 'text-blue-400',
     chipClass: 'domain-chip-backend',
     href: '/jobs?role_category=Software+%26+Backend',
     queryKey: 'backend'
   },
   {
     name: 'Fintech & Payments',
-    icon: '💳',
+    icon: 'ðŸ’³',
     colorClass: 'text-emerald-400',
     chipClass: 'domain-chip-fintech',
     href: '/companies?industry=fintech',
@@ -72,7 +72,7 @@ const TOP_DOMAINS = [
   },
   {
     name: 'B2B SaaS',
-    icon: '☁️',
+    icon: 'â˜ï¸',
     colorClass: 'text-teal-400',
     chipClass: 'domain-chip-saas',
     href: '/companies?industry=saas',
@@ -80,7 +80,7 @@ const TOP_DOMAINS = [
   },
   {
     name: 'Data Analytics',
-    icon: '📊',
+    icon: 'ðŸ“Š',
     colorClass: 'text-cyan-400',
     chipClass: 'domain-chip-data',
     href: '/jobs?role_category=Data+%26+Analytics',
@@ -88,7 +88,7 @@ const TOP_DOMAINS = [
   },
   {
     name: 'Product Management',
-    icon: '🎯',
+    icon: 'ðŸŽ¯',
     colorClass: 'text-amber-400',
     chipClass: 'domain-chip-product',
     href: '/jobs?role_category=Product+%26+Design',
@@ -96,7 +96,7 @@ const TOP_DOMAINS = [
   },
   {
     name: 'Marketing & Growth',
-    icon: '🚀',
+    icon: 'ðŸš€',
     colorClass: 'text-pink-400',
     chipClass: 'domain-chip-growth',
     href: '/jobs?role_category=Marketing+%26+Sales',
@@ -104,7 +104,7 @@ const TOP_DOMAINS = [
   },
   {
     name: 'Fresher Graduate Roles',
-    icon: '🎓',
+    icon: 'ðŸŽ“',
     colorClass: 'text-emerald-400',
     chipClass: 'domain-chip-fresher',
     href: '/jobs?fresher_only=true',
@@ -214,7 +214,7 @@ function DashboardInner() {
   const profileScore = calculateProfileScore()
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
       
       {/* SECTION 4.A: WELCOME SECTION */}
       <section className="rounded-xl glass-panel p-5 sm:p-6 border border-subtle">
@@ -247,11 +247,11 @@ function DashboardInner() {
                   <UserCheck className="w-3.5 h-3.5 text-emerald-500" />
                   <span>Profile Strength</span>
                 </span>
-                <span className="font-bold text-[#4F46E5] dark:text-indigo-400">{profileScore}%</span>
+                <span className="font-bold text-[#2563EB] dark:text-blue-400">{profileScore}%</span>
               </div>
               <div className="w-full h-1.5 bg-secondary rounded-full overflow-hidden">
                 <div 
-                  className="h-full bg-[#4F46E5] rounded-full transition-all duration-300"
+                  className="h-full bg-[#2563EB] rounded-full transition-all duration-300"
                   style={{ width: `${profileScore}%` }}
                 />
               </div>
@@ -260,7 +260,7 @@ function DashboardInner() {
                   href="/profile"
                   className="inline-block mt-2 text-[11px] text-startup-purple hover:underline font-medium"
                 >
-                  + Add preferences to improve match accuracy →
+                  + Add preferences to improve match accuracy â†’
                 </Link>
               )}
               <div className="grid grid-cols-2 gap-2 mt-3 pt-3 border-t border-white/5 text-center">
@@ -375,7 +375,7 @@ function DashboardInner() {
               </span>
             </div>
             <p className="text-xs text-muted mt-0.5">
-              Direct application URLs with verified source provenance (approx. 90–120px compact rows)
+              Direct application URLs with verified source provenance (approx. 90â€“120px compact rows)
             </p>
           </div>
 
@@ -424,7 +424,7 @@ function DashboardInner() {
               href="/jobs"
               className="text-xs text-startup-purple hover:underline flex items-center gap-1 font-semibold pl-2"
             >
-              <span>Full Feed →</span>
+              <span>Full Feed â†’</span>
             </Link>
           </div>
         </div>
@@ -548,7 +548,7 @@ function DashboardInner() {
                 </span>
               </h3>
               <p className="text-xs text-muted mt-1 leading-relaxed max-w-2xl">
-                Every listing on StartupJobs India is tied to canonical applicant tracking systems (Greenhouse, Lever, Ashby, Darwinbox) or official startup careers pages. Listings are verified with periodic health checks. We never claim a job is live merely because it exists in our index—all postings link directly to source portals.
+                Every listing on StartupJobs India is tied to canonical applicant tracking systems (Greenhouse, Lever, Ashby, Darwinbox) or official startup careers pages. Listings are verified with periodic health checks. We never claim a job is live merely because it exists in our indexâ€”all postings link directly to source portals.
               </p>
             </div>
           </div>
@@ -576,7 +576,7 @@ function DashboardInner() {
 export default function DashboardPage() {
   return (
     <Suspense fallback={
-      <div className="max-w-7xl mx-auto px-4 py-16 text-center text-muted">
+      <div className="max-w-6xl mx-auto px-4 py-16 text-center text-muted">
         <div className="w-8 h-8 rounded-full border-2 border-startup-purple/30 border-t-startup-purple animate-spin mx-auto mb-3" />
         <p className="text-xs">Connecting to verified startup intelligence feed...</p>
       </div>

@@ -73,7 +73,7 @@ function RegisterContent() {
           <div>
             {/* Header Brand */}
             <div className="flex items-center gap-2 mb-6">
-              <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center font-bold text-white text-sm shadow-sm">
+              <div className="w-7 h-7 rounded-lg bg-[#2563EB] flex items-center justify-center font-bold text-white text-sm shadow-sm">
                 S
               </div>
               <span className="font-bold text-main text-sm tracking-tight">StartupAtlas India</span>
@@ -176,7 +176,7 @@ function RegisterContent() {
                     type={showPassword ? 'text' : 'password'}
                     value={password}
                     onChange={e => setPassword(e.target.value)}
-                    placeholder="••••••••"
+                    placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
                     required
                     className="w-full pl-10 pr-10 py-2 text-xs bg-input border border-border rounded-xl text-main placeholder-muted focus:outline-none focus:border-startup-purple"
                   />

@@ -42,7 +42,7 @@ export function ResumeAnalysisCard({ analysis }: { analysis: any }) {
           </div>
           <div>
             <p className="text-xs font-bold text-main">{analysis.filename}</p>
-            <p className="text-[10px] text-muted">Version {analysis.version || 1} • Parsed Profile</p>
+            <p className="text-[10px] text-muted">Version {analysis.version || 1} â€¢ Parsed Profile</p>
           </div>
         </div>
         <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/15 text-emerald-500 border border-emerald-500/25">
@@ -128,8 +128,8 @@ export function ResumeAnalysisCard({ analysis }: { analysis: any }) {
       </div>
 
       {analysis.suggestions?.length > 0 && (
-        <div className="p-2.5 rounded-xl bg-indigo-500/5 border border-indigo-500/20">
-          <p className="text-[11px] font-bold text-indigo-500 flex items-center gap-1 mb-1">
+        <div className="p-2.5 rounded-xl bg-indigo-500/5 border border-[#2563EB]/20">
+          <p className="text-[11px] font-bold text-[#2563EB] flex items-center gap-1 mb-1">
             <Sparkles className="w-3.5 h-3.5" /> Resume Improvement Suggestions
           </p>
           <ul className="space-y-1 text-[11px] text-muted list-disc pl-4">
@@ -160,13 +160,13 @@ export function JobResultsGrid({
         const logoUrl = job.company?.logo_url
         const salary =
           job.salary_min || job.salary_max
-            ? `₹${job.salary_min || ''}–${job.salary_max || ''}`
+            ? `â‚¹${job.salary_min || ''}â€“${job.salary_max || ''}`
             : 'Competitive'
         const expText =
           job.experience_label ||
           (job.experience_min !== null && job.experience_min !== undefined
-            ? `${job.experience_min}–${job.experience_max ?? '+'} yrs`
-            : '0–2 yrs')
+            ? `${job.experience_min}â€“${job.experience_max ?? '+'} yrs`
+            : '0â€“2 yrs')
         return (
           <div
             key={job.id}
@@ -178,7 +178,7 @@ export function JobResultsGrid({
                   {logoUrl ? (
                     <img src={logoUrl} alt={companyName} className="w-8 h-8 rounded-lg object-cover border border-subtle flex-shrink-0" />
                   ) : (
-                    <div className="w-8 h-8 rounded-lg bg-[#4F46E5] text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#2563EB] text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
                       {companyName.charAt(0).toUpperCase()}
                     </div>
                   )}
@@ -201,7 +201,7 @@ export function JobResultsGrid({
                   <MapPin className="w-3 h-3" /> {job.city || job.location_text || 'India'}
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <Briefcase className="w-3 h-3" /> {job.work_mode || 'Onsite'} • {expText}
+                  <Briefcase className="w-3 h-3" /> {job.work_mode || 'Onsite'} â€¢ {expText}
                 </span>
                 <span className="font-semibold text-main">{salary}</span>
               </div>
@@ -221,7 +221,7 @@ export function JobResultsGrid({
                   href={job.application_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[10px] text-indigo-500 hover:underline truncate max-w-full"
+                  className="inline-flex items-center gap-1 text-[10px] text-[#2563EB] hover:underline truncate max-w-full"
                 >
                   <ExternalLink className="w-3 h-3 flex-shrink-0" />
                   <span className="truncate">Official Application Link</span>
@@ -239,7 +239,7 @@ export function JobResultsGrid({
               <button
                 type="button"
                 onClick={() => onApplyJob(job)}
-                className="px-2.5 py-1 rounded-md bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[10px] font-semibold transition-colors cursor-pointer"
+                className="px-2.5 py-1 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[10px] font-semibold transition-colors cursor-pointer"
               >
                 Apply
               </button>
@@ -290,7 +290,7 @@ export function ApplicationTrackerCard({
             <div>
               <p className="text-xs font-bold text-main">{app.job_title}</p>
               <p className="text-[11px] text-muted">
-                {app.company_name} • {app.location_text || 'India'} • Applied{' '}
+                {app.company_name} â€¢ {app.location_text || 'India'} â€¢ Applied{' '}
                 {new Date(app.application_date).toLocaleDateString()}
               </p>
             </div>
@@ -438,7 +438,7 @@ export function InterviewPrepCard({ prep }: { prep: any }) {
   if (!prep) return null
   return (
     <div className="mt-3 rounded-2xl border border-subtle bg-surface p-4 space-y-3 shadow-sm">
-      <p className="text-xs font-bold text-main">Interview Preparation — {prep.role}</p>
+      <p className="text-xs font-bold text-main">Interview Preparation â€” {prep.role}</p>
       <div className="space-y-2 text-xs">
         <div>
           <p className="text-[11px] font-bold text-purple-500 mb-1">Technical Questions</p>
@@ -447,7 +447,7 @@ export function InterviewPrepCard({ prep }: { prep: any }) {
           </ul>
         </div>
         <div>
-          <p className="text-[11px] font-bold text-indigo-500 mb-1">Behavioral Questions</p>
+          <p className="text-[11px] font-bold text-[#2563EB] mb-1">Behavioral Questions</p>
           <ul className="space-y-1 text-[11px] text-muted list-disc pl-4">
             {prep.behavioral_questions?.map((q: string, i: number) => <li key={i}>{q}</li>)}
           </ul>

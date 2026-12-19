@@ -150,10 +150,10 @@ export default function AICareerHub() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <Link
           href="/dashboard/resume"
-          className="glass-panel p-4 rounded-xl border border-subtle hover:border-indigo-500/50 flex items-center justify-between transition-all"
+          className="glass-panel p-4 rounded-xl border border-subtle hover:border-[#2563EB]/50 flex items-center justify-between transition-all"
         >
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center">
+            <div className="w-9 h-9 rounded-lg bg-indigo-500/15 text-[#2563EB] flex items-center justify-center">
               <FileText className="w-4 h-4" />
             </div>
             <div>
@@ -163,7 +163,7 @@ export default function AICareerHub() {
               </div>
             </div>
           </div>
-          <span className="text-xs font-semibold text-indigo-500">Open →</span>
+          <span className="text-xs font-semibold text-[#2563EB]">Open â†’</span>
         </Link>
 
         <Link
@@ -179,7 +179,7 @@ export default function AICareerHub() {
               <div className="text-[11px] text-muted">Connect Gmail, approve & track apps</div>
             </div>
           </div>
-          <span className="text-xs font-semibold text-emerald-500">Open →</span>
+          <span className="text-xs font-semibold text-emerald-500">Open â†’</span>
         </Link>
 
         <button
@@ -212,8 +212,8 @@ export default function AICareerHub() {
 
       {/* Conversational AI Onboarding (only shown if missing questions) */}
       {onboarding && !onboarding.onboarding_completed && onboarding.missing_questions.length > 0 && (
-        <div className="glass-panel p-5 rounded-xl border border-indigo-500/30 space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-indigo-500 uppercase tracking-wider">
+        <div className="glass-panel p-5 rounded-xl border border-[#2563EB]/30 space-y-3">
+          <div className="flex items-center gap-2 text-xs font-bold text-[#2563EB] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Quick AI Preference Setup ({onboarding.missing_questions.length} items)</span>
           </div>
@@ -245,10 +245,10 @@ export default function AICareerHub() {
             >
               <option value="Fresher">Fresher</option>
               <option value="Internship experience">Internship experience</option>
-              <option value="0–1 years">0–1 years</option>
-              <option value="1–3 years">1–3 years</option>
-              <option value="3–5 years">3–5 years</option>
-              <option value="5–10 years">5–10 years</option>
+              <option value="0â€“1 years">0â€“1 years</option>
+              <option value="1â€“3 years">1â€“3 years</option>
+              <option value="3â€“5 years">3â€“5 years</option>
+              <option value="5â€“10 years">5â€“10 years</option>
             </select>
             <select
               value={selectedMode}
@@ -275,7 +275,7 @@ export default function AICareerHub() {
       <div className="glass-panel p-4 rounded-xl border border-subtle space-y-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-main font-heading flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-indigo-500" />
+            <Sparkles className="w-4 h-4 text-[#2563EB]" />
             <span>AI Job Search Assistant</span>
           </h2>
           <span className="text-[11px] text-muted">Searches real live verified startup vacancies</span>
@@ -311,7 +311,7 @@ export default function AICareerHub() {
               {aiResult.follow_up_question && (
                 <button
                   onClick={e => handleAISearch(e as any, true)}
-                  className="text-indigo-500 underline ml-1"
+                  className="text-[#2563EB] underline ml-1"
                 >
                   {aiResult.follow_up_question}
                 </button>
@@ -322,11 +322,11 @@ export default function AICareerHub() {
                 {aiResult.jobs.slice(0, 6).map(job => (
                   <div key={job.id} className="p-3 rounded-xl border border-subtle bg-secondary/40 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <Link href={`/jobs/${job.id}`} className="text-xs font-bold text-main hover:text-indigo-500 truncate block">
+                      <Link href={`/jobs/${job.id}`} className="text-xs font-bold text-main hover:text-[#2563EB] truncate block">
                         {job.title}
                       </Link>
                       <div className="text-[11px] text-muted truncate">
-                        {job.company.name} • {job.city || 'India'} • {job.work_mode || 'Standard'}
+                        {job.company.name} â€¢ {job.city || 'India'} â€¢ {job.work_mode || 'Standard'}
                       </div>
                     </div>
                     <button
@@ -350,14 +350,14 @@ export default function AICareerHub() {
           <div>
             <h2 className="text-lg font-bold text-main font-heading">Recommended Jobs for You</h2>
             <p className="text-xs text-muted">
-              {recs ? `${recs.excellent_count} Excellent (80–100%) • ${recs.good_count} Good (60–79%) • ${recs.potential_count} Potential (<60%)` : 'Personalized matches'}
+              {recs ? `${recs.excellent_count} Excellent (80â€“100%) â€¢ ${recs.good_count} Good (60â€“79%) â€¢ ${recs.potential_count} Potential (<60%)` : 'Personalized matches'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <select value={category} onChange={e => setCategory(e.target.value)} className="h-8 px-2.5 rounded-lg bg-input border border-border text-xs text-main">
               <option value="">Best Matches (All)</option>
               <option value="excellent">Excellent Matches (80%+)</option>
-              <option value="good">Good Matches (60–79%)</option>
+              <option value="good">Good Matches (60â€“79%)</option>
               <option value="potential">Potential Matches</option>
             </select>
             <select value={workMode} onChange={e => setWorkMode(e.target.value)} className="h-8 px-2.5 rounded-lg bg-input border border-border text-xs text-main">
@@ -407,16 +407,16 @@ export default function AICareerHub() {
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <Link href={`/jobs/${rec.job.id}`} className="text-sm font-bold text-main hover:text-indigo-500 truncate block font-heading">
+                      <Link href={`/jobs/${rec.job.id}`} className="text-sm font-bold text-main hover:text-[#2563EB] truncate block font-heading">
                         {rec.job.title}
                       </Link>
                       <div className="text-xs text-muted flex items-center gap-2 mt-0.5">
                         <span className="font-semibold text-main">{rec.job.company.name}</span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span className="flex items-center gap-0.5">
                           <MapPin className="w-3 h-3" /> {rec.job.city || 'India'}
                         </span>
-                        <span>•</span>
+                        <span>â€¢</span>
                         <span className="flex items-center gap-0.5">
                           <Briefcase className="w-3 h-3" /> {rec.job.work_mode || 'Standard'}
                         </span>
@@ -429,7 +429,7 @@ export default function AICareerHub() {
                           rec.match_category === 'excellent'
                             ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30'
                             : rec.match_category === 'good'
-                            ? 'bg-indigo-500/15 text-indigo-500 border border-indigo-500/30'
+                            ? 'bg-indigo-500/15 text-[#2563EB] border border-[#2563EB]/30'
                             : 'bg-amber-500/15 text-amber-500 border border-amber-500/30'
                         }`}
                       >
@@ -453,7 +453,7 @@ export default function AICareerHub() {
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-subtle">
                     <button
                       onClick={() => setExpandedGapId(isExpanded ? null : rec.id)}
-                      className="text-[11px] font-semibold text-indigo-500 flex items-center gap-1"
+                      className="text-[11px] font-semibold text-[#2563EB] flex items-center gap-1"
                     >
                       <span>Skill Gap Analysis</span>
                       {isExpanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
@@ -502,7 +502,7 @@ export default function AICareerHub() {
                       </div>
                       {rec.skill_gap.learning_suggestions.length > 0 && (
                         <div>
-                          <span className="font-bold text-indigo-500">Suggestions: </span>
+                          <span className="font-bold text-[#2563EB]">Suggestions: </span>
                           <span className="text-muted">{rec.skill_gap.learning_suggestions[0]}</span>
                         </div>
                       )}

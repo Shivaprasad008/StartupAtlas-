@@ -1,429 +1,827 @@
 'use client'
 
-import { useState, useEffect } from 'react'
-import { useParams } from 'next/navigation'
-import Link from 'next/link'
-import CompactJobRow from '@/components/jobs/CompactJobRow'
-import EmptyState from '@/components/ui/EmptyState'
-import CompanyLogo from '@/components/companies/CompanyLogo'
-import { CompanyService } from '@/services/company-service'
-import { safeUrl } from '@/lib/utils'
-import { getCompanyBrandTheme, getDomainMeta } from '@/lib/branding'
-import { CompanyDetail, JobListItem, RecruitmentContact } from '@/types'
-import { 
-  Building2, 
-  MapPin, 
-  Globe, 
-  ExternalLink, 
-  ShieldCheck, 
-  Briefcase, 
-  Mail, 
-  Calendar, 
-  Users, 
+import { useEffect, useRef, useState, useCallback } from 'react'
+import { useRouter } from 'next/navigation'
+import { AuthService } from '@/services/auth-service'
+import { AIService, ConversationSummaryItem } from '@/services/ai-service'
+import { ApplicationService } from '@/services/application-service'
+import { JobListItem } from '@/types'
+import ChatSidebar from '@/components/ai/ChatSidebar'
+import {
+  ApplicationTrackerCard,
+  GuidedSetupCard,
+  InterviewPrepCard,
+  JobResultsGrid,
+  ResumeAnalysisCard,
+} from '@/components/ai/ChatMessageCards'
+import {
   Sparkles,
-  ArrowLeft
+  Send,
+  Paperclip,
+  Mic,
+  MicOff,
+  PanelLeftOpen,
+  FileText,
+  X,
+  Plus,
+  Copy,
+  Check,
+  RotateCcw,
+  Square,
+  RefreshCw,
 } from 'lucide-react'
 
-export default function CompanyProfilePage() {
-  const params = useParams()
-  const slug = params?.slug as string
-
-  const [company, setCompany] = useState<CompanyDetail | null>(null)
-  const [jobs, setJobs] = useState<JobListItem[]>([])
-  const [contacts, setContacts] = useState<RecruitmentContact[]>([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    if (!slug) return
-
-    async function loadProfile() {
-      try {
-        const [compData, jobsData, contactsData] = await Promise.allSettled([
-          CompanyService.getCompanyBySlug(slug),
-          CompanyService.getCompanyJobs(slug),
-          CompanyService.getCompanyContacts(slug)
-        ])
-
-        if (compData.status === 'fulfilled') setCompany(compData.value)
-        if (jobsData.status === 'fulfilled') setJobs(jobsData.value)
-        if (contactsData.status === 'fulfilled') setContacts(contactsData.value)
-      } catch (err) {
-        console.error('Failed to load profile:', err)
-      } finally {
-        setLoading(false)
-      }
+function renderInlineMarkdown(line: string) {
+  const parts = line.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\))/g)
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={idx} className="font-semibold">{part.slice(2, -2)}</strong>
     }
-    loadProfile()
-  }, [slug])
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code key={idx} className="px-1 py-0.5 rounded bg-black/10 dark:bg-white/10 text-[12px] font-mono">
+          {part.slice(1, -1)}
+        </code>
+      )
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/)
+    if (linkMatch) {
+      return (
+        <a
+          key={idx}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline text-[#2563EB] dark:text-blue-400 hover:opacity-80"
+        >
+          {linkMatch[1]}
+        </a>
+      )
+    }
+    return <span key={idx}>{part}</span>
+  })
+}
 
-  if (loading) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-20 text-center text-muted">
-        <div className="w-8 h-8 rounded-full border-2 border-startup-purple/30 border-t-startup-purple animate-spin mx-auto mb-3" />
-        <p className="text-xs">Loading verified startup profile...</p>
-      </div>
-    )
-  }
-
-  if (!company) {
-    return (
-      <div className="max-w-6xl mx-auto px-4 py-16">
-        <EmptyState
-          title="Startup Not Found"
-          description={`No startup directory profile exists with identifier: ${slug}`}
-          actionLabel="Return to Directory"
-          actionHref="/companies"
-        />
-      </div>
-    )
-  }
-
-  const brand = getCompanyBrandTheme(company)
-  const primaryIndustry = company.industries[0]?.name || 'Technology'
-  const domain = getDomainMeta(company.industries[0]?.slug || company.industries[0]?.name)
-  const monogram = company.name.slice(0, 2).toUpperCase()
-
-  const mapSearchUrl = company.office_address
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.name} ${company.office_address}`)}`
-    : company.city
-    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${company.name} ${company.city} India`)}`
-    : null
-
+function renderFormattedMessage(content: string) {
+  const lines = content.split('\n')
   return (
-    <div 
-      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
-      style={brand.cssVars as React.CSSProperties}
-    >
-      {/* Back Link */}
-      <Link 
-        href="/companies"
-        className="inline-flex items-center gap-1.5 text-xs text-muted hover:text-main transition-colors"
-      >
-        <ArrowLeft className="w-3.5 h-3.5" />
-        <span>Back to Startup Directory</span>
-      </Link>
-
-      {/* Profile Header Hero with Brand Atlas Accent */}
-      <div 
-        className="glass-panel p-6 sm:p-8 rounded-2xl relative overflow-hidden border border-subtle"
-        style={{ 
-          borderTop: `4px solid ${brand.accentColor}`,
-          background: `linear-gradient(180deg, ${brand.surfaceTint} 0%, var(--card) 100%)`
-        }}
-      >
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="flex items-center gap-5">
-            <CompanyLogo
-              name={company.name}
-              logoUrl={company.logo_url}
-              accentColor={company.brand_primary_color || brand.accentColor}
-              surfaceTint={brand.surfaceTint}
-              sizeClass="w-16 h-16 sm:w-20 sm:h-20"
-            />
-
-            {/* Details */}
-            <div>
-              <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-2xl sm:text-3xl font-extrabold text-main tracking-tight flex items-center gap-2">
-                  <span>{company.name}</span>
-                  {brand.brandColorVerified && (
-                    <span 
-                      className="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider"
-                      style={{
-                        backgroundColor: brand.surfaceTint,
-                        color: brand.primaryColor === '#121212' ? 'inherit' : brand.accentColor,
-                        border: `1px solid ${brand.accentColor}30`
-                      }}
-                    >
-                      Verified Brand
-                    </span>
-                  )}
-                </h1>
-                
-                {company.verification_status === 'verified' && (
-                  <span className="verified-platform-badge">
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Verified Startup
-                  </span>
-                )}
-
-                {company.company_stage && (
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded bg-secondary border border-subtle text-muted">
-                    {company.company_stage} Stage
-                  </span>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-muted mt-2">
-                <span className="flex items-center gap-1">
-                  <MapPin className="w-3.5 h-3.5 text-startup-coral" />
-                  <span>{company.city || 'India'}{company.state ? `, ${company.state}` : ''}</span>
-                </span>
-
-                {company.founded_year && (
-                  <>
-                    <span className="text-dim">•</span>
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3.5 h-3.5 text-startup-orange" />
-                      <span>Founded {company.founded_year}</span>
-                    </span>
-                  </>
-                )}
-
-                {company.founders && (
-                  <>
-                    <span className="text-dim">•</span>
-                    <span className="text-xs text-muted">
-                      Founders: <strong className="text-main">{company.founders}</strong>
-                    </span>
-                  </>
-                )}
-
-                {company.employee_range && (
-                  <>
-                    <span className="text-dim">•</span>
-                    <span className="flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-startup-teal" />
-                      <span>{company.employee_range} Team</span>
-                    </span>
-                  </>
-                )}
-              </div>
+    <div className="space-y-1.5">
+      {lines.map((line, i) => {
+        const trimmed = line.trim()
+        if (!trimmed) return <div key={i} className="h-1" />
+        if (trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
+          return (
+            <div key={i} className="flex gap-2 pl-1">
+              <span className="opacity-70">â€¢</span>
+              <span className="flex-1">{renderInlineMarkdown(trimmed.slice(2))}</span>
             </div>
-          </div>
-
-          {/* Quick Actions */}
-          <div className="flex flex-wrap items-center gap-2.5 self-stretch sm:self-auto">
-            {company.website_url && (
-              <a
-                href={safeUrl(company.website_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary text-xs px-3.5 py-2 flex items-center gap-1.5"
-              >
-                <Globe className="w-3.5 h-3.5" />
-                <span>Website</span>
-                <ExternalLink className="w-3 h-3 text-dim" />
-              </a>
-            )}
-
-            {company.careers_url && (
-              <a
-                href={safeUrl(company.careers_url)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary text-xs px-4 py-2 flex items-center gap-1.5"
-              >
-                <Briefcase className="w-3.5 h-3.5" />
-                <span>Careers Portal</span>
-                <ExternalLink className="w-3 h-3" />
-              </a>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Main Content Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* Left Column: Product & Available Verified Jobs */}
-        <div className="lg:col-span-2 space-y-6">
-          {/* Product & Services Section */}
-          <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-subtle">
-            <h2 className="text-base font-bold text-main mb-3 flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-startup-purple" />
-              <span>Product & Core Innovation</span>
-            </h2>
-
-            {company.product_name && (
-              <div className="text-xs font-semibold text-main mb-2">
-                Flagship Product: <span className="text-startup-purple font-bold">{company.product_name}</span>
-              </div>
-            )}
-
-            <p className="text-xs sm:text-sm text-muted leading-relaxed">
-              {company.product_description || company.description || company.short_description || 'Product intelligence not publicly summarized.'}
-            </p>
-
-            <div className="mt-4 pt-4 border-t border-subtle flex flex-wrap items-center gap-2">
-              <span className="text-[11px] text-dim">Core Domain:</span>
-              <span className={`domain-chip ${domain.chipClass}`}>
-                <span>{domain.icon}</span>
-                <span>{primaryIndustry}</span>
-              </span>
-            </div>
-          </div>
-
-          {/* Company Locations Across India */}
-          <div className="glass-panel p-5 sm:p-6 rounded-2xl border border-subtle space-y-4">
-            <h2 className="text-base font-bold text-main flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-rose-500" />
-              <span>Company Locations Across India</span>
-            </h2>
-            {company.office_locations && company.office_locations.length > 0 ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {company.office_locations.map(loc => (
-                  <div key={loc.id} className="p-3 rounded-xl bg-secondary/40 border border-subtle text-xs space-y-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-bold text-main capitalize">
-                        {loc.office_type === 'headquarters' ? 'Headquarters' : loc.office_type}
-                      </span>
-                      <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
-                        loc.verification_status === 'verified' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'
-                      }`}>
-                        {loc.verification_status}
-                      </span>
-                    </div>
-                    <div className="text-main font-semibold">
-                      {loc.city || 'India'}{loc.state ? `, ${loc.state}` : ''}
-                    </div>
-                    {loc.address && <div className="text-[11px] text-muted">{loc.address}</div>}
-                    {loc.latitude && loc.longitude && (
-                      <div className="text-[10px] text-dim">
-                        Coords: {loc.latitude.toFixed(4)}, {loc.longitude.toFixed(4)}
-                      </div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <p className="text-xs text-muted">
-                Headquarters: {company.city || 'India'}{company.state ? `, ${company.state}` : ''}
-              </p>
-            )}
-          </div>
-
-          {/* Verified Jobs Listings */}
-          <div id="jobs">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h2 className="text-base font-bold text-main flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-startup-emerald" />
-                <span>Verified Open Positions ({jobs.length})</span>
-              </h2>
-              <div className="flex items-center gap-2 text-xs">
-                {company.job_availability === 'AVAILABLE' ? (
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-                    AVAILABLE
-                  </span>
-                ) : company.job_availability === 'NOT AVAILABLE' ? (
-                  <span className="px-2.5 py-0.5 rounded-full bg-secondary text-muted border border-subtle font-medium">
-                    NOT AVAILABLE – No open positions currently.
-                  </span>
-                ) : (
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-500/20 font-medium">
-                    VERIFICATION REQUIRED
-                  </span>
-                )}
-                {company.dpiit_recognition_status && (
-                  <span className="px-2 py-0.5 rounded-full bg-secondary text-muted text-[10px]">
-                    DPIIT: {company.dpiit_recognition_status}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {jobs.length === 0 ? (
-              <div className="glass-panel p-6 text-center text-muted text-xs rounded-xl border border-subtle">
-                <p>No verified open positions currently found in this startup's career feed.</p>
-                {company.careers_url && (
-                  <a
-                    href={safeUrl(company.careers_url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-startup-purple hover:underline mt-2 font-medium"
-                  >
-                    <span>Check directly on official careers page</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {jobs.map(j => (
-                  <CompactJobRow key={j.id} job={j} />
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Right Sidebar: Location, Public Contacts & Provenance */}
-        <div className="space-y-5">
-          {/* Office Address & Map Link */}
-          <div className="glass-panel p-5 rounded-2xl border border-subtle">
-            <h3 className="text-xs font-bold text-main uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-startup-coral" />
-              <span>Office Location</span>
-            </h3>
-            <p className="text-xs text-muted leading-relaxed mb-3">
-              {company.office_address || `${company.city || 'Headquarters'}, ${company.state || ''}, India`}
-            </p>
-            {mapSearchUrl && (
-              <a
-                href={mapSearchUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-secondary text-xs w-full justify-center flex items-center gap-1.5"
-              >
-                <span>Open in Google Maps</span>
-                <ExternalLink className="w-3 h-3 text-dim" />
-              </a>
-            )}
-          </div>
-
-          {/* Public Recruitment Contacts */}
-          <div className="glass-panel p-5 rounded-2xl border border-subtle">
-            <h3 className="text-xs font-bold text-main uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-startup-teal" />
-              <span>Public Recruitment Contacts</span>
-            </h3>
-            {contacts.length > 0 ? (
-              <div className="space-y-2.5">
-                {contacts.map(c => (
-                  <div key={c.id} className="p-2.5 rounded-lg bg-secondary border border-subtle text-xs">
-                    <p className="font-semibold text-main">{c.name || 'Talent Acquisition'}</p>
-                    <p className="text-startup-teal font-mono mt-0.5 text-[11px] select-all">{c.value}</p>
-                    <span className="text-[10px] text-dim">Verified recruitment contact</span>
-                  </div>
-                ))}
-              </div>
-            ) : (
-              <div className="text-xs text-muted">
-                <p>Recruiting contact email not publicly indexed.</p>
-                {company.contact_page_url && (
-                  <a
-                    href={safeUrl(company.contact_page_url)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-startup-purple hover:underline mt-2"
-                  >
-                    <span>Official Contact Portal</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </a>
-                )}
-              </div>
-            )}
-          </div>
-
-          {/* Provenance & Verification Metadata */}
-          <div className="glass-panel p-4 rounded-xl text-xs text-muted space-y-1.5 border border-subtle">
-            <div className="text-[11px] font-bold text-main uppercase tracking-wider mb-1">
-              Data Integrity & Source
-            </div>
-            <div>
-              Status: <span className="text-emerald-600 dark:text-emerald-400 font-semibold capitalize">{company.verification_status}</span>
-            </div>
-            {company.last_verified_at && (
-              <div className="text-[11px] text-dim">
-                Last Verified: {new Date(company.last_verified_at).toLocaleDateString()}
-              </div>
-            )}
-            <p className="text-[10px] text-dim pt-2 border-t border-subtle leading-relaxed">
-              Records are verified against official company registries and ATS integrations. No mock records.
-            </p>
-          </div>
-        </div>
-      </div>
+          )
+        }
+        return <p key={i}>{renderInlineMarkdown(line)}</p>
+      })}
     </div>
   )
 }
 
+interface ChatMsg {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  message_type?: string
+  jobs?: JobListItem[]
+  skill_gaps?: string[]
+  suggested_actions?: string[]
+  resume_analysis?: any
+  applications?: any[]
+  guided_question?: any
+  interview_prep?: any
+  attachment?: { file_name: string; file_type?: string; resume_id?: string }
+}
+
+export default function AIAgentPage() {
+  const router = useRouter()
+  const [user, setUser] = useState<any>(null)
+  const [sidebarOpen, setSidebarOpen] = useState(true)
+  const [conversations, setConversations] = useState<ConversationSummaryItem[]>([])
+  const [activeConvId, setActiveConvId] = useState<string | null>(null)
+  const [activeTitle, setActiveTitle] = useState('New Career Chat')
+  const [activeResumeId, setActiveResumeId] = useState<string | null>(null)
+  const [searchQuery, setSearchQuery] = useState('')
+  const [showArchived, setShowArchived] = useState(false)
+
+  const [messages, setMessages] = useState<ChatMsg[]>([])
+  const [input, setInput] = useState('')
+  const [pendingFile, setPendingFile] = useState<File | null>(null)
+  const [sending, setSending] = useState(false)
+  const [listening, setListening] = useState(false)
+  const [connStatus, setConnStatus] = useState<'checking' | 'connected' | 'offline'>('checking')
+  const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [copiedId, setCopiedId] = useState<string | null>(null)
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const chatEndRef = useRef<HTMLDivElement | null>(null)
+  const abortControllerRef = useRef<AbortController | null>(null)
+
+  const checkHealth = useCallback(() => {
+    setConnStatus('checking')
+    AIService.checkHealth()
+      .then(res => setConnStatus(res.status === 'connected' && res.ai_available !== false ? 'connected' : 'offline'))
+      .catch(() => setConnStatus('offline'))
+  }, [])
+
+  const refreshConversations = useCallback(async () => {
+    if (!AuthService.getUser()) return
+    try {
+      const list = await AIService.listConversations({
+        include_archived: showArchived,
+        q: searchQuery || undefined,
+      })
+      setConversations(list)
+    } catch {
+      // ignore transient errors
+    }
+  }, [showArchived, searchQuery])
+
+  useEffect(() => {
+    const u = AuthService.getUser()
+    setUser(u)
+    if (u) {
+      refreshConversations()
+    }
+    checkHealth()
+  }, [refreshConversations, checkHealth])
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, sending])
+
+  const startNewChat = () => {
+    setActiveConvId(null)
+    setActiveTitle('New Career Chat')
+    setActiveResumeId(null)
+    setMessages([])
+    setPendingFile(null)
+  }
+
+  const openConversation = async (id: string) => {
+    try {
+      const detail = await AIService.getConversation(id)
+      setActiveConvId(detail.id)
+      setActiveTitle(detail.title)
+      setActiveResumeId(detail.resume_id || null)
+      setMessages(
+        detail.messages.map((m: any) => ({
+          id: m.id,
+          role: m.role,
+          content: m.content,
+          message_type: m.message_type,
+          jobs: m.jobs,
+          skill_gaps: m.skill_gaps,
+          suggested_actions: m.suggested_actions,
+          resume_analysis: m.resume_analysis,
+          applications: m.applications,
+          guided_question: m.guided_question,
+          interview_prep: m.interview_prep,
+          attachment: m.attachment,
+        }))
+      )
+    } catch {
+      // ignore
+    }
+  }
+
+  const handleRenameConversation = async (id: string, newTitle: string) => {
+    await AIService.updateConversation(id, { title: newTitle })
+    if (id === activeConvId) setActiveTitle(newTitle)
+    refreshConversations()
+  }
+
+  const handleArchiveConversation = async (id: string, archive: boolean) => {
+    await AIService.updateConversation(id, { is_archived: archive })
+    if (id === activeConvId && archive) startNewChat()
+    refreshConversations()
+  }
+
+  const handleDeleteConversation = async (id: string) => {
+    await AIService.deleteConversation(id)
+    if (id === activeConvId) startNewChat()
+    refreshConversations()
+  }
+
+  const sendMessage = async (
+    text: string,
+    options?: { guided_step_key?: string; guided_answer?: string }
+  ) => {
+    if (sending) return
+    const clean = text.trim()
+
+    // If a file is staged in the composer, upload it into the conversation first
+    if (pendingFile) {
+      if (!user) {
+        router.push('/login')
+        return
+      }
+      const fileToUpload = pendingFile
+      setPendingFile(null)
+      setSending(true)
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `u-file-${Date.now()}`,
+          role: 'user',
+          content: clean || `Uploaded resume: ${fileToUpload.name}`,
+          attachment: { file_name: fileToUpload.name },
+        },
+      ])
+      try {
+        const res = await AIService.uploadAttachment(activeConvId, fileToUpload)
+        if (res.conversation_id && res.conversation_id !== 'guest') {
+          setActiveConvId(res.conversation_id)
+          if (res.title) setActiveTitle(res.title)
+          if (res.attachment?.resume_id) setActiveResumeId(res.attachment.resume_id)
+        }
+        setMessages(prev => [
+          ...prev,
+          {
+            id: `a-file-${Date.now()}`,
+            role: 'assistant',
+            content: res.assistant_message,
+            message_type: res.message_type,
+            resume_analysis: res.resume_analysis,
+            suggested_actions: res.suggested_actions,
+          },
+        ])
+        refreshConversations()
+        if (clean) {
+          setInput('')
+          const followRes = await AIService.chat(clean, res.conversation_id)
+          setMessages(prev => [
+            ...prev,
+            {
+              id: `a-${Date.now()}`,
+              role: 'assistant',
+              content: followRes.assistant_message,
+              message_type: followRes.message_type,
+              jobs: followRes.jobs,
+              skill_gaps: followRes.skill_gaps,
+              suggested_actions: followRes.suggested_actions,
+              resume_analysis: followRes.resume_analysis,
+              applications: followRes.applications,
+              guided_question: followRes.guided_question,
+              interview_prep: followRes.interview_prep,
+            },
+          ])
+        }
+      } catch (err: any) {
+        setMessages(prev => [
+          ...prev,
+          { id: `err-${Date.now()}`, role: 'assistant', content: err.message || 'Could not upload resume.' },
+        ])
+      } finally {
+        setSending(false)
+      }
+      return
+    }
+
+    if (!clean) return
+    setErrorMsg(null)
+    setInput('')
+    setMessages(prev => [...prev, { id: `u-${Date.now()}`, role: 'user', content: clean }])
+    setSending(true)
+
+    const controller = new AbortController()
+    abortControllerRef.current = controller
+
+    try {
+      const res = await AIService.chat(clean, activeConvId, { ...options, signal: controller.signal })
+      setConnStatus('connected')
+      if (res.conversation_id && res.conversation_id !== 'guest') {
+        setActiveConvId(res.conversation_id)
+        if (res.title) setActiveTitle(res.title)
+        if (user) refreshConversations()
+      }
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `a-${Date.now()}`,
+          role: 'assistant',
+          content: res.assistant_message,
+          message_type: res.message_type,
+          jobs: res.jobs,
+          skill_gaps: res.skill_gaps,
+          suggested_actions: res.suggested_actions,
+          resume_analysis: res.resume_analysis,
+          applications: res.applications,
+          guided_question: res.guided_question,
+          interview_prep: res.interview_prep,
+        },
+      ])
+    } catch (err: any) {
+      if (err?.name === 'AbortError') {
+        setMessages(prev => [
+          ...prev,
+          { id: `a-stop-${Date.now()}`, role: 'assistant', content: 'Generation stopped.' },
+        ])
+      } else {
+        setInput(clean)
+        setConnStatus('offline')
+        setErrorMsg('Connection lost or AI backend unavailable. Your message has been preserved. Please retry.')
+      }
+    } finally {
+      abortControllerRef.current = null
+      setSending(false)
+    }
+  }
+
+  const stopGeneration = () => {
+    abortControllerRef.current?.abort()
+  }
+
+  const handleCopyMessage = async (id: string, text: string) => {
+    try {
+      await navigator.clipboard.writeText(text)
+      setCopiedId(id)
+      setTimeout(() => setCopiedId(prev => (prev === id ? null : prev)), 1500)
+    } catch {
+      // ignore clipboard errors
+    }
+  }
+
+  const handleRegenerateLast = () => {
+    if (sending) return
+    const lastUser = [...messages].reverse().find(m => m.role === 'user')
+    if (lastUser?.content) {
+      sendMessage(lastUser.content)
+    }
+  }
+
+  const handleApplyJob = async (job: JobListItem) => {
+    if (!user) {
+      router.push('/login')
+      return
+    }
+    try {
+      await ApplicationService.prepareApplication({ job_id: job.id })
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `a-app-${Date.now()}`,
+          role: 'assistant',
+          content: `Prepared an application for **${job.title}** at **${job.company?.name || 'Startup'}** and added it to your Application Tracker.`,
+          suggested_actions: ['Track Applications', 'Prepare for Interview'],
+        },
+      ])
+    } catch (err: any) {
+      setMessages(prev => [
+        ...prev,
+        { id: `a-app-err-${Date.now()}`, role: 'assistant', content: err.message || 'Could not prepare application.' },
+      ])
+    }
+  }
+
+  const handleSaveJob = async (job: JobListItem) => {
+    if (!user) {
+      router.push('/login')
+      return
+    }
+    try {
+      const app = await ApplicationService.prepareApplication({ job_id: job.id })
+      await ApplicationService.updateStatus(app.id, { user_status: 'Saved' })
+      setMessages(prev => [
+        ...prev,
+        {
+          id: `a-save-${Date.now()}`,
+          role: 'assistant',
+          content: `Saved **${job.title}** at **${job.company?.name || 'Startup'}** to your tracked jobs.`,
+          suggested_actions: ['Track Applications'],
+        },
+      ])
+    } catch {
+      // ignore
+    }
+  }
+
+  const handleUpdateApplicationStatus = async (
+    appId: string,
+    payload: { user_status?: string; interview_date?: string; follow_up_date?: string }
+  ) => {
+    await ApplicationService.updateStatus(appId, payload)
+    setMessages(prev =>
+      prev.map(m =>
+        m.applications
+          ? {
+              ...m,
+              applications: m.applications.map(a =>
+                a.id === appId
+                  ? {
+                      ...a,
+                      current_status: payload.user_status ?? a.current_status,
+                      interview_date: payload.interview_date ?? a.interview_date,
+                      follow_up_date: payload.follow_up_date ?? a.follow_up_date,
+                    }
+                  : a
+              ),
+            }
+          : m
+      )
+    )
+  }
+
+  const handleDeleteApplication = async (appId: string) => {
+    await ApplicationService.deleteApplication(appId)
+    setMessages(prev =>
+      prev.map(m =>
+        m.applications
+          ? { ...m, applications: m.applications.filter(a => a.id !== appId) }
+          : m
+      )
+    )
+  }
+
+  const toggleVoiceInput = () => {
+    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
+    if (!SpeechRec) return
+    if (listening) {
+      setListening(false)
+      return
+    }
+    const recognition = new SpeechRec()
+    recognition.lang = 'en-IN'
+    recognition.interimResults = false
+    setListening(true)
+    recognition.onresult = (event: any) => {
+      const transcript = event.results?.[0]?.[0]?.transcript || ''
+      if (transcript) setInput(prev => (prev ? `${prev} ${transcript}` : transcript))
+      setListening(false)
+    }
+    recognition.onerror = () => setListening(false)
+    recognition.onend = () => setListening(false)
+    recognition.start()
+  }
+
+  return (
+    <div className="h-[calc(100vh-66px)] flex bg-background overflow-hidden">
+      {/* Left Collapsible Chat History Sidebar */}
+      <ChatSidebar
+        conversations={conversations}
+        activeConvId={activeConvId}
+        searchQuery={searchQuery}
+        showArchived={showArchived}
+        isOpen={sidebarOpen}
+        onCloseMobile={() => setSidebarOpen(false)}
+        onCollapseDesktop={() => setSidebarOpen(false)}
+        onSearchChange={setSearchQuery}
+        onToggleArchived={() => setShowArchived(!showArchived)}
+        onNewChat={startNewChat}
+        onSelectConversation={openConversation}
+        onRenameConversation={handleRenameConversation}
+        onArchiveConversation={handleArchiveConversation}
+        onDeleteConversation={handleDeleteConversation}
+      />
+
+      {/* Main Unified AI Chat Workspace */}
+      <main className="flex-1 flex flex-col min-w-0 h-full relative">
+        {/* Compact Top Chat Bar */}
+        <div className="h-12 px-4 border-b border-subtle bg-surface flex items-center justify-between gap-3 flex-shrink-0">
+          <div className="flex items-center gap-2.5 min-w-0">
+            {!sidebarOpen && (
+              <button
+                type="button"
+                onClick={() => setSidebarOpen(true)}
+                className="p-1.5 rounded-lg text-muted hover:text-main hover:bg-secondary transition-colors cursor-pointer"
+                title="Open chat history"
+                aria-label="Open chat history"
+              >
+                <PanelLeftOpen className="w-4 h-4" />
+              </button>
+            )}
+            <Sparkles className="w-4 h-4 text-[#2563EB] flex-shrink-0" />
+            <h1 className="text-xs sm:text-sm font-bold text-main truncate">{activeTitle}</h1>
+            <span
+              className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border flex-shrink-0 ${
+                connStatus === 'connected'
+                  ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25'
+                  : connStatus === 'checking'
+                  ? 'bg-amber-500/10 text-amber-600 border-amber-500/25'
+                  : 'bg-rose-500/10 text-rose-600 border-rose-500/25'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${
+                  connStatus === 'connected'
+                    ? 'bg-emerald-500'
+                    : connStatus === 'checking'
+                    ? 'bg-amber-500 animate-pulse'
+                    : 'bg-rose-500'
+                }`}
+              />
+              {connStatus === 'connected' ? 'Connected' : connStatus === 'checking' ? 'Connecting...' : 'Disconnected'}
+            </span>
+            {connStatus === 'offline' && (
+              <button
+                type="button"
+                onClick={checkHealth}
+                className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 cursor-pointer"
+                title="Retry AI backend connection"
+              >
+                <RefreshCw className="w-2.5 h-2.5" /> Retry
+              </button>
+            )}
+            {activeResumeId && (
+              <span className="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/25">
+                <FileText className="w-3 h-3" /> Resume Attached
+              </span>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={startNewChat}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-semibold transition-colors cursor-pointer flex-shrink-0"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>New Chat</span>
+          </button>
+        </div>
+
+        {/* Central Conversation Thread */}
+        <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-4">
+          <div className={`max-w-3xl mx-auto ${messages.length === 0 ? 'min-h-full flex flex-col justify-end pb-4' : 'space-y-4'}`}>
+            {messages.length === 0 ? (
+              <div className="flex flex-col items-center justify-center text-center gap-3 py-6">
+                <div className="w-9 h-9 rounded-xl bg-[#2563EB] flex items-center justify-center text-white shadow-sm">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div className="space-y-1 max-w-md">
+                  <p className="text-base sm:text-lg font-semibold text-main tracking-tight">
+                    Hi! How can I help you today?
+                  </p>
+                  <p className="text-xs text-muted">
+                    I can help you discover startup jobs, analyze your resume, improve your skills, track applications and prepare for interviews.
+                  </p>
+                </div>
+                <div className="flex flex-wrap justify-center gap-1.5 max-w-lg pt-1">
+                  {['Find Jobs', 'Analyze My Resume', 'Improve My Skills', 'Track Applications', 'Interview Preparation'].map(s => (
+                    <button
+                      key={s}
+                      type="button"
+                      onClick={() => sendMessage(s)}
+                      className="px-3 py-1.5 rounded-full bg-surface border border-subtle hover:border-[#2563EB] hover:text-[#2563EB] text-xs font-medium text-main transition-colors cursor-pointer"
+                    >
+                      {s}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              messages.map((msg, msgIdx) => (
+                <div
+                  key={msg.id}
+                  className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  <div
+                    className={`max-w-[92%] sm:max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed select-text ${
+                      msg.role === 'user'
+                        ? 'bg-[#6346ED] text-white shadow-sm'
+                        : 'bg-[#F2F0FA] dark:bg-surface border border-[#E7E6EA] dark:border-subtle text-[#172033] dark:text-main shadow-sm'
+                    }`}
+                  >
+                    {msg.attachment && (
+                      <div className="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/15 text-xs font-medium">
+                        <FileText className="w-3.5 h-3.5" />
+                        <span>{msg.attachment.file_name}</span>
+                      </div>
+                    )}
+
+                    {msg.role === 'assistant' ? (
+                      renderFormattedMessage(msg.content)
+                    ) : (
+                      <p className="whitespace-pre-line">{msg.content}</p>
+                    )}
+
+                    {/* Inline Resume Analysis */}
+                    {msg.resume_analysis && <ResumeAnalysisCard analysis={msg.resume_analysis} />}
+
+                    {/* Inline Job Search / Recommendation Cards */}
+                    {msg.jobs && msg.jobs.length > 0 && (
+                      <JobResultsGrid
+                        jobs={msg.jobs}
+                        onApplyJob={handleApplyJob}
+                        onSaveJob={handleSaveJob}
+                        onAskAboutJob={job =>
+                          sendMessage(`Tell me if I am a good fit for ${job.title} at ${job.company?.name || 'this startup'}`)
+                        }
+                      />
+                    )}
+
+                    {/* Inline Application Tracker Cards */}
+                    {msg.applications && msg.applications.length > 0 && (
+                      <ApplicationTrackerCard
+                        applications={msg.applications}
+                        onUpdateStatus={handleUpdateApplicationStatus}
+                        onPrepareFollowUp={app =>
+                          sendMessage(`Prepare a follow-up email for my ${app.job_title} application at ${app.company_name}`)
+                        }
+                        onDeleteApplication={handleDeleteApplication}
+                      />
+                    )}
+
+                    {/* Inline Guided Setup Question */}
+                    {msg.guided_question && (
+                      <GuidedSetupCard
+                        question={msg.guided_question}
+                        onSelectOption={(stepKey, option) =>
+                          sendMessage(option === 'skip' ? 'Skipped this question' : option, {
+                            guided_step_key: stepKey,
+                            guided_answer: option,
+                          })
+                        }
+                      />
+                    )}
+
+                    {/* Inline Interview Prep */}
+                    {msg.interview_prep && <InterviewPrepCard prep={msg.interview_prep} />}
+
+                    {/* Skill Gaps */}
+                    {msg.skill_gaps && msg.skill_gaps.length > 0 && (
+                      <div className="mt-2.5 flex flex-wrap gap-1.5">
+                        {msg.skill_gaps.map(g => (
+                          <span
+                            key={g}
+                            className="px-2 py-0.5 rounded-full text-[11px] bg-amber-500/15 text-amber-500 font-medium"
+                          >
+                            {g}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    {/* Next-Step Suggested Action Chips */}
+                    {msg.suggested_actions && msg.suggested_actions.length > 0 && (
+                      <div className="mt-3 pt-2.5 border-t border-subtle/60 flex flex-wrap gap-1.5">
+                        {msg.suggested_actions.map(act => (
+                          <button
+                            key={act}
+                            type="button"
+                            onClick={() => sendMessage(act)}
+                            className="px-2.5 py-1 rounded-full bg-secondary hover:bg-purple-500/15 hover:text-purple-500 border border-subtle text-[11px] font-medium text-main transition-colors cursor-pointer"
+                          >
+                            {act}
+                          </button>
+                        ))}
+                      </div>
+                    )}
+
+                    {msg.role === 'assistant' && (
+                      <div className="mt-2 pt-1.5 border-t border-subtle/40 flex items-center gap-2 text-[11px] text-muted">
+                        <button
+                          type="button"
+                          onClick={() => handleCopyMessage(msg.id, msg.content)}
+                          className="inline-flex items-center gap-1 hover:text-main transition-colors cursor-pointer"
+                          title="Copy response"
+                        >
+                          {copiedId === msg.id ? <Check className="w-3 h-3 text-emerald-500" /> : <Copy className="w-3 h-3" />}
+                          <span>{copiedId === msg.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+                        {msgIdx === messages.length - 1 && (
+                          <button
+                            type="button"
+                            onClick={handleRegenerateLast}
+                            disabled={sending}
+                            className="inline-flex items-center gap-1 hover:text-main transition-colors cursor-pointer disabled:opacity-40"
+                            title="Regenerate response"
+                          >
+                            <RotateCcw className="w-3 h-3" />
+                            <span>Regenerate</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))
+            )}
+
+            {sending && (
+              <div className="flex justify-start">
+                <div className="rounded-lg px-3.5 py-2.5 bg-surface border border-subtle text-xs text-muted flex items-center gap-2">
+                  <RefreshCw className="w-3.5 h-3.5 text-[#2563EB] animate-spin" />
+                  <span>Generating response...</span>
+                </div>
+              </div>
+            )}
+
+            <div ref={chatEndRef} />
+          </div>
+        </div>
+
+        {/* Fixed Bottom Chat Composer */}
+        <div className="border-t border-subtle bg-surface px-4 sm:px-6 py-3 flex-shrink-0">
+          <div className="max-w-3xl mx-auto">
+            {errorMsg && (
+              <div className="mb-2 px-3 py-2 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-300 flex items-center justify-between gap-2">
+                <span>{errorMsg}</span>
+                {input.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => sendMessage(input)}
+                    className="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-semibold cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                )}
+              </div>
+            )}
+            {pendingFile && (
+              <div className="mb-2 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/25 text-xs text-main">
+                <FileText className="w-3.5 h-3.5 text-purple-500" />
+                <span className="font-medium truncate max-w-[220px]">{pendingFile.name}</span>
+                <button
+                  type="button"
+                  onClick={() => setPendingFile(null)}
+                  className="text-muted hover:text-rose-500 cursor-pointer"
+                  aria-label="Remove attachment"
+                >
+                  <X className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            )}
+
+            <form
+              onSubmit={e => {
+                e.preventDefault()
+                sendMessage(input)
+              }}
+              className="flex items-center gap-2 rounded-2xl border border-subtle bg-background px-2.5 py-1.5 shadow-sm focus-within:border-[#2563EB] transition-colors"
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept=".pdf,.docx,.txt"
+                className="hidden"
+                onChange={e => {
+                  const f = e.target.files?.[0]
+                  if (f) setPendingFile(f)
+                  e.target.value = ''
+                }}
+              />
+
+              <button
+                type="button"
+                onClick={() => fileInputRef.current?.click()}
+                className="p-2 rounded-xl text-muted hover:text-main hover:bg-secondary transition-colors cursor-pointer flex-shrink-0"
+                title="Upload Resume (PDF, DOCX, TXT)"
+                aria-label="Upload Resume"
+              >
+                <Paperclip className="w-4 h-4" />
+              </button>
+
+              <input
+                type="text"
+                value={input}
+                onChange={e => setInput(e.target.value)}
+                placeholder="Ask anything about jobs, resumes or your career..."
+                className="flex-1 bg-transparent py-2 px-1 text-sm text-main placeholder:text-muted focus:outline-none"
+              />
+
+              <button
+                type="button"
+                onClick={toggleVoiceInput}
+                className={`p-2 rounded-xl transition-colors cursor-pointer flex-shrink-0 ${
+                  listening
+                    ? 'bg-rose-500/15 text-rose-500'
+                    : 'text-muted hover:text-main hover:bg-secondary'
+                }`}
+                title="Voice input"
+                aria-label="Voice input"
+              >
+                {listening ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
+              </button>
+
+              {sending ? (
+                <button
+                  type="button"
+                  onClick={stopGeneration}
+                  className="p-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition-colors cursor-pointer flex-shrink-0"
+                  title="Stop generation"
+                  aria-label="Stop generation"
+                >
+                  <Square className="w-4 h-4 fill-current" />
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  disabled={!input.trim() && !pendingFile}
+                  className="p-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white disabled:opacity-40 transition-colors cursor-pointer flex-shrink-0"
+                  aria-label="Send message"
+                >
+                  <Send className="w-4 h-4" />
+                </button>
+              )}
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  )
+}

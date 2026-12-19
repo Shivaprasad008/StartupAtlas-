@@ -50,13 +50,13 @@ export default function ApplicationOverview() {
             Track Your Startup Applications
           </h2>
           <p className="text-xs sm:text-sm text-muted">
-            Monitor statuses, recruiter contacts, and follow-up dates — or update them conversationally via AI.
+            Monitor statuses, recruiter contacts, and follow-up dates â€” or update them conversationally via AI.
           </p>
         </div>
 
         <Link
           href="/ai-agent"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] dark:text-blue-400 hover:underline"
         >
           <span>Ask AI to Track Applications</span>
           <ArrowRight className="w-3.5 h-3.5" />
@@ -67,7 +67,7 @@ export default function ApplicationOverview() {
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         {counts.map(c => (
           <div key={c.status} className="rounded-xl bg-background border border-subtle px-3 py-2.5">
-            <p className="text-base font-extrabold text-main">{signedIn ? c.count : '—'}</p>
+            <p className="text-base font-extrabold text-main">{signedIn ? c.count : 'â€”'}</p>
             <p className="text-[11px] text-muted truncate">{c.status}</p>
           </div>
         ))}
@@ -80,7 +80,7 @@ export default function ApplicationOverview() {
               <div className="min-w-0">
                 <p className="font-bold text-main truncate">{app.job_title}</p>
                 <p className="text-[11px] text-muted truncate">
-                  {app.company_name} • {new Date(app.submitted_at || app.created_at).toLocaleDateString()}
+                  {app.company_name} â€¢ {new Date(app.submitted_at || app.created_at).toLocaleDateString()}
                 </p>
               </div>
 
@@ -95,7 +95,7 @@ export default function ApplicationOverview() {
                     <Calendar className="w-3 h-3" /> {app.follow_up_date}
                   </span>
                 )}
-                <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-indigo-500/10 text-[#2563EB] dark:text-blue-400 font-semibold">
                   {app.user_status || (app.sending_status === 'sent' ? 'Applied' : 'Ready')}
                 </span>
                 {app.application_url && (

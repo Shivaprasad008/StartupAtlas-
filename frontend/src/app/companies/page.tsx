@@ -137,16 +137,16 @@ function CompaniesContent() {
   )
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-20">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <div className="flex items-center gap-2.5 flex-wrap">
-            <h1 className="text-2xl sm:text-3xl font-bold text-main tracking-tight">
-              India Startup <span className="text-[#4F46E5] dark:text-indigo-400">Hiring Directory</span>
+            <h1 className="text-[28px] sm:text-[32px] font-semibold text-main tracking-tight">
+              India Startup <span className="text-[#2563EB] dark:text-blue-400">Hiring Directory</span>
             </h1>
-            <span className="inline-flex items-center gap-1.5 text-xs px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/25 font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 flex-shrink-0" />
+            <span className="inline-flex items-center gap-1.5 text-xs px-2.5 py-0.5 rounded-md bg-[#0F766E]/10 text-[#0F766E] dark:text-teal-400 border border-[#0F766E]/25 font-medium">
+              <CheckCircle2 className="w-3.5 h-3.5 flex-shrink-0" />
               <span>{total} Startups Tracked</span>
             </span>
           </div>
@@ -160,8 +160,8 @@ function CompaniesContent() {
             <button
               type="button"
               onClick={() => setViewMode('table')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
-                viewMode === 'table' ? 'bg-[#4F46E5] text-white' : 'text-muted hover:text-main'
+              className={`px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
+                viewMode === 'table' ? 'bg-[#2563EB] text-white' : 'text-muted hover:text-main'
               }`}
             >
               <Table2 className="w-3.5 h-3.5" />
@@ -170,8 +170,8 @@ function CompaniesContent() {
             <button
               type="button"
               onClick={() => setViewMode('cards')}
-              className={`px-2.5 py-1.5 rounded-lg text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
-                viewMode === 'cards' ? 'bg-[#4F46E5] text-white' : 'text-muted hover:text-main'
+              className={`px-2.5 py-1.5 rounded-md text-xs font-medium inline-flex items-center gap-1 cursor-pointer ${
+                viewMode === 'cards' ? 'bg-[#2563EB] text-white' : 'text-muted hover:text-main'
               }`}
             >
               <LayoutGrid className="w-3.5 h-3.5" />
@@ -192,7 +192,7 @@ function CompaniesContent() {
       </div>
 
       {/* Filter Toolbar */}
-      <div className="bg-surface p-3.5 mb-6 rounded-2xl border border-subtle shadow-sm space-y-2.5">
+      <div className="bg-surface p-3.5 mb-6 rounded-lg border border-subtle shadow-sm space-y-2.5">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-2.5">
           <div className="lg:col-span-2 relative">
             <Search className="absolute left-3 top-2.5 w-3.5 h-3.5 text-muted pointer-events-none" />
@@ -201,7 +201,7 @@ function CompaniesContent() {
               value={q}
               onChange={e => setQ(e.target.value)}
               placeholder="Search company name, product, sector..."
-              className="w-full pl-9 pr-3 py-2 text-xs bg-background border border-subtle rounded-xl text-main placeholder-muted focus:outline-none focus:border-[#4F46E5]"
+              className="w-full pl-9 pr-3 py-2 text-xs bg-background border border-subtle rounded-xl text-main placeholder-muted focus:outline-none focus:border-[#2563EB]"
             />
           </div>
 
@@ -209,7 +209,7 @@ function CompaniesContent() {
             value={selectedState}
             onChange={e => setSelectedState(e.target.value)}
             aria-label="Filter by state"
-            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#4F46E5]"
+            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All States</option>
             {states.map(st => (
@@ -221,7 +221,7 @@ function CompaniesContent() {
             value={selectedCity}
             onChange={e => setSelectedCity(e.target.value)}
             aria-label="Filter by city"
-            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#4F46E5]"
+            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All Cities</option>
             {locations.map(loc => (
@@ -235,7 +235,7 @@ function CompaniesContent() {
             value={selectedIndustry}
             onChange={e => setSelectedIndustry(e.target.value)}
             aria-label="Filter by sector"
-            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#4F46E5]"
+            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All Sectors</option>
             {industries.map(ind => (
@@ -249,7 +249,7 @@ function CompaniesContent() {
             value={selectedAvailability}
             onChange={e => setSelectedAvailability(e.target.value)}
             aria-label="Filter by job availability"
-            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#4F46E5]"
+            className="px-2.5 py-2 text-xs bg-background border border-subtle rounded-xl text-main focus:outline-none focus:border-[#2563EB]"
           >
             <option value="">All Hiring Statuses</option>
             <option value="AVAILABLE">Available (Hiring)</option>
@@ -315,7 +315,7 @@ function CompaniesContent() {
           onAction={resetFilters}
         />
       ) : viewMode === 'table' ? (
-        <div className="bg-surface rounded-2xl border border-subtle shadow-sm overflow-x-auto">
+        <div className="bg-surface rounded-lg border border-subtle shadow-sm overflow-x-auto">
           <table className="w-full text-left border-collapse text-xs">
             <thead>
               <tr className="border-b border-subtle bg-secondary/40 text-[11px] uppercase tracking-wider text-muted">
@@ -339,11 +339,11 @@ function CompaniesContent() {
                           name={c.name}
                           logoUrl={c.logo_url}
                           websiteUrl={c.website_url}
-                          accentColor={c.brand_primary_color || '#4F46E5'}
+                          accentColor={c.brand_primary_color || '#2563EB'}
                           sizeClass="w-8 h-8"
                         />
                         <div className="min-w-0">
-                          <span className="font-bold text-main group-hover:text-[#4F46E5] block truncate">{c.name}</span>
+                          <span className="font-bold text-main group-hover:text-[#2563EB] block truncate">{c.name}</span>
                           {c.company_stage && <span className="text-[10px] text-muted block truncate max-w-[220px]">{c.company_stage}</span>}
                         </div>
                       </Link>
@@ -369,14 +369,14 @@ function CompaniesContent() {
                         {avail === 'AVAILABLE' || c.active_jobs_count > 0 ? (
                           <Link
                             href={`/companies/${c.slug}#jobs`}
-                            className="px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[11px] font-semibold whitespace-nowrap transition-colors"
+                            className="px-3 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[11px] font-medium whitespace-nowrap transition-colors"
                           >
                             View Jobs
                           </Link>
                         ) : (
                           <Link
                             href={`/companies/${c.slug}`}
-                            className="px-3 py-1.5 rounded-lg border border-subtle bg-background hover:bg-secondary text-main text-[11px] font-semibold whitespace-nowrap transition-colors"
+                            className="px-3 py-1.5 rounded-md border border-subtle bg-background hover:bg-secondary text-main text-[11px] font-medium whitespace-nowrap transition-colors"
                           >
                             View Company
                           </Link>
@@ -443,8 +443,8 @@ export default function CompaniesPage() {
   return (
     <Suspense
       fallback={
-        <div className="max-w-7xl mx-auto px-4 py-16 text-center text-muted">
-          <div className="w-8 h-8 rounded-full border-2 border-[#4F46E5]/30 border-t-[#4F46E5] animate-spin mx-auto mb-3" />
+        <div className="max-w-6xl mx-auto px-4 py-16 text-center text-muted">
+          <div className="w-8 h-8 rounded-full border-2 border-[#2563EB]/30 border-t-[#2563EB] animate-spin mx-auto mb-3" />
           <p className="text-xs">Loading startup directory...</p>
         </div>
       }

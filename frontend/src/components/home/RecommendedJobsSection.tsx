@@ -29,7 +29,7 @@ export default function RecommendedJobsSection() {
     <section className="rounded-xl bg-surface border border-subtle p-6 sm:p-8 shadow-xs space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+          <div className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#2563EB] dark:text-blue-400">
             <Target className="w-3.5 h-3.5" />
             <span>AI Profile Matching</span>
           </div>
@@ -43,7 +43,7 @@ export default function RecommendedJobsSection() {
 
         <Link
           href="/ai-agent"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-colors self-start sm:self-auto"
         >
           <MessageSquare className="w-3.5 h-3.5" />
           <span>Open Career Assistant</span>
@@ -61,14 +61,14 @@ export default function RecommendedJobsSection() {
           {items.map(rec => (
             <div
               key={rec.id}
-              className="rounded-2xl bg-background border border-subtle p-4 flex flex-col justify-between gap-3 hover:border-indigo-500/40 transition-colors"
+              className="rounded-2xl bg-background border border-subtle p-4 flex flex-col justify-between gap-3 hover:border-[#2563EB]/40 transition-colors"
             >
               <div className="space-y-2">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
                     <Link
                       href={`/jobs/${rec.job.id}`}
-                      className="text-sm font-bold text-main hover:text-indigo-600 dark:hover:text-indigo-400 truncate block"
+                      className="text-sm font-bold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block"
                     >
                       {rec.job.title}
                     </Link>
@@ -94,7 +94,7 @@ export default function RecommendedJobsSection() {
 
               <Link
                 href={`/jobs/${rec.job.id}`}
-                className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                className="text-xs font-semibold text-[#2563EB] dark:text-blue-400 hover:underline inline-flex items-center gap-1"
               >
                 <span>Inspect Match</span>
                 <ArrowRight className="w-3 h-3" />
@@ -116,9 +116,9 @@ export default function RecommendedJobsSection() {
           </div>
           <Link
             href={signedIn ? '/ai-agent' : '/login'}
-            className="px-4 py-2 rounded-xl bg-surface border border-subtle hover:border-indigo-500 text-xs font-semibold text-main whitespace-nowrap transition-colors"
+            className="px-4 py-2 rounded-xl bg-surface border border-subtle hover:border-[#2563EB] text-xs font-semibold text-main whitespace-nowrap transition-colors"
           >
-            {signedIn ? 'Upload Resume in Chat →' : 'Sign In to Match →'}
+            {signedIn ? 'Upload Resume in Chat â†’' : 'Sign In to Match â†’'}
           </Link>
         </div>
       )}

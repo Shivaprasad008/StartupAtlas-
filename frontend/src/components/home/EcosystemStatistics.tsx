@@ -9,36 +9,36 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
       label: 'Verified Startups',
       value: stats?.verified_companies ?? '—',
       icon: Building2,
-      tone: 'text-indigo-600 dark:text-indigo-400 bg-indigo-500/10',
+      tone: 'text-[#2563EB] dark:text-blue-400 bg-[#2563EB]/10',
     },
     {
       label: 'Active Jobs',
       value: stats?.total_jobs ?? '—',
       icon: Briefcase,
-      tone: 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
+      tone: 'text-[#0F766E] dark:text-teal-400 bg-[#0F766E]/10',
     },
     {
       label: 'Fresher Opportunities',
       value: stats?.fresher_jobs ?? '—',
       icon: GraduationCap,
-      tone: 'text-violet-600 dark:text-violet-400 bg-violet-500/10',
+      tone: 'text-[#2563EB] dark:text-blue-400 bg-[#2563EB]/10',
     },
     {
       label: 'Startup Hubs',
       value: stats?.total_cities ?? '—',
       icon: MapPin,
-      tone: 'text-rose-500 bg-rose-500/10',
+      tone: 'text-[#0F766E] dark:text-teal-400 bg-[#0F766E]/10',
     },
     {
       label: 'Companies Hiring',
       value: stats?.total_companies ?? stats?.verified_companies ?? '—',
       icon: CheckCircle2,
-      tone: 'text-sky-600 dark:text-sky-400 bg-sky-500/10',
+      tone: 'text-[#0F172A] dark:text-slate-300 bg-secondary',
     },
   ]
 
   return (
-    <section className="rounded-xl bg-surface border border-subtle px-4 py-3 shadow-sm">
+    <section className="rounded-lg bg-surface border border-subtle px-4 py-3 shadow-sm">
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 lg:gap-0 lg:divide-x divide-subtle">
         {metrics.map(m => {
           const Icon = m.icon

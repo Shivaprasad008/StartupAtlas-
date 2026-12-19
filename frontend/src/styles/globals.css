@@ -12,17 +12,17 @@
 .dark,
 [data-theme="dark"] {
   /* Semantic Tokens */
-  --background: #0E1117;
+  --background: #0B1120;
   --foreground: #F8FAFC;
   
-  --card: rgba(22, 26, 35, 0.85);
+  --card: #0F172A;
   --card-foreground: #F8FAFC;
-  --card-hover: rgba(30, 36, 49, 0.95);
+  --card-hover: #1E293B;
   
-  --popover: #161A23;
+  --popover: #0F172A;
   --popover-foreground: #F8FAFC;
   
-  --primary: #6366F1;
+  --primary: #3B82F6;
   --primary-foreground: #FFFFFF;
   
   --secondary: rgba(255, 255, 255, 0.06);
@@ -31,120 +31,112 @@
   --muted: rgba(255, 255, 255, 0.05);
   --muted-foreground: #94A3B8;
   
-  --accent: rgba(99, 102, 241, 0.16);
-  --accent-foreground: #A5B4FC;
+  --accent: rgba(59, 130, 246, 0.14);
+  --accent-foreground: #93C5FD;
   
-  --border: rgba(255, 255, 255, 0.09);
-  --input: rgba(255, 255, 255, 0.05);
+  --border: #1E293B;
+  --input: #0F172A;
   --input-foreground: #F8FAFC;
-  --input-border: rgba(255, 255, 255, 0.12);
-  --ring: #6366F1;
+  --input-border: #334155;
+  --ring: #3B82F6;
   
-  --success: #10B981;
-  --warning: #F59E0B;
-  --destructive: #EF4444;
-
-  /* All-Mix Gradient Tokens */
-  --gradient-all-mix: linear-gradient(135deg, #6366F1 0%, #8B5CF6 20%, #EC4899 40%, #FF6B6B 60%, #FF9F43 80%, #10B981 100%);
-  --glow-mix: radial-gradient(circle, rgba(99, 102, 241, 0.25) 0%, rgba(236, 72, 153, 0.2) 35%, rgba(16, 185, 129, 0.15) 70%, transparent 100%);
+  --success: #15803D;
+  --warning: #D97706;
+  --destructive: #DC2626;
 
   /* Legacy & UI Tokens */
-  --bg-page: #0E1117;
-  --bg-surface: #161A23;
-  --bg-surface-hover: #1E2330;
-  --bg-card: rgba(22, 26, 35, 0.85);
-  --bg-card-hover: rgba(30, 36, 49, 0.95);
-  --border-subtle: rgba(255, 255, 255, 0.09);
-  --border-hover: rgba(99, 102, 241, 0.55);
+  --bg-page: #0B1120;
+  --bg-surface: #0F172A;
+  --bg-surface-hover: #1E293B;
+  --bg-card: #0F172A;
+  --bg-card-hover: #1E293B;
+  --border-subtle: #1E293B;
+  --border-hover: #334155;
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
   --text-dim: #64748B;
 
-  /* Charcoal Aliases (prevent solid black in light mode) */
-  --charcoal-900: #12141A;
-  --charcoal-800: #171717;
-  --charcoal-700: #232730;
-  --charcoal-600: #323745;
+  /* Charcoal Aliases */
+  --charcoal-900: #0F172A;
+  --charcoal-800: #1E293B;
+  --charcoal-700: #334155;
+  --charcoal-600: #475569;
 
-  /* Curated Brand Accents (All Mix) */
-  --accent-indigo: #6366F1;
-  --accent-purple: #8B5CF6;
-  --accent-coral: #FF6B6B;
-  --accent-orange: #FF9F43;
-  --accent-emerald: #10B981;
-  --accent-teal: #14B8A6;
-  --accent-pink: #EC4899;
-  --accent-yellow: #FACC15;
-  --accent-cyan: #06B6D4;
+  /* Restrained Brand Accents */
+  --accent-indigo: #3B82F6;
+  --accent-purple: #2563EB;
+  --accent-coral: #DC2626;
+  --accent-orange: #D97706;
+  --accent-emerald: #15803D;
+  --accent-teal: #0F766E;
+  --accent-pink: #0F766E;
+  --accent-yellow: #D97706;
+  --accent-cyan: #0F766E;
 }
 
 .light,
 [data-theme="light"] {
   /* Semantic Tokens */
-  --background: #F8F7F4;
-  --foreground: #172033;
+  --background: #F8FAFC;
+  --foreground: #111827;
   
   --card: #FFFFFF;
-  --card-foreground: #172033;
-  --card-hover: #FDFCFA;
+  --card-foreground: #111827;
+  --card-hover: #F8FAFC;
   
   --popover: #FFFFFF;
-  --popover-foreground: #172033;
+  --popover-foreground: #111827;
   
-  --primary: #6346ED;
+  --primary: #2563EB;
   --primary-foreground: #FFFFFF;
   
-  --secondary: #F1EFE9;
-  --secondary-foreground: #172033;
+  --secondary: #F1F5F9;
+  --secondary-foreground: #0F172A;
   
-  --muted: #F3F1EC;
-  --muted-foreground: #687386;
+  --muted: #F1F5F9;
+  --muted-foreground: #64748B;
   
-  --accent: rgba(99, 70, 237, 0.12);
-  --accent-foreground: #6346ED;
+  --accent: rgba(37, 99, 235, 0.08);
+  --accent-foreground: #2563EB;
   
-  --border: #E7E6EA;
+  --border: #E2E8F0;
   --input: #FFFFFF;
-  --input-foreground: #172033;
-  --input-border: #E7E6EA;
-  --ring: #6346ED;
+  --input-foreground: #111827;
+  --input-border: #E2E8F0;
+  --ring: #2563EB;
   
-  --success: #16A779;
+  --success: #15803D;
   --warning: #D97706;
   --destructive: #DC2626;
 
-  /* All-Mix Gradient Tokens (Light) */
-  --gradient-all-mix: linear-gradient(135deg, #6346ED 0%, #A044F4 50%, #DA45AD 100%);
-  --glow-mix: radial-gradient(circle, rgba(99, 70, 237, 0.18) 0%, rgba(160, 68, 244, 0.14) 40%, rgba(218, 69, 173, 0.1) 75%, transparent 100%);
-
   /* Legacy & UI Tokens */
-  --bg-page: #F8F7F4;
+  --bg-page: #F8FAFC;
   --bg-surface: #FFFFFF;
-  --bg-surface-hover: #FAF9F6;
+  --bg-surface-hover: #F8FAFC;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #FDFCFA;
-  --border-subtle: #E7E6EA;
-  --border-hover: rgba(99, 70, 237, 0.45);
-  --text-main: #172033;
-  --text-muted: #687386;
-  --text-dim: #8490A3;
+  --bg-card-hover: #F8FAFC;
+  --border-subtle: #E2E8F0;
+  --border-hover: #CBD5E1;
+  --text-main: #111827;
+  --text-muted: #64748B;
+  --text-dim: #94A3B8;
 
-  /* Charcoal Aliases for Light Mode: render as clean crisp surfaces instead of black blocks */
+  /* Light Surface Aliases */
   --charcoal-900: #FFFFFF;
   --charcoal-800: #FFFFFF;
-  --charcoal-700: #F8F7F4;
-  --charcoal-600: #E7E6EA;
+  --charcoal-700: #F8FAFC;
+  --charcoal-600: #E2E8F0;
 
-  /* Curated Brand Accents */
-  --accent-indigo: #6346ED;
-  --accent-purple: #A044F4;
-  --accent-coral: #FF6B75;
-  --accent-orange: #EA580C;
-  --accent-emerald: #16A779;
-  --accent-teal: #0D9488;
-  --accent-pink: #DA45AD;
-  --accent-yellow: #CA8A04;
-  --accent-cyan: #0891B2;
+  /* Restrained Brand Accents */
+  --accent-indigo: #2563EB;
+  --accent-purple: #2563EB;
+  --accent-coral: #DC2626;
+  --accent-orange: #D97706;
+  --accent-emerald: #15803D;
+  --accent-teal: #0F766E;
+  --accent-pink: #0F766E;
+  --accent-yellow: #D97706;
+  --accent-cyan: #0F766E;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -236,7 +228,7 @@ a:hover {
 
 .compact-job-row:hover {
   background: var(--card-hover);
-  border-color: rgba(79, 70, 229, 0.35);
+  border-color: rgba(37, 99, 235, 0.35);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -266,8 +258,8 @@ select option {
 .light select,
 .light textarea {
   background-color: #FFFFFF !important;
-  color: #0F172A !important;
-  border-color: rgba(15, 23, 42, 0.15) !important;
+  color: #111827 !important;
+  border-color: #E2E8F0 !important;
 }
 
 .light input::placeholder,
@@ -472,51 +464,46 @@ select option {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 40px;
-  padding: 0 18px;
-  border-radius: 10px;
-  font-weight: 600;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-weight: 500;
   font-size: 0.8125rem;
   color: #ffffff !important;
-  background: #4F46E5;
-  border: 1px solid #4338CA;
+  background: #2563EB;
+  border: 1px solid #1D4ED8;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-  transition: background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
   text-decoration: none !important;
 }
 
 .btn-primary:hover {
-  background: #4338CA;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.22);
-  transform: translateY(-1px);
+  background: #1D4ED8;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
 }
 
 /* ─────────────────────────────────────────────────────────────
-   ALL-MIX VIBRANT GRADIENT UTILITIES
+   RESTRAINED SAAS UTILITIES (No rainbow gradients/glows)
    ───────────────────────────────────────────────────────────── */
 
 .gradient-text-mix {
-  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 22%, #EC4899 45%, #FF9F43 75%, #10B981 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: var(--foreground);
   display: inline-block;
 }
 
 .light .gradient-text-mix {
-  background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 22%, #DB2777 45%, #EA580C 75%, #059669 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  color: #0F172A;
   display: inline-block;
 }
 
 .pill-mix {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(236, 72, 153, 0.12) 35%, rgba(255, 159, 67, 0.12) 70%, rgba(16, 185, 129, 0.12) 100%);
-  border: 1px solid rgba(99, 102, 241, 0.28);
+  background: var(--secondary);
+  border: 1px solid var(--border);
 }
 
 .card-mix-glow:hover {
-  box-shadow: 0 8px 30px -4px rgba(99, 102, 241, 0.2), 0 4px 16px -2px rgba(236, 72, 153, 0.15);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -554,9 +541,9 @@ select option {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 42px;
-  padding: 0 16px;
-  border-radius: 9px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 8px;
   font-weight: 500;
   font-size: 0.8125rem;
   color: var(--foreground);
@@ -569,9 +556,9 @@ select option {
 
 .light .btn-secondary,
 [data-theme="light"] .btn-secondary {
-  background: #F1EFE9;
-  color: #1E293B;
-  border-color: rgba(15, 23, 42, 0.1);
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: #E2E8F0;
 }
 
 .btn-secondary:hover {
@@ -581,7 +568,7 @@ select option {
 
 .light .btn-secondary:hover,
 [data-theme="light"] .btn-secondary:hover {
-  background: #E8E4DA;
+  background: #F1F5F9;
 }
 
 /* ─────────────────────────────────────────────────────────────
@@ -613,26 +600,25 @@ select option {
 
 .company-brand-card {
   position: relative;
-  border-radius: 14px;
+  border-radius: 10px;
   background: var(--card);
   border: 1px solid var(--border);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
   overflow: hidden;
 }
 
 .company-brand-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--company-accent, var(--border-hover));
+  border-color: var(--border-hover);
 }
 
 .dark .company-brand-card:hover,
 [data-theme="dark"] .company-brand-card:hover {
-  box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--company-accent, rgba(139, 92, 246, 0.3));
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .light .company-brand-card:hover,
 [data-theme="light"] .company-brand-card:hover {
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 0 0 1px var(--company-accent, rgba(139, 92, 246, 0.2));
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 .company-accent-top {

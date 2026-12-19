@@ -61,7 +61,7 @@ export default function HiringFeedAdminPanel({ adminKey }: { adminKey: string })
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-main flex items-center gap-2">
-            <Building2 className="w-4 h-4 text-[#4F46E5]" />
+            <Building2 className="w-4 h-4 text-[#2563EB]" />
             <span>Company Verification &amp; Consolidated Hiring Feed</span>
           </h3>
           <p className="text-xs text-muted">
@@ -80,7 +80,7 @@ export default function HiringFeedAdminPanel({ adminKey }: { adminKey: string })
             <span>Run Hiring Check</span>
           </button>
 
-          <label className="px-3 py-1.5 rounded-lg bg-[#4F46E5] hover:bg-[#4338CA] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+          <label className="px-3 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
             <Upload className="w-3.5 h-3.5" />
             <span>{importing ? 'Importing...' : 'Import Hiring Feed JSON'}</span>
             <input type="file" accept=".json" className="hidden" onChange={handleJsonUpload} disabled={importing} />
@@ -111,7 +111,7 @@ export default function HiringFeedAdminPanel({ adminKey }: { adminKey: string })
             <p className="text-[11px] text-muted">Verify Required</p>
           </div>
           <div className="p-3 rounded-xl bg-background border border-subtle">
-            <p className="text-base font-bold text-[#4F46E5]">{hiringSummary.active_jobs}</p>
+            <p className="text-base font-bold text-[#2563EB]">{hiringSummary.active_jobs}</p>
             <p className="text-[11px] text-muted">Active Jobs</p>
           </div>
         </div>

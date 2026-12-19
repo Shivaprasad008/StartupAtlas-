@@ -31,7 +31,7 @@ export default function CompanyLogo({
   name,
   logoUrl,
   websiteUrl,
-  accentColor = '#4F46E5',
+  accentColor = '#2563EB',
   sizeClass = 'w-12 h-12',
 }: CompanyLogoProps) {
   const [imgError, setImgError] = useState(false)

@@ -24,7 +24,7 @@ export default function LocationsPage() {
   }, [])
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="mb-8">
         <h1 className="text-3xl font-extrabold text-main tracking-tight">Indian Startup Hubs & Cities</h1>
         <p className="text-sm text-muted mt-1">
@@ -55,7 +55,7 @@ export default function LocationsPage() {
                   <div>
                     <span className="font-bold text-main text-sm">{loc.company_count}</span> Startups
                   </div>
-                  <div>•</div>
+                  <div>â€¢</div>
                   <div>
                     <span className="font-bold text-emerald-600 dark:text-emerald-400 text-sm">{loc.job_count}</span> Open Jobs
                   </div>
@@ -67,13 +67,13 @@ export default function LocationsPage() {
                   href={`/companies?city=${encodeURIComponent(loc.city)}`}
                   className="text-muted hover:text-main transition-colors"
                 >
-                  View Startups →
+                  View Startups â†’
                 </Link>
                 <Link
                   href={`/jobs?city=${encodeURIComponent(loc.city)}`}
                   className="font-semibold text-startup-purple hover:underline"
                 >
-                  Explore Jobs →
+                  Explore Jobs â†’
                 </Link>
               </div>
             </div>

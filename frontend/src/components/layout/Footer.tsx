@@ -9,26 +9,23 @@ export default function Footer() {
   if (pathname === '/ai-agent') return null
 
   return (
-    <footer className="bg-surface border-t border-subtle mt-16 text-muted text-xs transition-colors">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+    <footer className="bg-surface border-t border-subtle mt-14 text-muted text-xs transition-colors">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 md:grid-cols-4 gap-8">
         {/* Brand */}
-        <div className="md:col-span-1 space-y-3">
-          <div className="flex items-center gap-2.5">
-            <div className="w-7 h-7 rounded-lg bg-[#4F46E5] flex items-center justify-center font-bold text-white text-xs shadow-sm">
+        <div className="md:col-span-1 space-y-2.5">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-md bg-[#0F172A] dark:bg-[#2563EB] flex items-center justify-center font-semibold text-white text-xs">
               S
             </div>
-            <span className="font-bold text-main text-base tracking-tight">StartupAtlas</span>
-            <span className="px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-secondary text-muted border border-subtle">
-              INDIA
+            <span className="font-semibold text-main text-sm tracking-tight">StartupAtlas</span>
+            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-secondary text-muted border border-subtle">
+              India
             </span>
           </div>
-          <p className="text-xs font-semibold text-main">
-            Discover Startups. Find Opportunities. Build Your Future.
-          </p>
           <p className="text-xs text-muted leading-relaxed">
-            India&apos;s unified startup discovery, verified job marketplace, and conversational AI career assistant.
+            India&apos;s startup discovery, verified job directory, and career assistant.
           </p>
-          <div className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 font-medium pt-1">
+          <div className="text-[11px] text-[#0F766E] dark:text-teal-400 flex items-center gap-1.5 font-medium pt-0.5">
             <ShieldCheck className="w-3.5 h-3.5" />
             <span>Verified Official Career Links</span>
           </div>
@@ -36,8 +33,8 @@ export default function Footer() {
 
         {/* Platform */}
         <div>
-          <h4 className="text-main font-bold text-xs tracking-wider uppercase mb-3.5 flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-indigo-500" />
+          <h4 className="text-main font-semibold text-xs mb-3 flex items-center gap-1.5">
+            <Compass className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Platform</span>
           </h4>
           <ul className="space-y-2 text-xs">
@@ -49,8 +46,8 @@ export default function Footer() {
 
         {/* Company & Legal */}
         <div>
-          <h4 className="text-main font-bold text-xs tracking-wider uppercase mb-3.5 flex items-center gap-1.5">
-            <FileText className="w-3.5 h-3.5 text-[#4F46E5]" />
+          <h4 className="text-main font-semibold text-xs mb-3 flex items-center gap-1.5">
+            <FileText className="w-3.5 h-3.5 text-[#2563EB]" />
             <span>Company &amp; Legal</span>
           </h4>
           <ul className="space-y-2 text-xs">
@@ -63,7 +60,7 @@ export default function Footer() {
 
         {/* Connect */}
         <div>
-          <h4 className="text-main font-bold text-xs tracking-wider uppercase mb-3.5">
+          <h4 className="text-main font-semibold text-xs mb-3">
             Connect
           </h4>
           <ul className="space-y-2.5 text-xs">
@@ -74,7 +71,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 hover:text-main transition-colors"
               >
-                <Share2 className="w-3.5 h-3.5 text-indigo-500" />
+                <Share2 className="w-3.5 h-3.5 text-[#2563EB]" />
                 <span>LinkedIn</span>
               </a>
             </li>
@@ -82,8 +79,8 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-subtle py-5 bg-background/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-[11px] text-muted gap-2">
+      <div className="border-t border-subtle py-4 bg-background/50">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-muted gap-2">
           <p>© {new Date().getFullYear()} StartupAtlas India. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/about" className="hover:text-main transition-colors">About</Link>
