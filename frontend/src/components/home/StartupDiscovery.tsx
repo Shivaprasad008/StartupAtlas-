@@ -7,6 +7,53 @@ import { CompanyService } from '@/services/company-service'
 import { CompanyListItem } from '@/types'
 import { Search, MapPin, Globe, Briefcase, ArrowRight, ExternalLink } from 'lucide-react'
 
+function verificationBadgeLabel(status?: string) {
+  const s = (status || 'unverified').toLowerCase()
+  if (s === 'dpiit_recognized') return { label: 'DPIIT Recognized', verified: true }
+  if (s === 'state_gov_recognized') return { label: 'State Govt Recognized', verified: true }
+  if (s === 'incubator_backed') return { label: 'Incubator Portfolio', verified: true }
+  if (s === 'verified' || s === 'verified_official_startup') return { label: 'Verified Startup', verified: true }
+  if (s === 'company_submitted_pending') return { label: 'Pending Review', verified: false }
+  return { label: 'Unverified Lead', verified: false }
+}
+
+function selectDiverseCompanies(pool: CompanyListItem[], target = 9): CompanyListItem[] {
+  const unique: CompanyListItem[] = []
+  const seenIds = new Set<string>()
+  for (const c of pool) {
+    if (!seenIds.has(c.id)) {
+      seenIds.add(c.id)
+      unique.push(c)
+    }
+  }
+  const picked: CompanyListItem[] = []
+  const pickedIds = new Set<string>()
+  const seenIndustries = new Set<string>()
+  const seenCities = new Set<string>()
+
+  // Pass 1: prioritize distinct (industry, city) combinations
+  for (const c of unique) {
+    if (picked.length >= target) break
+    const ind = (c.industries?.[0]?.name || 'Other').toLowerCase()
+    const ct = (c.city || 'India').toLowerCase()
+    if (!seenIndustries.has(ind) || !seenCities.has(ct)) {
+      picked.push(c)
+      pickedIds.add(c.id)
+      seenIndustries.add(ind)
+      seenCities.add(ct)
+    }
+  }
+  // Pass 2: fill remaining up to target deterministically
+  for (const c of unique) {
+    if (picked.length >= target) break
+    if (!pickedIds.has(c.id)) {
+      picked.push(c)
+      pickedIds.add(c.id)
+    }
+  }
+  return picked
+}
+
 export default function StartupDiscovery() {
   const [companies, setCompanies] = useState<CompanyListItem[]>([])
   const [loading, setLoading] = useState(true)
@@ -23,9 +70,9 @@ export default function StartupDiscovery() {
           q: search.trim() || undefined,
           industry: industry || undefined,
           city: city || undefined,
-          limit: 6,
+          limit: 27,
         })
-        if (active) setCompanies(res.items || [])
+        if (active) setCompanies(selectDiverseCompanies(res.items || [], 9))
       } catch {
         if (active) setCompanies([])
       } finally {
@@ -145,20 +192,29 @@ export default function StartupDiscovery() {
                       </div>
                     </div>
 
-                    {c.company_stage && (
-                      <span className="px-2 py-0.5 rounded text-[11px] font-medium bg-secondary text-main border border-subtle flex-shrink-0">
-                        {c.company_stage}
-                      </span>
-                    )}
+                    {(() => {
+                      const badge = verificationBadgeLabel(c.verification_status)
+                      return (
+                        <span
+                          className={`px-2 py-0.5 rounded text-[11px] font-medium border flex-shrink-0 ${
+                            badge.verified
+                              ? 'bg-[#0F766E]/10 text-[#0F766E] dark:text-teal-400 border-[#0F766E]/25'
+                              : 'bg-secondary text-muted border-subtle'
+                          }`}
+                        >
+                          {badge.label}
+                        </span>
+                      )
+                    })()}
                   </div>
 
                   <p className="text-xs text-muted line-clamp-2 leading-relaxed">
-                    {c.short_description || `Verified Indian startup building solutions in ${primaryIndustry}.`}
+                    {c.short_description || `Indian startup building solutions in ${primaryIndustry}.`}
                   </p>
 
                   <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
                     <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {c.city || 'India'}
+                      <MapPin className="w-3 h-3" /> {c.city ? `${c.city}${c.state ? `, ${c.state}` : ''}` : c.state || 'India'}
                     </span>
                     <span className="inline-flex items-center gap-1 font-medium text-[#0F766E] dark:text-teal-400">
                       <Briefcase className="w-3 h-3" /> {c.active_jobs_count} open positions

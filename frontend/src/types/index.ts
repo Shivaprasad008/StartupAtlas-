@@ -162,9 +162,14 @@ export interface PaginatedResponse<T> {
 }
 
 export interface Statistics {
+  india_dpiit_recognized_startups?: number
+  dpiit_count_as_of?: string
+  dpiit_source_url?: string
   total_companies: number
   verified_companies: number
   companies_hiring?: number
+  total_open_jobs?: number
+  verified_open_jobs?: number
   total_jobs: number
   verified_jobs?: number
   live_verified_jobs?: number
@@ -174,6 +179,7 @@ export interface Statistics {
   total_cities: number
   states_covered?: number
   total_industries: number
+  companies_with_careers_pages?: number
   companies_with_careers_page?: number
   dpiit_national_benchmark?: number
   dpiit_benchmark_label?: string

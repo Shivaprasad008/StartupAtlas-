@@ -1,61 +1,61 @@
 'use client'
 
 import { Statistics } from '@/types'
-import { Building2, Briefcase, GraduationCap, MapPin, CheckCircle2, Info, Landmark } from 'lucide-react'
+import { Building2, Briefcase, GraduationCap, ShieldCheck, CheckCircle2, Info, Landmark, ExternalLink } from 'lucide-react'
 
 export default function EcosystemStatistics({ stats }: { stats: Statistics | null }) {
   const defs = stats?.metric_definitions || {}
 
   const metrics = [
     {
-      label: 'DPIIT National Benchmark',
-      sublabel: stats?.dpiit_benchmark_date ? `PIB · ${stats.dpiit_benchmark_date}` : 'PIB · 9 Nov 2026',
-      value: stats?.dpiit_national_benchmark ? '2.62L+' : '2.62L+',
+      label: 'India Startup Ecosystem',
+      sublabel: stats?.dpiit_count_as_of ? `DPIIT · PIB ${stats.dpiit_count_as_of}` : 'DPIIT · PIB 2026-11-09',
+      value: '2.62L+',
       tooltip:
-        defs.dpiit_national_benchmark ||
-        'Official Government of India DPIIT-recognised startup total (PIB, 9 Nov 2026). National ecosystem benchmark, not StartupAtlas DB count.',
+        defs.india_dpiit_recognized_startups ||
+        'Official Government of India DPIIT-recognised startup total (PIB, 9 Nov 2026). National ecosystem benchmark, separate from StartupAtlas DB.',
       icon: Landmark,
       tone: 'text-[#0F172A] dark:text-slate-200 bg-secondary',
     },
     {
       label: 'StartupAtlas Directory',
-      sublabel: `${stats?.verified_companies ?? '—'} verified`,
+      sublabel: `${stats?.companies_with_careers_pages ?? stats?.companies_with_careers_page ?? '—'} with careers URL`,
       value: stats?.total_companies ?? '—',
-      tooltip: defs.total_companies || 'Distinct Indian startup profiles currently stored in the StartupAtlas database.',
+      tooltip: defs.total_companies || 'Unique non-deleted Indian startup profiles in the StartupAtlas database.',
       icon: Building2,
       tone: 'text-[#2563EB] dark:text-blue-400 bg-[#2563EB]/10',
     },
     {
+      label: 'Verified Startups',
+      sublabel: 'Meet verification policy',
+      value: stats?.verified_companies ?? '—',
+      tooltip: defs.verified_companies || 'Unique startups meeting StartupAtlas verification criteria.',
+      icon: ShieldCheck,
+      tone: 'text-[#0F766E] dark:text-teal-400 bg-[#0F766E]/10',
+    },
+    {
       label: 'Companies Hiring',
-      sublabel: 'With open roles',
+      sublabel: 'With verified open jobs',
       value: stats?.companies_hiring ?? '—',
-      tooltip: defs.companies_hiring || 'Distinct startups with at least one verified open, non-expired vacancy.',
+      tooltip: defs.companies_hiring || 'Distinct companies with at least one Verified Open, non-expired vacancy.',
       icon: CheckCircle2,
       tone: 'text-[#0F766E] dark:text-teal-400 bg-[#0F766E]/10',
     },
     {
-      label: 'Live Verified Jobs',
-      sublabel: `${stats?.total_jobs ?? '—'} total open`,
-      value: stats?.live_verified_jobs ?? stats?.verified_jobs ?? '—',
-      tooltip: defs.live_verified_jobs || 'Open, non-expired vacancies with Verified Open link status.',
+      label: 'Verified Live Jobs',
+      sublabel: `${stats?.total_open_jobs ?? stats?.total_jobs ?? '—'} total open`,
+      value: stats?.verified_open_jobs ?? stats?.live_verified_jobs ?? stats?.verified_jobs ?? '—',
+      tooltip: defs.verified_open_jobs || 'Open, non-expired vacancies with Verified Open link status.',
       icon: Briefcase,
       tone: 'text-[#2563EB] dark:text-blue-400 bg-[#2563EB]/10',
     },
     {
-      label: 'Fresher Roles',
-      sublabel: `${stats?.internship_jobs ?? 0} internships`,
+      label: 'Fresher Opportunities',
+      sublabel: 'Explicitly fresher-eligible',
       value: stats?.fresher_jobs ?? '—',
-      tooltip: defs.fresher_jobs || 'Open, non-expired vacancies explicitly marked fresher-eligible.',
+      tooltip: defs.fresher_jobs || 'Open, non-expired vacancies explicitly marked fresher_eligible = true.',
       icon: GraduationCap,
       tone: 'text-[#0F766E] dark:text-teal-400 bg-[#0F766E]/10',
-    },
-    {
-      label: 'India Coverage',
-      sublabel: `${stats?.total_cities ?? '—'} cities`,
-      value: stats?.states_covered !== undefined ? `${stats.states_covered} States` : '—',
-      tooltip: defs.states_covered || 'Distinct Indian States/UTs and cities with imported startup records.',
-      icon: MapPin,
-      tone: 'text-[#0F172A] dark:text-slate-300 bg-secondary',
     },
   ]
 
@@ -86,10 +86,23 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
         })}
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-subtle text-[11px] text-muted">
-        <span>
-          National benchmark ({stats?.dpiit_benchmark_source || 'PIB, Govt. of India'}) is separate from StartupAtlas
-          database counts.
-        </span>
+        <div className="flex flex-wrap items-center gap-3">
+          <span>
+            Cities covered: <strong className="text-main">{stats?.total_cities ?? '—'}</strong> across{' '}
+            <strong className="text-main">{stats?.states_covered ?? '—'}</strong> states/UTs
+          </span>
+          {stats?.dpiit_source_url && (
+            <a
+              href={stats.dpiit_source_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#2563EB] dark:text-blue-400 hover:underline"
+            >
+              <span>PIB DPIIT Source ({stats.dpiit_count_as_of || '2026-11-09'})</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
         <span>Last updated: {stats?.last_updated || '—'}</span>
       </div>
     </section>

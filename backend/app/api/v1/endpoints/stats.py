@@ -45,21 +45,24 @@ def get_stats(db: Session = Depends(get_db)):
         _live_jobs_filter(
             db.query(func.count(func.distinct(Job.company_id)))
             .join(Company, Company.id == Job.company_id)
-            .filter(Company.deleted_at.is_(None))
+            .filter(
+                Company.deleted_at.is_(None),
+                Job.verification_status == "Verified Open",
+            )
         )
         .scalar()
         or 0
     )
 
-    total_jobs = _live_jobs_filter(db.query(Job)).count()
-    live_verified_jobs = (
+    total_open_jobs = _live_jobs_filter(db.query(Job)).count()
+    verified_open_jobs = (
         _live_jobs_filter(db.query(Job))
         .filter(Job.verification_status == "Verified Open")
         .count()
     )
     fresher_jobs = (
         _live_jobs_filter(db.query(Job))
-        .filter(or_(Job.fresher_eligible.is_(True), Job.experience_min == 0))
+        .filter(Job.fresher_eligible.is_(True))
         .count()
     )
     internship_jobs = (
@@ -116,33 +119,40 @@ def get_stats(db: Session = Depends(get_db)):
     )
 
     return StatisticsResponse(
+        india_dpiit_recognized_startups=262000,
+        dpiit_count_as_of="2026-11-09",
+        dpiit_source_url="https://www.pib.gov.in/PressNoteDetails.aspx?ModuleId=3&NoteId=160746&lang=1&reg=48",
         total_companies=total_companies,
         verified_companies=verified_companies,
         companies_hiring=companies_hiring,
-        total_jobs=total_jobs,
-        verified_jobs=live_verified_jobs,
-        live_verified_jobs=live_verified_jobs,
+        total_open_jobs=total_open_jobs,
+        verified_open_jobs=verified_open_jobs,
+        total_jobs=total_open_jobs,
+        verified_jobs=verified_open_jobs,
+        live_verified_jobs=verified_open_jobs,
         fresher_jobs=fresher_jobs,
         internship_jobs=internship_jobs,
         total_cities=total_cities,
         states_covered=states_covered,
         total_industries=total_industries,
+        companies_with_careers_pages=companies_with_careers_page,
         companies_with_careers_page=companies_with_careers_page,
         dpiit_national_benchmark=262000,
         dpiit_benchmark_label="2.62 lakh+ DPIIT-recognised startups",
         dpiit_benchmark_source="Press Information Bureau (PIB), Govt. of India",
         dpiit_benchmark_date="2026-11-09",
         metric_definitions={
-            "dpiit_national_benchmark": "Official Government of India DPIIT-recognised startup total (PIB, 9 Nov 2026). National ecosystem benchmark, not StartupAtlas DB count.",
-            "total_companies": "Distinct Indian startup profiles currently stored in the StartupAtlas directory.",
-            "verified_companies": "Startups verified via DPIIT, state startup portals, official websites, or government-backed incubators.",
-            "companies_hiring": "Distinct startups with at least one open, non-expired vacancy.",
-            "live_verified_jobs": "Open, non-expired vacancies with Verified Open link status.",
-            "fresher_jobs": "Open, non-expired vacancies explicitly marked fresher-eligible (0-1 yrs).",
+            "india_dpiit_recognized_startups": "Official Government of India DPIIT-recognised startup total (PIB, 9 Nov 2026). National ecosystem benchmark, not StartupAtlas DB count.",
+            "total_companies": "Unique non-deleted Indian startup profiles in the StartupAtlas directory.",
+            "verified_companies": "Unique startups meeting StartupAtlas verification criteria (DPIIT, state portal, incubator, or official website).",
+            "companies_hiring": "Distinct startups with at least one Verified Open, non-expired vacancy.",
+            "total_open_jobs": "Non-deleted jobs with open status, excluding expired and stale records.",
+            "verified_open_jobs": "Open, non-expired vacancies with Verified Open link status.",
+            "fresher_jobs": "Open, non-expired vacancies explicitly marked fresher_eligible = true.",
             "internship_jobs": "Open, non-expired internship opportunities across startups.",
-            "total_cities": "Distinct Indian cities with startup profiles in the directory.",
+            "total_cities": "Unique cities represented by active startup or job records.",
             "states_covered": "Distinct Indian States and Union Territories with imported startup records.",
-            "companies_with_careers_page": "Startups with a verified official careers portal URL.",
+            "companies_with_careers_pages": "Unique startups with a usable official careers portal URL.",
         },
         last_updated=latest_dt.strftime("%Y-%m-%d %H:%M UTC"),
     )

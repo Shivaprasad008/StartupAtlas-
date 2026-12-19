@@ -15,14 +15,19 @@ def test_stats_definitions_and_dpiit_benchmark():
     res = client.get("/api/v1/stats")
     assert res.status_code == 200, res.text
     data = res.json()
+    assert data["india_dpiit_recognized_startups"] == 262000
+    assert data["dpiit_count_as_of"] == "2026-11-09"
+    assert "pib.gov.in" in data["dpiit_source_url"]
     assert data["dpiit_national_benchmark"] == 262000
-    assert data["dpiit_benchmark_date"] == "2026-11-09"
+    assert "total_open_jobs" in data
+    assert "verified_open_jobs" in data
     assert "companies_hiring" in data
-    assert "live_verified_jobs" in data
+    assert "companies_with_careers_pages" in data
     assert "states_covered" in data
     assert "metric_definitions" in data
     assert "companies_hiring" in data["metric_definitions"]
     assert data["companies_hiring"] <= data["total_companies"]
+    assert data["verified_open_jobs"] <= data["total_open_jobs"]
 
 
 def test_featured_jobs_diversity_constraints():
