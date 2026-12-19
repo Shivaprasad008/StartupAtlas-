@@ -210,21 +210,21 @@ export default function LiveJobSection() {
             return (
               <div
                 key={job.id}
-                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-3 flex flex-col justify-between gap-2.5 shadow-sm transition-colors"
+                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-2.5 flex flex-col justify-between gap-2 shadow-sm transition-colors"
               >
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
                       <CompanyLogo
                         name={companyName}
                         logoUrl={job.company?.logo_url}
                         websiteUrl={job.company?.website_url}
-                        sizeClass="w-8 h-8"
+                        sizeClass="w-7 h-7"
                       />
                       <div className="min-w-0">
                         <Link
                           href={`/jobs/${job.id}`}
-                          className="text-sm font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block leading-snug"
+                          className="text-[13px] font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block leading-snug"
                         >
                           {job.title}
                         </Link>
@@ -236,42 +236,42 @@ export default function LiveJobSection() {
                       type="button"
                       onClick={() => toggleSave(job.id)}
                       aria-label={isSaved ? 'Remove saved job' : 'Save job'}
-                      className={`p-1.5 rounded-md border transition-colors cursor-pointer ${
+                      className={`p-1 rounded border transition-colors cursor-pointer ${
                         isSaved
                           ? 'bg-[#2563EB]/10 border-[#2563EB]/30 text-[#2563EB] dark:text-blue-400'
                           : 'border-subtle text-muted hover:text-main'
                       }`}
                     >
-                      <Bookmark className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
+                      <Bookmark className={`w-3 h-3 ${isSaved ? 'fill-current' : ''}`} />
                     </button>
                   </div>
 
-                  <div className="flex flex-wrap gap-1.5 text-[12px] text-muted">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary">
-                      <MapPin className="w-3 h-3" /> {job.city || job.location_text || 'India'}
+                  <div className="flex flex-wrap gap-1 text-[11px] text-muted">
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-secondary">
+                      <MapPin className="w-2.5 h-2.5" /> {job.city || job.location_text || 'India'}
                     </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary">
-                      <Briefcase className="w-3 h-3" /> {job.work_mode || 'Onsite'} • {expText}
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-secondary">
+                      <Briefcase className="w-2.5 h-2.5" /> {job.work_mode || 'Onsite'} • {expText}
                     </span>
                     {job.fresher_eligible && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#0F766E]/10 text-[#0F766E] dark:text-teal-400 font-medium">
-                        <GraduationCap className="w-3 h-3" /> Fresher-friendly
+                      <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#0F766E]/10 text-[#0F766E] dark:text-teal-400 font-medium">
+                        <GraduationCap className="w-2.5 h-2.5" /> Fresher
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between text-xs pt-1">
+                  <div className="flex items-center justify-between text-[11px]">
                     <span className="font-semibold text-main">{salary}</span>
                     <span className="inline-flex items-center gap-1 text-muted">
-                      <Calendar className="w-3 h-3" /> {posted}
+                      <Calendar className="w-2.5 h-2.5" /> {posted}
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 pt-2.5 border-t border-subtle">
+                <div className="flex items-center gap-1.5 pt-2 border-t border-subtle">
                   <Link
                     href={`/jobs/${job.id}`}
-                    className="flex-1 text-center py-2 rounded-md bg-secondary hover:bg-secondary/80 text-[13px] font-medium text-main transition-colors"
+                    className="flex-1 text-center py-1.5 rounded-md bg-secondary hover:bg-secondary/80 text-xs font-medium text-main transition-colors"
                   >
                     View Details
                   </Link>
@@ -279,7 +279,7 @@ export default function LiveJobSection() {
                     href={job.application_url || `/jobs/${job.id}`}
                     target={job.application_url ? '_blank' : undefined}
                     rel={job.application_url ? 'noopener noreferrer' : undefined}
-                    className="flex-1 inline-flex items-center justify-center gap-1 py-2 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-medium transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1 py-1.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors"
                   >
                     <span>Apply Now</span>
                     <ExternalLink className="w-3 h-3" />
