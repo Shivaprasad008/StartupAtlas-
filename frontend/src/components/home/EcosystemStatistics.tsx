@@ -1,7 +1,7 @@
 'use client'
 
 import { Statistics } from '@/types'
-import { Building2, Briefcase, GraduationCap, ShieldCheck, CheckCircle2, Info, Landmark, ExternalLink } from 'lucide-react'
+import { Building2, Briefcase, GraduationCap, ShieldCheck, CheckCircle2, Info, Landmark } from 'lucide-react'
 
 export default function EcosystemStatistics({ stats }: { stats: Statistics | null }) {
   const defs = stats?.metric_definitions || {}
@@ -85,24 +85,7 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
           )
         })}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-subtle text-[11px] text-muted">
-        <div className="flex flex-wrap items-center gap-3">
-          <span>
-            Cities covered: <strong className="text-main">{stats?.total_cities ?? '—'}</strong> across{' '}
-            <strong className="text-main">{stats?.states_covered ?? '—'}</strong> states/UTs
-          </span>
-          {stats?.dpiit_source_url && (
-            <a
-              href={stats.dpiit_source_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 text-[#2563EB] dark:text-blue-400 hover:underline"
-            >
-              <span>PIB DPIIT Source ({stats.dpiit_count_as_of || '2026-11-09'})</span>
-              <ExternalLink className="w-3 h-3" />
-            </a>
-          )}
-        </div>
+      <div className="flex items-center justify-end pt-2 border-t border-subtle text-[11px] text-muted">
         <span>Last updated: {stats?.last_updated || '—'}</span>
       </div>
     </section>
