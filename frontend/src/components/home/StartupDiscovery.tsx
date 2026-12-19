@@ -153,42 +153,42 @@ export default function StartupDiscovery() {
 
       {/* Logo-Led Company Cards */}
       {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {[1, 2, 3].map(i => (
-            <div key={i} className="h-56 rounded-2xl bg-surface border border-subtle animate-pulse" />
+            <div key={i} className="h-36 rounded-lg bg-surface border border-subtle animate-pulse" />
           ))}
         </div>
       ) : companies.length === 0 ? (
-        <div className="rounded-2xl bg-surface border border-subtle p-8 text-center text-sm text-muted">
+        <div className="rounded-lg bg-surface border border-subtle p-6 text-center text-sm text-muted">
           No verified startups matched your filters.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {companies.map(c => {
             const primaryIndustry = c.industries?.[0]?.name || 'Technology Startup'
             return (
               <div
                 key={c.id}
-                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-4 flex flex-col justify-between gap-3.5 shadow-sm transition-colors"
+                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-3 flex flex-col justify-between gap-2 shadow-sm transition-colors"
               >
-                <div className="space-y-3">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex items-center gap-3 min-w-0">
+                <div className="space-y-1.5">
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
                       <CompanyLogo
                         name={c.name}
                         logoUrl={c.logo_url}
                         websiteUrl={c.website_url}
                         accentColor={c.brand_primary_color || '#2563EB'}
-                        sizeClass="w-11 h-11"
+                        sizeClass="w-8 h-8"
                       />
                       <div className="min-w-0">
                         <Link
                           href={`/companies/${c.slug}`}
-                          className="text-[15px] font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block"
+                          className="text-sm font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block leading-snug"
                         >
                           {c.name}
                         </Link>
-                        <p className="text-xs text-muted truncate">{primaryIndustry}</p>
+                        <p className="text-[11px] text-muted truncate">{primaryIndustry}</p>
                       </div>
                     </div>
 
@@ -196,7 +196,7 @@ export default function StartupDiscovery() {
                       const badge = verificationBadgeLabel(c.verification_status)
                       return (
                         <span
-                          className={`px-2 py-0.5 rounded text-[11px] font-medium border flex-shrink-0 ${
+                          className={`px-1.5 py-0.5 rounded text-[10px] font-medium border flex-shrink-0 ${
                             badge.verified
                               ? 'bg-[#0F766E]/10 text-[#0F766E] dark:text-teal-400 border-[#0F766E]/25'
                               : 'bg-secondary text-muted border-subtle'
@@ -208,22 +208,22 @@ export default function StartupDiscovery() {
                     })()}
                   </div>
 
-                  <p className="text-xs text-muted line-clamp-2 leading-relaxed">
+                  <p className="text-[11px] text-muted line-clamp-1 leading-snug">
                     {c.short_description || `Indian startup building solutions in ${primaryIndustry}.`}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted">
-                    <span className="inline-flex items-center gap-1">
-                      <MapPin className="w-3 h-3" /> {c.city ? `${c.city}${c.state ? `, ${c.state}` : ''}` : c.state || 'India'}
+                  <div className="flex flex-wrap items-center gap-2.5 text-[11px] text-muted">
+                    <span className="inline-flex items-center gap-1 truncate max-w-[160px]">
+                      <MapPin className="w-3 h-3 flex-shrink-0" /> {c.city ? `${c.city}${c.state ? `, ${c.state}` : ''}` : c.state || 'India'}
                     </span>
                     <span className="inline-flex items-center gap-1 font-medium text-[#0F766E] dark:text-teal-400">
-                      <Briefcase className="w-3 h-3" /> {c.active_jobs_count} open positions
+                      <Briefcase className="w-3 h-3" /> {c.active_jobs_count} open
                     </span>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 pt-3 border-t border-subtle text-xs">
-                  <div className="flex items-center gap-3">
+                <div className="flex items-center justify-between gap-2 pt-2 border-t border-subtle text-[11px]">
+                  <div className="flex items-center gap-2.5">
                     {c.website_url && (
                       <a
                         href={c.website_url}

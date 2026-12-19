@@ -190,7 +190,7 @@ export default function LiveJobSection() {
           No active jobs matched these filters. Try resetting to &ldquo;All Open Roles&rdquo;.
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
           {jobs.map(job => {
             const companyName = job.company?.name || 'Startup'
             const isSaved = savedIds.includes(job.id)
@@ -210,25 +210,25 @@ export default function LiveJobSection() {
             return (
               <div
                 key={job.id}
-                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-4 flex flex-col justify-between gap-3 shadow-sm transition-colors"
+                className="rounded-lg bg-surface border border-subtle hover:border-[#CBD5E1] p-3 flex flex-col justify-between gap-2.5 shadow-sm transition-colors"
               >
-                <div className="space-y-2.5">
+                <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
+                    <div className="flex items-center gap-2 min-w-0">
                       <CompanyLogo
                         name={companyName}
                         logoUrl={job.company?.logo_url}
                         websiteUrl={job.company?.website_url}
-                        sizeClass="w-10 h-10"
+                        sizeClass="w-8 h-8"
                       />
                       <div className="min-w-0">
                         <Link
                           href={`/jobs/${job.id}`}
-                          className="text-[15px] font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block"
+                          className="text-sm font-semibold text-main hover:text-[#2563EB] dark:hover:text-blue-400 truncate block leading-snug"
                         >
                           {job.title}
                         </Link>
-                        <p className="text-xs text-muted truncate">{companyName}</p>
+                        <p className="text-[11px] text-muted truncate">{companyName}</p>
                       </div>
                     </div>
 
