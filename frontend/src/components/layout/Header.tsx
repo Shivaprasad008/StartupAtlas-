@@ -28,10 +28,10 @@ import {
 const NAV_LINKS = [
   { href: '/', label: 'Overview', icon: Home },
   { href: '/jobs', label: 'Find Jobs', icon: Briefcase },
-  { href: '/ai-agent', label: 'AI Agent', icon: MessageSquare },
-  { href: '/dashboard/resume', label: 'Resume', icon: FileUser },
+  { href: '/companies', label: 'Explore Startups', icon: Building2 },
+  { href: '/ai-agent', label: 'AI Career Agent', icon: MessageSquare },
+  { href: '/dashboard/resume', label: 'My Resume', icon: FileUser },
   { href: '/dashboard/applications', label: 'Applications', icon: ClipboardList },
-  { href: '/companies', label: 'Companies', icon: Building2 },
 ]
 
 export default function Header() {

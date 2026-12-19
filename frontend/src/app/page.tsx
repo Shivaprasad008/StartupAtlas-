@@ -7,6 +7,7 @@ import HeroSection from '@/components/home/HeroSection'
 import EcosystemStatistics from '@/components/home/EcosystemStatistics'
 import LiveJobSection from '@/components/home/LiveJobSection'
 import StartupDiscovery from '@/components/home/StartupDiscovery'
+import NationwideDiscoverySections from '@/components/home/NationwideDiscoverySections'
 
 export default function HomePage() {
   const [stats, setStats] = useState<Statistics | null>(null)
@@ -27,14 +28,19 @@ export default function HomePage() {
         <EcosystemStatistics stats={stats} />
       </div>
 
-      {/* Section C: Live Job Discovery ("Opportunities Worth Exploring") */}
+      {/* Section C: Startups Hiring Across India (Diversity-Aware Feed) */}
       <div className="mt-10 sm:mt-11">
         <LiveJobSection />
       </div>
 
-      {/* Section D: Startup Discovery ("Explore Companies Building the Future") */}
+      {/* Section D: Popular Startup Companies */}
       <div className="mt-12 sm:mt-14">
         <StartupDiscovery />
+      </div>
+
+      {/* Section E: Cities, Industries, Fresher Opportunities & All 36 States/UTs */}
+      <div className="mt-12 sm:mt-14">
+        <NationwideDiscoverySections />
       </div>
     </div>
   )

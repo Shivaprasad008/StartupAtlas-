@@ -64,7 +64,26 @@ class CompanyRepository:
             query = query.filter(func.lower(Company.company_stage) == company_stage.lower())
 
         if verification_status:
-            query = query.filter(func.lower(Company.verification_status) == verification_status.lower())
+            vs = verification_status.lower()
+            if vs == "verified":
+                query = query.filter(
+                    func.lower(Company.verification_status).in_([
+                        "verified",
+                        "dpiit_recognized",
+                        "state_gov_recognized",
+                        "incubator_backed",
+                        "verified_official_startup",
+                    ])
+                )
+            elif vs == "unverified":
+                query = query.filter(
+                    func.lower(Company.verification_status).in_([
+                        "unverified",
+                        "unverified_public_lead",
+                    ])
+                )
+            else:
+                query = query.filter(func.lower(Company.verification_status) == vs)
 
         if job_availability:
             query = query.filter(func.upper(Company.job_availability) == job_availability.upper())

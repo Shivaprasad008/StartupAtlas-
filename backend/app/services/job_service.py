@@ -88,6 +88,91 @@ class JobService:
     def list_jobs(self, **kwargs):
         return self.repo.list_jobs(**kwargs)
 
+    def get_diverse_featured_jobs(
+        self,
+        limit: int = 12,
+        max_per_company: int = 2,
+        q: Optional[str] = None,
+        role_category: Optional[str] = None,
+        fresher_only: Optional[bool] = None,
+        employment_type: Optional[str] = None,
+        work_mode: Optional[str] = None,
+        city: Optional[str] = None,
+        state: Optional[str] = None,
+    ):
+        """Return a company-diverse selection of open, verified/eligible jobs."""
+        pool, total_eligible = self.repo.list_jobs(
+            q=q,
+            role_category=role_category,
+            fresher_only=fresher_only,
+            employment_type=employment_type,
+            work_mode=work_mode,
+            city=city,
+            state=state,
+            verified_only=True,
+            has_apply_url=True,
+            page=1,
+            limit=max(100, limit * 8),
+        )
+        # Prioritize Verified Open ahead of Pending Verification while preserving recency
+        pool_sorted = sorted(
+            pool,
+            key=lambda j: (
+                0 if j.verification_status == "Verified Open" else 1,
+                -(j.last_verified_at.timestamp() if j.last_verified_at else 0.0),
+            ),
+        )
+
+        # Group jobs by company in priority order
+        by_company = {}
+        company_order = []
+        for item in pool_sorted:
+            cid = item.company.id if item.company else item.id
+            if cid not in by_company:
+                by_company[cid] = []
+                company_order.append(cid)
+            by_company[cid].append(item)
+
+        selected = []
+        counts = {}
+        last_company_id = None
+
+        # Round-robin passes up to max_per_company, avoiding adjacent same-company cards
+        for _round in range(max_per_company):
+            if len(selected) >= limit:
+                break
+            progressed = True
+            while len(selected) < limit and progressed:
+                progressed = False
+                for cid in company_order:
+                    if len(selected) >= limit:
+                        break
+                    if counts.get(cid, 0) >= max_per_company:
+                        continue
+                    if not by_company[cid]:
+                        continue
+                    if cid == last_company_id and any(
+                        other_cid != last_company_id
+                        and counts.get(other_cid, 0) < max_per_company
+                        and by_company[other_cid]
+                        for other_cid in company_order
+                    ):
+                        continue
+                    selected.append(by_company[cid].pop(0))
+                    counts[cid] = counts.get(cid, 0) + 1
+                    last_company_id = cid
+                    progressed = True
+                    if _round == 0:
+                        # In round 0, pick 1 per distinct company first before looping
+                        continue
+
+        distinct_companies = len({(j.company.id if j.company else j.id) for j in selected})
+        return {
+            "items": selected,
+            "distinct_companies": distinct_companies,
+            "total_eligible": total_eligible,
+        }
+
     def create_job(self, data: JobCreate):
         return self.repo.create(data)
 

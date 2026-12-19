@@ -46,6 +46,34 @@ def list_jobs(
         pagination=PaginationMeta(page=page, limit=limit, total=total, totalPages=total_pages)
     )
 
+
+@router.get("/featured")
+def get_featured_jobs(
+    limit: int = Query(12, ge=1, le=24),
+    max_per_company: int = Query(2, ge=1, le=3),
+    q: Optional[str] = Query(None),
+    role_category: Optional[str] = Query(None),
+    fresher_only: Optional[bool] = Query(None),
+    employment_type: Optional[str] = Query(None),
+    work_mode: Optional[str] = Query(None),
+    city: Optional[str] = Query(None),
+    state: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    """Return a company-diverse set of open jobs (max 2 per company, no adjacent duplicates)."""
+    service = JobService(db)
+    return service.get_diverse_featured_jobs(
+        limit=limit,
+        max_per_company=max_per_company,
+        q=q,
+        role_category=role_category,
+        fresher_only=fresher_only,
+        employment_type=employment_type,
+        work_mode=work_mode,
+        city=city,
+        state=state,
+    )
+
 @router.get("/{job_id}/apply", response_model=ApplyCheckResponse)
 def check_apply_gate(job_id: str, db: Session = Depends(get_db)):
     """

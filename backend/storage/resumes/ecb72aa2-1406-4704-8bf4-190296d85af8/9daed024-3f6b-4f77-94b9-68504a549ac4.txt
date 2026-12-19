@@ -1,0 +1,6 @@
+Ananya Sharma
+Bengaluru, Karnataka
+Skills: Python, FastAPI, Django, PostgreSQL, React, TypeScript, Docker, AWS
+Education: B.Tech in Computer Science, 2024
+Projects: Built a REST API platform using FastAPI and PostgreSQL
+Experience: Software Engineer Intern (6 months)

@@ -3,6 +3,8 @@ import {
   JobListItem, 
   JobDetail, 
   PaginatedResponse, 
+  FeaturedJobsResponse,
+  DpiitBenchmarksResponse,
   Statistics, 
   IndustryCount, 
   LocationCount,
@@ -10,6 +12,34 @@ import {
 } from '@/types'
 
 export const JobService = {
+  async getFeaturedJobs(params: {
+    limit?: number
+    max_per_company?: number
+    q?: string
+    role_category?: string
+    fresher_only?: boolean
+    employment_type?: string
+    work_mode?: string
+    city?: string
+    state?: string
+  } = {}): Promise<FeaturedJobsResponse> {
+    const query = new URLSearchParams()
+    if (params.limit) query.set('limit', String(params.limit))
+    if (params.max_per_company) query.set('max_per_company', String(params.max_per_company))
+    if (params.q) query.set('q', params.q)
+    if (params.role_category) query.set('role_category', params.role_category)
+    if (params.fresher_only) query.set('fresher_only', 'true')
+    if (params.employment_type) query.set('employment_type', params.employment_type)
+    if (params.work_mode) query.set('work_mode', params.work_mode)
+    if (params.city) query.set('city', params.city)
+    if (params.state) query.set('state', params.state)
+    const qs = query.toString()
+    return apiClient<FeaturedJobsResponse>(`/jobs/featured${qs ? `?${qs}` : ''}`)
+  },
+
+  async getStateBenchmarks(): Promise<DpiitBenchmarksResponse> {
+    return apiClient<DpiitBenchmarksResponse>('/locations/dpiit-benchmarks')
+  },
   async getJobs(params: {
     q?: string
     role_category?: string

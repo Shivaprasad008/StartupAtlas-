@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
+import CompanyLogo from '@/components/companies/CompanyLogo'
 import { JobService } from '@/services/job-service'
 import { AuthService } from '@/services/auth-service'
 import { JobListItem } from '@/types'
@@ -26,6 +27,7 @@ const QUICK_FILTERS = [
 
 export default function LiveJobSection() {
   const [jobs, setJobs] = useState<JobListItem[]>([])
+  const [distinctCompanies, setDistinctCompanies] = useState(0)
   const [loading, setLoading] = useState(true)
   const [activeFilter, setActiveFilter] = useState('all')
   const [city, setCity] = useState('')
@@ -51,7 +53,7 @@ export default function LiveJobSection() {
     async function fetchJobs() {
       setLoading(true)
       try {
-        const params: Record<string, any> = { limit: 6 }
+        const params: Record<string, any> = { limit: 12, max_per_company: 2 }
         if (activeFilter === 'fresher') params.fresher_only = true
         if (activeFilter === 'internship') params.employment_type = 'internship'
         if (activeFilter === 'full_time') params.employment_type = 'full_time'
@@ -60,10 +62,16 @@ export default function LiveJobSection() {
         if (city) params.city = city
         if (category) params.role_category = category
 
-        const res = await JobService.getJobs(params)
-        if (active) setJobs(res.items || [])
+        const res = await JobService.getFeaturedJobs(params)
+        if (active) {
+          setJobs(res.items || [])
+          setDistinctCompanies(res.distinct_companies || 0)
+        }
       } catch {
-        if (active) setJobs([])
+        if (active) {
+          setJobs([])
+          setDistinctCompanies(0)
+        }
       } finally {
         if (active) setLoading(false)
       }
@@ -99,10 +107,12 @@ export default function LiveJobSection() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1">
           <h2 className="text-xl sm:text-2xl font-semibold text-main tracking-tight">
-            Opportunities Worth Exploring
+            Startups Hiring Across India
           </h2>
           <p className="text-sm text-muted">
-            Discover newly published opportunities from India&apos;s growing startup ecosystem.
+            {jobs.length > 0
+              ? `Showing ${jobs.length} verified open roles across ${distinctCompanies} distinct Indian startups.`
+              : 'Discover newly published opportunities from India’s growing startup ecosystem.'}
           </p>
         </div>
 
@@ -205,17 +215,12 @@ export default function LiveJobSection() {
                 <div className="space-y-2.5">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      {job.company?.logo_url ? (
-                        <img
-                          src={job.company.logo_url}
-                          alt={companyName}
-                          className="w-10 h-10 rounded-lg object-cover border border-subtle flex-shrink-0"
-                        />
-                      ) : (
-                        <div className="w-10 h-10 rounded-lg bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 font-semibold text-sm flex items-center justify-center flex-shrink-0">
-                          {companyName.charAt(0).toUpperCase()}
-                        </div>
-                      )}
+                      <CompanyLogo
+                        name={companyName}
+                        logoUrl={job.company?.logo_url}
+                        websiteUrl={job.company?.website_url}
+                        sizeClass="w-10 h-10"
+                      />
                       <div className="min-w-0">
                         <Link
                           href={`/jobs/${job.id}`}

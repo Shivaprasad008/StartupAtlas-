@@ -47,12 +47,13 @@ function availabilityBadge(status?: string, activeCount = 0) {
 function CompaniesContent() {
   const searchParams = useSearchParams()
   const initialIndustry = searchParams.get('industry') || ''
+  const initialState = searchParams.get('state') || ''
   const initialCity = searchParams.get('city') || ''
   const initialQ = searchParams.get('q') || ''
 
   const [q, setQ] = useState(initialQ)
   const [selectedIndustry, setSelectedIndustry] = useState(initialIndustry)
-  const [selectedState, setSelectedState] = useState('')
+  const [selectedState, setSelectedState] = useState(initialState)
   const [selectedCity, setSelectedCity] = useState(initialCity)
   const [selectedStage, setSelectedStage] = useState('')
   const [selectedVerification, setSelectedVerification] = useState('')
@@ -65,18 +66,23 @@ function CompaniesContent() {
   const [companies, setCompanies] = useState<CompanyListItem[]>([])
   const [industries, setIndustries] = useState<IndustryCount[]>([])
   const [locations, setLocations] = useState<LocationCount[]>([])
+  const [allStates, setAllStates] = useState<string[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     async function fetchFilters() {
       try {
-        const [indList, locList] = await Promise.all([
+        const [indList, locList, stateBench] = await Promise.all([
           JobService.getIndustries(),
           JobService.getLocations(),
+          JobService.getStateBenchmarks().catch(() => null),
         ])
         setIndustries(indList)
         setLocations(locList)
+        if (stateBench?.regions) {
+          setAllStates(stateBench.regions.map(r => r.state).sort())
+        }
       } catch (err) {
         console.error('Filter fetch error:', err)
       }
@@ -131,7 +137,10 @@ function CompaniesContent() {
     setHasActiveJobs(false)
   }
 
-  const states = Array.from(new Set(locations.map(l => l.state).filter(Boolean))).sort()
+  const states =
+    allStates.length > 0
+      ? allStates
+      : Array.from(new Set(locations.map(l => l.state).filter(Boolean))).sort()
   const hasFilters = Boolean(
     q || selectedIndustry || selectedState || selectedCity || selectedStage || selectedVerification || selectedAvailability || hasActiveJobs
   )
@@ -278,9 +287,15 @@ function CompaniesContent() {
               aria-label="Filter by verification status"
               className="px-2.5 py-1 text-[11px] bg-background border border-subtle rounded-lg text-main"
             >
-              <option value="">All Verification Statuses</option>
-              <option value="verified">Verified</option>
-              <option value="unverified">Verification Required</option>
+              <option value="">All Verification Categories</option>
+              <option value="verified">All Verified Startups</option>
+              <option value="dpiit_recognized">DPIIT Recognized</option>
+              <option value="state_gov_recognized">State Govt Recognized</option>
+              <option value="incubator_backed">Govt Incubator / Accelerator</option>
+              <option value="verified_official_startup">Verified Official Startup</option>
+              <option value="company_submitted_pending">Company-Submitted (Pending)</option>
+              <option value="unverified">Unverified Public Lead</option>
+              <option value="inactive_or_closed">Inactive / Closed</option>
             </select>
 
             <button

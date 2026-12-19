@@ -164,13 +164,47 @@ export interface PaginatedResponse<T> {
 export interface Statistics {
   total_companies: number
   verified_companies: number
+  companies_hiring?: number
   total_jobs: number
   verified_jobs?: number
+  live_verified_jobs?: number
   fresher_jobs: number
+  internship_jobs?: number
   fresher_friendly_jobs?: number
   total_cities: number
+  states_covered?: number
   total_industries: number
+  companies_with_careers_page?: number
+  dpiit_national_benchmark?: number
+  dpiit_benchmark_label?: string
+  dpiit_benchmark_source?: string
+  dpiit_benchmark_date?: string
+  metric_definitions?: Record<string, string>
   last_updated?: string | null
+}
+
+export interface FeaturedJobsResponse {
+  items: JobListItem[]
+  distinct_companies: number
+  total_eligible: number
+}
+
+export interface StateBenchmarkItem {
+  state: string
+  code: string
+  region_type: string
+  dpiit_recognised_count: number
+  startupatlas_verified_companies: number
+  startupatlas_register_records: number
+  open_verified_jobs: number
+}
+
+export interface DpiitBenchmarksResponse {
+  snapshot_date: string
+  source: string
+  national_dpiit_total_june_2026: number
+  total_states_and_uts: number
+  regions: StateBenchmarkItem[]
 }
 
 export interface IndustryCount {

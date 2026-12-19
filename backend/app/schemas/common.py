@@ -1,4 +1,4 @@
-from typing import Generic, TypeVar, List, Optional
+from typing import Generic, TypeVar, List, Optional, Dict
 from pydantic import BaseModel
 
 T = TypeVar("T")
@@ -16,9 +16,19 @@ class PaginatedResponse(BaseModel, Generic[T]):
 class StatisticsResponse(BaseModel):
     total_companies: int
     verified_companies: int
+    companies_hiring: int = 0
     total_jobs: int
     verified_jobs: Optional[int] = 0
+    live_verified_jobs: int = 0
     fresher_jobs: int
+    internship_jobs: int = 0
     total_cities: int
+    states_covered: int = 0
     total_industries: int
+    companies_with_careers_page: int = 0
+    dpiit_national_benchmark: int = 262000
+    dpiit_benchmark_label: str = "2.62 lakh+ DPIIT-recognised startups"
+    dpiit_benchmark_source: str = "Press Information Bureau (PIB), Govt. of India"
+    dpiit_benchmark_date: str = "2026-11-09"
+    metric_definitions: Dict[str, str] = {}
     last_updated: Optional[str] = None
