@@ -29,9 +29,9 @@ import {
 const NAV_LINKS = [
   { href: '/', label: 'Overview', icon: Home },
   { href: '/jobs', label: 'Find Jobs', icon: Briefcase },
-  { href: '/companies', label: 'Explore Startups', icon: Building2 },
-  { href: '/ai-agent', label: 'AI Career Agent', icon: MessageSquare },
-  { href: '/dashboard/resume', label: 'My Resume', icon: FileUser },
+  { href: '/companies', label: 'Startups', icon: Building2 },
+  { href: '/ai-agent', label: 'AI Agent', icon: MessageSquare },
+  { href: '/dashboard/resume', label: 'Resume', icon: FileUser },
   { href: '/dashboard/applications', label: 'Applications', icon: ClipboardList },
 ]
 
@@ -95,8 +95,8 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-50 bg-surface border-b border-subtle">
-      {/* Top Bar: Brand + Global Search Bar + User Controls */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-13 py-2 flex items-center justify-between gap-4">
+      {/* Single-Line Header: Brand + Navigation + Global Search + User Controls */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-2.5">
         {/* Left: StartupAtlas Logo */}
         <Link href="/" className="flex items-center gap-2 flex-shrink-0" aria-label="StartupAtlas India Home">
           <div className="w-7 h-7 rounded-md bg-[#0F172A] dark:bg-[#2563EB] flex items-center justify-center font-semibold text-white text-xs">
@@ -110,8 +110,33 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Center: Global Autocomplete Search above the navigation line */}
-        <GlobalSearch className="hidden lg:block flex-1 max-w-xl" />
+        {/* Center: Compact Navigation Links */}
+        <nav className="hidden lg:flex items-center gap-0.5" aria-label="Primary Navigation">
+          {NAV_LINKS.map(link => {
+            const isActive = isRouteActive(link.href)
+            const Icon = link.icon
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`inline-flex items-center gap-1 px-2 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 font-semibold'
+                    : 'text-muted hover:text-main hover:bg-secondary'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{link.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
+
+        {/* Inline Global Autocomplete Search */}
+        <GlobalSearch
+          placeholder="Search startups, jobs, cities..."
+          className="hidden lg:block w-56 xl:w-64 flex-shrink-0"
+        />
 
         {/* Right: Theme, Notifications, Profile */}
         <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
@@ -310,33 +335,6 @@ export default function Header() {
           <GlobalSearch onNavigate={() => setMobileSearchOpen(false)} />
         </div>
       )}
-
-      {/* Desktop Navigation Line (directly below search bar) */}
-      <div className="hidden lg:block border-t border-subtle bg-surface">
-        <nav
-          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center gap-1"
-          aria-label="Primary Navigation"
-        >
-          {NAV_LINKS.map(link => {
-            const isActive = isRouteActive(link.href)
-            const Icon = link.icon
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 font-semibold'
-                    : 'text-muted hover:text-main hover:bg-secondary'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{link.label}</span>
-              </Link>
-            )
-          })}
-        </nav>
-      </div>
 
       {/* Mobile/Tablet Drawer */}
       {mobileMenuOpen && (
