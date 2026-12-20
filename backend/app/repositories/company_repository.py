@@ -44,15 +44,22 @@ class CompanyRepository:
         query = self.db.query(Company).filter(Company.deleted_at == None)
 
         if q:
-            search_term = f"%{q.lower()}%"
-            query = query.filter(
-                or_(
-                    func.lower(Company.name).like(search_term),
-                    func.lower(Company.short_description).like(search_term),
-                    func.lower(Company.product_name).like(search_term),
-                    func.lower(Company.product_description).like(search_term)
+            tokens = [t.strip().lower() for t in q.split() if t.strip()]
+            for tok in tokens:
+                search_term = f"%{tok}%"
+                query = query.filter(
+                    or_(
+                        func.lower(Company.name).like(search_term),
+                        func.lower(Company.short_description).like(search_term),
+                        func.lower(Company.product_name).like(search_term),
+                        func.lower(Company.product_description).like(search_term),
+                        func.lower(Company.city).like(search_term),
+                        func.lower(Company.state).like(search_term),
+                        Company.industries.any(
+                            CompanyIndustry.industry.has(func.lower(Industry.name).like(search_term))
+                        ),
+                    )
                 )
-            )
 
         if city:
             query = query.filter(func.lower(Company.city) == city.lower())

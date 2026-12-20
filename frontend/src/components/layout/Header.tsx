@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { AuthService } from '@/services/auth-service'
 import { ApplicationService } from '@/services/application-service'
+import GlobalSearch from '@/components/search/GlobalSearch'
 import { AlertsFeedResponse, NotificationsFeedResponse, User } from '@/types'
 import ThemeToggle from '@/components/ui/ThemeToggle'
 import {
@@ -38,7 +39,7 @@ export default function Header() {
   const pathname = usePathname()
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [headerSearch, setHeaderSearch] = useState('')
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const [user, setUser] = useState<User | null>(null)
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
@@ -92,12 +93,6 @@ export default function Header() {
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
-  const handleHeaderSearch = (e: React.FormEvent) => {
-    e.preventDefault()
-    const q = headerSearch.trim()
-    router.push(q ? `/jobs?q=${encodeURIComponent(q)}` : '/jobs')
-  }
-
   return (
     <header className="sticky top-0 z-50 bg-surface border-b border-subtle">
       {/* Top Bar: Brand + Global Search Bar + User Controls */}
@@ -115,25 +110,8 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Center: Search Bar above the navigation line */}
-        <form onSubmit={handleHeaderSearch} className="hidden lg:flex flex-1 max-w-xl items-center gap-2">
-          <div className="relative flex-1">
-            <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={headerSearch}
-              onChange={e => setHeaderSearch(e.target.value)}
-              placeholder="Search startups, job titles, skills, or cities..."
-              className="w-full h-9 pl-9 pr-3 rounded-md bg-background border border-subtle text-xs text-main placeholder:text-muted focus:outline-none focus:border-[#2563EB]"
-            />
-          </div>
-          <button
-            type="submit"
-            className="h-9 px-3.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors cursor-pointer flex-shrink-0"
-          >
-            Search
-          </button>
-        </form>
+        {/* Center: Global Autocomplete Search above the navigation line */}
+        <GlobalSearch className="hidden lg:block flex-1 max-w-xl" />
 
         {/* Right: Theme, Notifications, Profile */}
         <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
@@ -300,13 +278,14 @@ export default function Header() {
 
         {/* Mobile/Tablet Compact Right Controls */}
         <div className="flex lg:hidden items-center gap-1.5">
-          <Link
-            href="/jobs"
-            aria-label="Search Jobs"
-            className="w-8 h-8 rounded-lg bg-secondary border border-subtle text-muted hover:text-main flex items-center justify-center"
+          <button
+            type="button"
+            onClick={() => setMobileSearchOpen(v => !v)}
+            aria-label="Toggle Search"
+            className="w-8 h-8 rounded-lg bg-secondary border border-subtle text-muted hover:text-main flex items-center justify-center cursor-pointer"
           >
             <Search className="w-4 h-4" />
-          </Link>
+          </button>
           <ThemeToggle className="!w-8 !h-8 !p-0 !rounded-lg !bg-secondary !border-subtle !text-muted" />
           <Link
             href={user ? '/profile' : '/login'}
@@ -324,6 +303,13 @@ export default function Header() {
           </button>
         </div>
       </div>
+
+      {/* Mobile/Tablet Expandable Global Search */}
+      {mobileSearchOpen && (
+        <div className="lg:hidden border-t border-subtle bg-surface px-4 py-2.5">
+          <GlobalSearch onNavigate={() => setMobileSearchOpen(false)} />
+        </div>
+      )}
 
       {/* Desktop Navigation Line (directly below search bar) */}
       <div className="hidden lg:block border-t border-subtle bg-surface">

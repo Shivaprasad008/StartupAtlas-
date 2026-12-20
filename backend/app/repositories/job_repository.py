@@ -82,17 +82,36 @@ class JobRepository:
             query = query.filter(Company.slug == company_slug)
 
         if q:
-            search_term = f"%{q.lower()}%"
-            query = query.filter(
-                or_(
-                    func.lower(Job.title).like(search_term),
-                    func.lower(Company.name).like(search_term),
-                    func.lower(Job.department).like(search_term),
-                    func.lower(Job.role_category).like(search_term),
-                    func.lower(Job.required_skills).like(search_term),
-                    func.lower(Job.description).like(search_term),
+            tokens = [t.strip().lower() for t in q.split() if t.strip()]
+            for tok in tokens:
+                if tok in ("fresher", "freshers"):
+                    query = query.filter(or_(Job.fresher_eligible == True, Job.experience_min == 0))
+                    continue
+                if tok in ("intern", "internship", "internships"):
+                    query = query.filter(
+                        or_(Job.internship_eligible == True, func.lower(Job.employment_type) == "internship")
+                    )
+                    continue
+                if tok == "remote":
+                    query = query.filter(func.lower(Job.work_mode) == "remote")
+                    continue
+                if tok == "hybrid":
+                    query = query.filter(func.lower(Job.work_mode) == "hybrid")
+                    continue
+                search_term = f"%{tok}%"
+                query = query.filter(
+                    or_(
+                        func.lower(Job.title).like(search_term),
+                        func.lower(Company.name).like(search_term),
+                        func.lower(Job.department).like(search_term),
+                        func.lower(Job.role_category).like(search_term),
+                        func.lower(Job.required_skills).like(search_term),
+                        func.lower(Job.description).like(search_term),
+                        func.lower(Job.city).like(search_term),
+                        func.lower(Job.state).like(search_term),
+                        func.lower(Job.location_text).like(search_term),
+                    )
                 )
-            )
 
         if role_category:
             query = query.filter(func.lower(Job.role_category) == role_category.lower())
