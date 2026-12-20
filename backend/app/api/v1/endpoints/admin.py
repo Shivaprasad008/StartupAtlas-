@@ -633,3 +633,123 @@ def review_candidate_company(
         company.operating_status = "active"
     db.commit()
     return {"id": company.id, "name": company.name, "verification_status": company.verification_status}
+
+
+@router.get("/users/analytics")
+def get_admin_user_analytics(db: Session = Depends(get_db)):
+    """Return user registration metrics, signup-method breakdowns, and trends."""
+    from app.services.admin_user_service import AdminUserService
+    return AdminUserService.get_analytics(db)
+
+
+@router.get("/users")
+def list_admin_users(
+    q: Optional[str] = Query(None),
+    signup_method: Optional[str] = Query(None),
+    registration_source: Optional[str] = Query(None),
+    email_verified: Optional[bool] = Query(None),
+    account_status: Optional[str] = Query(None),
+    role: Optional[str] = Query(None),
+    date_from: Optional[str] = Query(None),
+    date_to: Optional[str] = Query(None),
+    page: int = Query(1, ge=1),
+    limit: int = Query(25, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    """Server-side filtered, paginated user registration list (excludes passwords/secrets)."""
+    from app.services.admin_user_service import AdminUserService
+    return AdminUserService.list_users(
+        db=db,
+        q=q,
+        signup_method=signup_method,
+        registration_source=registration_source,
+        email_verified=email_verified,
+        account_status=account_status,
+        role=role,
+        date_from=date_from,
+        date_to=date_to,
+        page=page,
+        limit=limit,
+    )
+
+
+@router.get("/users/export")
+def export_admin_users_xlsx(
+    q: Optional[str] = Query(None),
+    signup_method: Optional[str] = Query(None),
+    registration_source: Optional[str] = Query(None),
+    email_verified: Optional[bool] = Query(None),
+    account_status: Optional[str] = Query(None),
+    role: Optional[str] = Query(None),
+    date_from: Optional[str] = Query(None),
+    date_to: Optional[str] = Query(None),
+    db: Session = Depends(get_db),
+):
+    """Generate and stream a sanitized .xlsx registration report (never includes passwords/hashes)."""
+    from app.services.admin_user_service import AdminUserService
+    xlsx_bytes, filename = AdminUserService.export_users_xlsx(
+        db=db,
+        q=q,
+        signup_method=signup_method,
+        registration_source=registration_source,
+        email_verified=email_verified,
+        account_status=account_status,
+        role=role,
+        date_from=date_from,
+        date_to=date_to,
+    )
+    return Response(
+        content=xlsx_bytes,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.get("/users/{user_id}")
+def get_admin_user_detail(user_id: str, db: Session = Depends(get_db)):
+    """Return single user registration details (excludes passwords/secrets)."""
+    from app.models.user import User
+    from app.services.admin_user_service import _serialize_user_admin
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+    return _serialize_user_admin(user)
+
+
+@router.patch("/users/{user_id}/status")
+def update_admin_user_status(
+    user_id: str,
+    account_status: Optional[str] = Query(None),
+    email_verified: Optional[bool] = Query(None),
+    db: Session = Depends(get_db),
+):
+    """Update account_status (active/suspended) or email_verified flag with audit log."""
+    import json as _json
+    from app.models.user import AdminAuditLog, User
+    from app.services.admin_user_service import _serialize_user_admin
+
+    user = db.query(User).filter(User.id == user_id).first()
+    if not user:
+        raise HTTPException(status_code=404, detail="User not found")
+
+    if account_status is not None:
+        norm = account_status.strip().lower()
+        if norm not in {"active", "suspended"}:
+            raise HTTPException(status_code=400, detail="account_status must be 'active' or 'suspended'")
+        user.account_status = norm
+
+    if email_verified is not None:
+        user.email_verified = email_verified
+
+    db.add(
+        AdminAuditLog(
+            admin_actor="admin_api_key",
+            action="update_user_status",
+            filters_json=_json.dumps({"user_id": user.id, "account_status": user.account_status, "email_verified": user.email_verified}),
+            record_count=1,
+            result="success",
+        )
+    )
+    db.commit()
+    db.refresh(user)
+    return _serialize_user_admin(user)

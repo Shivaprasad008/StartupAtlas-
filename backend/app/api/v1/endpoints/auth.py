@@ -1,5 +1,5 @@
 from collections import defaultdict, deque
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 import time
 from typing import List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Request, status
@@ -50,6 +50,9 @@ def _enforce_rate_limit(request: Request, action: str, max_requests: int = 20, w
     q.append(now)
 
 
+ALLOWED_REGISTRATION_SOURCES = {"website", "mobile", "referral", "campaign", "direct"}
+
+
 @router.post("/register", response_model=TokenResponse)
 def register(user_in: UserRegister, request: Request, db: Session = Depends(get_db)):
     _enforce_rate_limit(request, "register", max_requests=15, window_seconds=60)
@@ -60,12 +63,22 @@ def register(user_in: UserRegister, request: Request, db: Session = Depends(get_
             detail="An account with this email address already exists"
         )
     
+    raw_source = (user_in.registration_source or "website").strip().lower()
+    reg_source = raw_source if raw_source in ALLOWED_REGISTRATION_SOURCES else "website"
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+
     hashed = hash_password(user_in.password)
     user = User(
         name=user_in.name.strip(),
         email=user_in.email.lower().strip(),
         hashed_password=hashed,
         role=user_in.role or "candidate",
+        signup_method="email_password",
+        registration_source=reg_source,
+        campaign_attribution=(user_in.campaign_attribution or "").strip()[:200] or None,
+        email_verified=False,
+        account_status="active",
+        last_login_at=now,
         preferred_roles=user_in.preferred_roles,
         preferred_cities=user_in.preferred_cities
     )
@@ -91,6 +104,15 @@ def login(creds: UserLogin, request: Request, db: Session = Depends(get_db)):
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password"
         )
+
+    if (user.account_status or "active").lower() == "suspended":
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Your account has been suspended. Please contact support."
+        )
+
+    user.last_login_at = datetime.now(timezone.utc).replace(tzinfo=None)
+    db.commit()
 
     ttl = timedelta(days=7) if creds.remember_me else timedelta(hours=12)
     token = create_access_token(

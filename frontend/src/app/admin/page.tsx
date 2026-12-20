@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import Link from 'next/link'
 import { AdminService } from '@/services/admin-service'
 import PanIndiaCoverageMonitor from '@/components/admin/PanIndiaCoverageMonitor'
 import CompanyLocationMonitor from '@/components/admin/CompanyLocationMonitor'
@@ -197,6 +198,13 @@ export default function AdminPage() {
           </p>
         </div>
         <div className="flex items-center gap-2.5">
+          <Link
+            href="/admin/users"
+            className="text-xs font-semibold px-4 py-2 rounded-xl bg-[#2563EB] text-white hover:bg-[#1D4ED8] transition-colors flex items-center gap-1.5"
+          >
+            <ShieldCheck className="w-3.5 h-3.5" />
+            <span>User Registrations</span>
+          </Link>
           <a
             href={AdminService.getExportCsvUrl(adminKey)}
             target="_blank"

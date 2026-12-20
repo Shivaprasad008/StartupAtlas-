@@ -20,6 +20,14 @@ def _ensure_schema_columns():
             ("is_archived", "BOOLEAN DEFAULT 0 NOT NULL"),
             ("resume_id", "VARCHAR(36)"),
         ],
+        "users": [
+            ("signup_method", "VARCHAR(40) DEFAULT 'Unknown' NOT NULL"),
+            ("registration_source", "VARCHAR(60) DEFAULT 'Unknown' NOT NULL"),
+            ("campaign_attribution", "VARCHAR(200)"),
+            ("email_verified", "BOOLEAN DEFAULT 0 NOT NULL"),
+            ("account_status", "VARCHAR(30) DEFAULT 'active' NOT NULL"),
+            ("last_login_at", "DATETIME"),
+        ],
         "job_applications": [
             ("application_status", "VARCHAR(50) DEFAULT 'ready_to_apply' NOT NULL"),
             ("status_updated_at", "DATETIME"),

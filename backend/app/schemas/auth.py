@@ -10,6 +10,8 @@ class UserRegister(BaseModel):
     role: Optional[str] = "candidate"  # candidate, recruiter, founder
     preferred_roles: Optional[str] = None
     preferred_cities: Optional[str] = None
+    registration_source: Optional[str] = "website"
+    campaign_attribution: Optional[str] = None
 
 class UserLogin(BaseModel):
     email: str
@@ -34,6 +36,11 @@ class UserResponse(BaseModel):
     name: str
     email: str
     role: str
+    signup_method: Optional[str] = "Unknown"
+    registration_source: Optional[str] = "Unknown"
+    email_verified: bool = False
+    account_status: str = "active"
+    last_login_at: Optional[datetime] = None
     preferred_roles: Optional[str] = None
     preferred_cities: Optional[str] = None
     skills: Optional[str] = None

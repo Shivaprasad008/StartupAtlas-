@@ -1,7 +1,7 @@
 from datetime import datetime
 import uuid
 from typing import Optional
-from sqlalchemy import Boolean, String, DateTime, ForeignKey, Text
+from sqlalchemy import Boolean, Integer, String, DateTime, ForeignKey, Text
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.db.base import Base
 
@@ -17,13 +17,20 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(200), unique=True, nullable=False, index=True)
     hashed_password: Mapped[str] = mapped_column(String(300), nullable=False)
     name: Mapped[str] = mapped_column(String(150), nullable=False)
-    role: Mapped[str] = mapped_column(String(50), default="candidate")
+    role: Mapped[str] = mapped_column(String(50), default="candidate", index=True)
+
+    signup_method: Mapped[str] = mapped_column(String(40), default="Unknown", index=True)
+    registration_source: Mapped[str] = mapped_column(String(60), default="Unknown", index=True)
+    campaign_attribution: Mapped[Optional[str]] = mapped_column(String(200), nullable=True)
+    email_verified: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
+    account_status: Mapped[str] = mapped_column(String(30), default="active", index=True)
+    last_login_at: Mapped[Optional[datetime]] = mapped_column(DateTime, nullable=True)
 
     preferred_roles: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     preferred_cities: Mapped[Optional[str]] = mapped_column(String(500), nullable=True)
     skills: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
 
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
     saved_jobs = relationship("SavedJob", back_populates="user", cascade="all, delete-orphan")
@@ -61,3 +68,15 @@ class JobAlert(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     user = relationship("User", back_populates="job_alerts")
+
+
+class AdminAuditLog(Base):
+    __tablename__ = "admin_audit_logs"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=generate_uuid)
+    admin_actor: Mapped[str] = mapped_column(String(120), default="admin_api_key", nullable=False)
+    action: Mapped[str] = mapped_column(String(80), nullable=False, index=True)
+    filters_json: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    record_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    result: Mapped[str] = mapped_column(String(40), default="success", nullable=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, index=True)
