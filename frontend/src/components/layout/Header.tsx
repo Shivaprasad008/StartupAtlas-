@@ -38,6 +38,7 @@ export default function Header() {
   const pathname = usePathname()
   const router = useRouter()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [headerSearch, setHeaderSearch] = useState('')
   const [user, setUser] = useState<User | null>(null)
   const [userDropdownOpen, setUserDropdownOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
@@ -91,9 +92,16 @@ export default function Header() {
     return pathname === href || pathname.startsWith(`${href}/`)
   }
 
+  const handleHeaderSearch = (e: React.FormEvent) => {
+    e.preventDefault()
+    const q = headerSearch.trim()
+    router.push(q ? `/jobs?q=${encodeURIComponent(q)}` : '/jobs')
+  }
+
   return (
     <header className="sticky top-0 z-50 bg-surface border-b border-subtle">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-4">
+      {/* Top Bar: Brand + Global Search Bar + User Controls */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-13 py-2 flex items-center justify-between gap-4">
         {/* Left: StartupAtlas Logo */}
         <Link href="/" className="flex items-center gap-2 flex-shrink-0" aria-label="StartupAtlas India Home">
           <div className="w-7 h-7 rounded-md bg-[#0F172A] dark:bg-[#2563EB] flex items-center justify-center font-semibold text-white text-xs">
@@ -107,27 +115,25 @@ export default function Header() {
           </div>
         </Link>
 
-        {/* Center: Clean SaaS Navigation with Text Labels */}
-        <nav className="hidden lg:flex items-center gap-1" aria-label="Primary Navigation">
-          {NAV_LINKS.map(link => {
-            const isActive = isRouteActive(link.href)
-            const Icon = link.icon
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
-                  isActive
-                    ? 'bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 font-semibold'
-                    : 'text-muted hover:text-main hover:bg-secondary'
-                }`}
-              >
-                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
-                <span>{link.label}</span>
-              </Link>
-            )
-          })}
-        </nav>
+        {/* Center: Search Bar above the navigation line */}
+        <form onSubmit={handleHeaderSearch} className="hidden lg:flex flex-1 max-w-xl items-center gap-2">
+          <div className="relative flex-1">
+            <Search className="w-3.5 h-3.5 text-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={headerSearch}
+              onChange={e => setHeaderSearch(e.target.value)}
+              placeholder="Search startups, job titles, skills, or cities..."
+              className="w-full h-9 pl-9 pr-3 rounded-md bg-background border border-subtle text-xs text-main placeholder:text-muted focus:outline-none focus:border-[#2563EB]"
+            />
+          </div>
+          <button
+            type="submit"
+            className="h-9 px-3.5 rounded-md bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-medium transition-colors cursor-pointer flex-shrink-0"
+          >
+            Search
+          </button>
+        </form>
 
         {/* Right: Theme, Notifications, Profile */}
         <div className="hidden lg:flex items-center gap-2 flex-shrink-0">
@@ -317,6 +323,33 @@ export default function Header() {
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+      </div>
+
+      {/* Desktop Navigation Line (directly below search bar) */}
+      <div className="hidden lg:block border-t border-subtle bg-surface">
+        <nav
+          className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center gap-1"
+          aria-label="Primary Navigation"
+        >
+          {NAV_LINKS.map(link => {
+            const isActive = isRouteActive(link.href)
+            const Icon = link.icon
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap ${
+                  isActive
+                    ? 'bg-[#2563EB]/10 text-[#2563EB] dark:text-blue-400 font-semibold'
+                    : 'text-muted hover:text-main hover:bg-secondary'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 flex-shrink-0" />
+                <span>{link.label}</span>
+              </Link>
+            )
+          })}
+        </nav>
       </div>
 
       {/* Mobile/Tablet Drawer */}
