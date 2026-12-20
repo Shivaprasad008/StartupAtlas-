@@ -2,17 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
 import { Search, MapPin, Briefcase, ArrowRight, GraduationCap, Building2, Layers } from 'lucide-react'
-
-const TRENDING_KEYWORDS = [
-  { label: 'Python', href: '/jobs?q=Python' },
-  { label: 'AI/ML', href: '/jobs?q=AI' },
-  { label: 'Fresher Jobs', href: '/jobs?fresher_only=true' },
-  { label: 'Internships', href: '/jobs?employment_type=internship' },
-  { label: 'Remote', href: '/jobs?work_mode=remote' },
-  { label: 'Bengaluru Startups', href: '/companies?city=Bengaluru' },
-]
 
 export default function HeroSection() {
   const router = useRouter()
@@ -172,19 +162,6 @@ export default function HeroSection() {
             </div>
           </div>
         </form>
-
-        <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs">
-          <span className="text-muted mr-1">Popular:</span>
-          {TRENDING_KEYWORDS.map(item => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="px-2.5 py-1 rounded-full bg-surface border border-subtle text-muted hover:text-main hover:border-[#2563EB]/40 transition-colors"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
       </div>
     </section>
   )

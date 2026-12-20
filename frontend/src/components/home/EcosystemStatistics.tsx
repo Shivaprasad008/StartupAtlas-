@@ -8,18 +8,16 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
 
   const metrics = [
     {
-      label: 'India Startup Ecosystem',
-      sublabel: stats?.dpiit_count_as_of ? `DPIIT · PIB ${stats.dpiit_count_as_of}` : 'DPIIT · PIB 2026-11-09',
+      label: 'India Startups',
       value: '2.62L+',
       tooltip:
         defs.india_dpiit_recognized_startups ||
-        'Official Government of India DPIIT-recognised startup total (PIB, 9 Nov 2026). National ecosystem benchmark, separate from StartupAtlas DB.',
+        'Official Government of India DPIIT-recognised startup total. National ecosystem benchmark, separate from StartupAtlas DB.',
       icon: Landmark,
       tone: 'text-[#0F172A] dark:text-slate-200 bg-secondary',
     },
     {
-      label: 'StartupAtlas Directory',
-      sublabel: `${stats?.companies_with_careers_pages ?? stats?.companies_with_careers_page ?? '—'} with careers URL`,
+      label: 'Startup Directory',
       value: stats?.total_companies ?? '—',
       tooltip: defs.total_companies || 'Unique non-deleted Indian startup profiles in the StartupAtlas database.',
       icon: Building2,
@@ -27,7 +25,6 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
     },
     {
       label: 'Verified Startups',
-      sublabel: 'Meet verification policy',
       value: stats?.verified_companies ?? '—',
       tooltip: defs.verified_companies || 'Unique startups meeting StartupAtlas verification criteria.',
       icon: ShieldCheck,
@@ -35,7 +32,6 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
     },
     {
       label: 'Companies Hiring',
-      sublabel: 'With verified open jobs',
       value: stats?.companies_hiring ?? '—',
       tooltip: defs.companies_hiring || 'Distinct companies with at least one Verified Open, non-expired vacancy.',
       icon: CheckCircle2,
@@ -43,15 +39,13 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
     },
     {
       label: 'Verified Live Jobs',
-      sublabel: `${stats?.total_open_jobs ?? stats?.total_jobs ?? '—'} total open`,
       value: stats?.verified_open_jobs ?? stats?.live_verified_jobs ?? stats?.verified_jobs ?? '—',
       tooltip: defs.verified_open_jobs || 'Open, non-expired vacancies with Verified Open link status.',
       icon: Briefcase,
       tone: 'text-[#2563EB] dark:text-blue-400 bg-[#2563EB]/10',
     },
     {
-      label: 'Fresher Opportunities',
-      sublabel: 'Explicitly fresher-eligible',
+      label: 'Fresher Roles',
       value: stats?.fresher_jobs ?? '—',
       tooltip: defs.fresher_jobs || 'Open, non-expired vacancies explicitly marked fresher_eligible = true.',
       icon: GraduationCap,
@@ -78,8 +72,7 @@ export default function EcosystemStatistics({ stats }: { stats: Statistics | nul
                   <span>{m.value}</span>
                   <Info className="w-3 h-3 text-muted opacity-60 flex-shrink-0" />
                 </p>
-                <p className="text-[11px] font-medium text-main truncate">{m.label}</p>
-                <p className="text-[10px] text-muted truncate">{m.sublabel}</p>
+                <p className="text-[11px] font-medium text-muted leading-snug">{m.label}</p>
               </div>
             </div>
           )
