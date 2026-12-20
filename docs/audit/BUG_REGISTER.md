@@ -1,0 +1,18 @@
+# StartupAtlas India — Bug Register (`BUG_REGISTER.md`)
+
+**Audit Date:** 2026-12-20  
+**Branch:** `start-up-Jobs-fork-20261216-2129-7f19ba18` (HEAD `681ba00`)  
+**Policy:** Every entry below is verified directly against source files and command outputs.
+
+| Issue ID | Severity | Module | File & Location | Root Cause & Actual Behaviour | Impact | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| **SA-001** | **CRITICAL** | Deployment / Hosting | External Render URLs (`startupatlas-duvf.onrender.com`, `startupatlas-frontend-shiva.onrender.com`) | Live HTTP probes to `https://startupatlas-duvf.onrender.com/health` and `https://startupatlas-frontend-shiva.onrender.com` both returned `404`. | Public Render deployment URLs are currently unreachable / returning 404. | **Open (Hosting/Deploy)** |
+| **SA-002** | **HIGH** | Security / Dependencies | `frontend/package.json` (`next@14.2.35`) | `npm audit --omit=dev` reports **2 vulnerabilities (1 critical, 1 high)** in `next`. | Known Next.js framework CVEs in production dependencies. | **Open (Upgrade Next.js)** |
+| **SA-003** | **HIGH** | Storage / Persistence | `backend/app/core/config.py` (`RESUME_UPLOAD_DIR`, `DATABASE_URL`) | Default storage uses local SQLite (`startupatlas.db`) and local disk (`backend/storage/resumes/`). Ephemeral container disks on Render lose files/DB on redeploy unless mounted to persistent disk + PostgreSQL + object storage. | Uploaded resumes and SQLite data risk loss on ephemeral container restarts. | **Open (Infra Config)** |
+| **SA-004** | **MEDIUM** | Auth / Email | `backend/app/api/v1/endpoints/auth.py` (`forgot_password`, lines 129-141) | `forgot_password` generates a reset JWT and logs it, but does not actually dispatch an email via SMTP (`SMTP_HOST` / `ApplicationNotificationService`). | Users cannot complete self-service password reset via email without SMTP wired. | **Open** |
+| **SA-005** | **MEDIUM** | Tooling / CI | `frontend/` (`npm run lint`) | No `.eslintrc.json` or `eslint.config.*` exists in `frontend/`, causing `npm run lint` (`next lint`) to prompt interactively and `npx eslint` to exit 1. | Automated CI lint step blocks unless `next build` lints or `.eslintrc.json` is added. | **Open** |
+| **SA-006** | **MEDIUM** | Data Coverage | Live DB (`startupatlas.db`) | Only `3` companies have `Verified Open` jobs (`50` verified open jobs across `5` featured-eligible companies; `9` of `36` states/UTs populated). | Nationwide coverage across all 36 states/UTs requires Phase 2 ingestion. | **Open (Data Ingestion)** |
+| **SA-007** | **LOW** | Cleanup / Legacy | `backend/app/api/v1/endpoints/locations.py` (`/map/markers`) | Legacy map marker endpoint remains in backend even though frontend `/map` redirects to `/companies` and map UI is removed. | Unused legacy endpoint surface. | **Open (Low)** |
+| **SA-008** | **RESOLVED** | Python Type Safety | `backend/app/collectors/jooble.py:40` | `self.api_key.strip()` raised Pyright `reportOptionalMemberAccess`. | Fixed to `(self.api_key or '').strip()`; Pyright now `0 errors`. | **Fixed (`6e3f4aa`)** |
+| **SA-009** | **RESOLVED** | Homepage Diversity & Stats | `LiveJobSection.tsx`, `EcosystemStatistics.tsx`, `stats.py` | Groww dominated 6-card feed; `total_companies` mapped to `companies_hiring`. | Fixed via `/api/v1/jobs/featured` diversity selector and distinct `/api/v1/stats` SQL queries. | **Fixed (`fe9c655`)** |
+| **SA-010** | **RESOLVED** | Company Directory Ordering | `backend/app/repositories/company_repository.py` | Alphabetical sort put `Verification Required` companies above verified/hiring startups. | Added SQL `case()` priority ordering (Verified + Available first). | **Fixed (`ecc1f92`)** |
