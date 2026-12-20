@@ -37,7 +37,7 @@ class JoobleCollector(BaseCollector):
             logger.info("Jooble collector skipped: JOOBLE_API_KEY not configured or disabled.")
             return []
 
-        url = f"https://jooble.org/api/{self.api_key.strip()}"
+        url = f"https://jooble.org/api/{(self.api_key or '').strip()}"
         payload = {"keywords": keywords, "location": location, "page": page}
         try:
             async with httpx.AsyncClient(timeout=20.0) as client:
