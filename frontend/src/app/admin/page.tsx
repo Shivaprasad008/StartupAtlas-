@@ -6,6 +6,7 @@ import PanIndiaCoverageMonitor from '@/components/admin/PanIndiaCoverageMonitor'
 import CompanyLocationMonitor from '@/components/admin/CompanyLocationMonitor'
 import HiringFeedAdminPanel from '@/components/admin/HiringFeedAdminPanel'
 import AdminApplicationStatusPanel from '@/components/admin/AdminApplicationStatusPanel'
+import AdminSourceRegistryPanel from '@/components/admin/AdminSourceRegistryPanel'
 import { 
   ShieldCheck, 
   Upload, 
@@ -547,6 +548,10 @@ export default function AdminPage() {
 
       <div className="mt-8">
         <AdminApplicationStatusPanel adminKey={adminKey} />
+      </div>
+
+      <div className="mt-8">
+        <AdminSourceRegistryPanel adminKey={adminKey} />
       </div>
     </div>
   )

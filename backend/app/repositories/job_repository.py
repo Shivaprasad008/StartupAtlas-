@@ -40,7 +40,14 @@ class JobRepository:
             self.db.query(Job)
             .join(Job.company)
             .options(joinedload(Job.company))
-            .filter(Job.deleted_at == None)
+            .filter(
+                Job.deleted_at == None,
+                Company.deleted_at == None,
+                ~func.lower(Company.verification_status).in_([
+                    "not_eligible_general_employer",
+                    "inactive_or_closed",
+                ]),
+            )
         )
 
         if status:

@@ -452,3 +452,184 @@ def export_pan_india_csv(dataset: str, db: Session = Depends(get_db)):
         media_type="text/csv",
         headers={"Content-Disposition": f"attachment; filename={filename}"},
     )
+
+
+@router.get("/sources/registry")
+def get_multi_source_registry(db: Session = Depends(get_db)):
+    """Return full source connector registry (ATS, aggregators, and job portals) without exposing secrets."""
+    from app.collectors.portal_adapters import SOURCE_CONNECTOR_SPECS
+    from app.core.config import settings
+    from app.models.sync_run import SyncRun
+
+    db_sources = {s.name.lower(): s for s in db.query(DataSource).all()}
+    pending_companies = (
+        db.query(Company)
+        .filter(
+            Company.deleted_at.is_(None),
+            Company.verification_status.in_(["unverified_public_lead", "company_submitted_pending"]),
+        )
+        .count()
+    )
+
+    items = []
+    for spec in SOURCE_CONNECTOR_SPECS:
+        ds = db_sources.get(spec.name.lower())
+        latest_run = (
+            db.query(SyncRun)
+            .filter(SyncRun.source_id == ds.id)
+            .order_by(SyncRun.started_at.desc())
+            .first()
+            if ds
+            else None
+        )
+        if spec.key == "adzuna":
+            api_configured = bool(settings.ADZUNA_APP_ID and settings.ADZUNA_APP_KEY)
+        elif spec.key == "jooble":
+            api_configured = bool(settings.JOOBLE_API_KEY)
+        else:
+            api_configured = not spec.requires_credentials
+
+        is_enabled = spec.default_enabled if not ds else (ds.sync_status != "disabled" and spec.permission_status != "requires_partner_api")
+        items.append({
+            "key": spec.key,
+            "name": spec.name,
+            "source_type": spec.source_type,
+            "access_method": spec.access_method,
+            "base_url": spec.base_url,
+            "api_configured": api_configured,
+            "permission_status": spec.permission_status,
+            "is_enabled": is_enabled,
+            "last_successful_sync": ds.last_sync_at.isoformat() if (ds and ds.last_sync_at) else None,
+            "last_error": latest_run.error_summary if latest_run else None,
+            "jobs_discovered": (latest_run.records_created + latest_run.records_updated) if latest_run else 0,
+            "new_jobs_imported": latest_run.records_created if latest_run else 0,
+            "duplicates_removed": latest_run.records_flagged if latest_run else 0,
+            "expired_jobs": latest_run.records_expired if latest_run else 0,
+            "terms_notes": spec.terms_notes,
+        })
+
+    return {
+        "total_connectors": len(items),
+        "companies_awaiting_verification": pending_companies,
+        "connectors": items,
+    }
+
+
+@router.post("/sources/{key}/toggle")
+def toggle_source_connector(key: str, enabled: bool = Query(...), db: Session = Depends(get_db)):
+    """Enable or disable a source connector; restricted portals cannot be enabled without authorization."""
+    from app.collectors.portal_adapters import get_connector_spec
+
+    spec = get_connector_spec(key)
+    if not spec:
+        raise HTTPException(status_code=404, detail=f"Unknown source connector: {key}")
+    if enabled and spec.permission_status == "requires_partner_api":
+        raise HTTPException(
+            status_code=403,
+            detail=f"{spec.name} requires an authorized partner API/feed agreement before enabling.",
+        )
+
+    ds = db.query(DataSource).filter(DataSource.name == spec.name).first()
+    if not ds:
+        ds = DataSource(
+            name=spec.name,
+            source_type=spec.source_type,
+            base_url=spec.base_url,
+            access_method=spec.access_method,
+            terms_notes=spec.terms_notes,
+            sync_status="idle" if enabled else "disabled",
+            source_health="healthy",
+        )
+        db.add(ds)
+    else:
+        ds.sync_status = "idle" if enabled else "disabled"
+    db.commit()
+    return {"key": spec.key, "name": spec.name, "is_enabled": enabled}
+
+
+@router.post("/sources/jooble/sync")
+async def trigger_jooble_sync(
+    keywords: str = Query("startup python developer"),
+    location: str = Query("India"),
+    page: int = Query(1, ge=1, le=10),
+    db: Session = Depends(get_db),
+):
+    """Run an authorized Jooble API search and ingest through the startup-only deduplication pipeline."""
+    from app.collectors.jooble import JoobleCollector
+    from app.services.multi_source_ingestion_service import MultiSourceIngestionService
+
+    collector = JoobleCollector()
+    if not collector.is_configured:
+        raise HTTPException(status_code=400, detail="JOOBLE_API_KEY is not configured on the server.")
+
+    raw_jobs = await collector.fetch_jobs(keywords=keywords, location=location, page=page)
+    normalized = [collector.normalize_job(j) for j in raw_jobs]
+    ds = db.query(DataSource).filter(DataSource.name == "Jooble Job Search API").first()
+    result = MultiSourceIngestionService.ingest_normalized_jobs(db, "jooble", normalized, source_obj=ds)
+    return {"source": "jooble", **result}
+
+
+@router.get("/companies/review-queue")
+def list_company_review_queue(
+    limit: int = Query(50, ge=1, le=200),
+    db: Session = Depends(get_db),
+):
+    """List candidate startups awaiting admin eligibility verification."""
+    rows = (
+        db.query(Company)
+        .filter(
+            Company.deleted_at.is_(None),
+            Company.verification_status.in_(["unverified_public_lead", "company_submitted_pending"]),
+        )
+        .order_by(Company.created_at.desc())
+        .limit(limit)
+        .all()
+    )
+    return {
+        "total": len(rows),
+        "items": [
+            {
+                "id": c.id,
+                "name": c.name,
+                "slug": c.slug,
+                "website_url": c.website_url,
+                "city": c.city,
+                "state": c.state,
+                "verification_status": c.verification_status,
+                "source_notes": c.source_notes,
+                "created_at": c.created_at.isoformat() if c.created_at else None,
+            }
+            for c in rows
+        ],
+    }
+
+
+@router.post("/companies/{company_id}/review")
+def review_candidate_company(
+    company_id: str,
+    verification_status: str = Query(...),
+    db: Session = Depends(get_db),
+):
+    """Approve a candidate startup or exclude a non-startup general employer."""
+    allowed = {
+        "dpiit_recognized",
+        "state_gov_recognized",
+        "incubator_backed",
+        "verified_official_startup",
+        "not_eligible_general_employer",
+    }
+    if verification_status not in allowed:
+        raise HTTPException(status_code=400, detail=f"Invalid verification_status. Allowed: {sorted(allowed)}")
+
+    company = db.query(Company).filter(Company.id == company_id, Company.deleted_at.is_(None)).first()
+    if not company:
+        raise HTTPException(status_code=404, detail="Company not found")
+
+    company.verification_status = verification_status
+    if verification_status == "not_eligible_general_employer":
+        company.operating_status = "excluded"
+        company.job_availability = "NOT AVAILABLE"
+    else:
+        company.operating_status = "active"
+    db.commit()
+    return {"id": company.id, "name": company.name, "verification_status": company.verification_status}

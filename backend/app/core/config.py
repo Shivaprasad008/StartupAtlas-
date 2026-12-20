@@ -62,6 +62,10 @@ class Settings(BaseSettings):
     ADZUNA_COUNTRY: str = os.getenv("ADZUNA_COUNTRY", "in")
     ADZUNA_ENABLED: bool = os.getenv("ADZUNA_ENABLED", "true").lower() in ("true", "1")
 
+    # Jooble Provider Configuration
+    JOOBLE_API_KEY: Optional[str] = os.getenv("JOOBLE_API_KEY", None)
+    JOOBLE_ENABLED: bool = os.getenv("JOOBLE_ENABLED", "true").lower() in ("true", "1")
+
     # Job Synchronization & Scheduler
     JOB_SYNC_TIMEZONE: str = os.getenv("JOB_SYNC_TIMEZONE", "Asia/Kolkata")
     JOB_SYNC_ENABLED: bool = os.getenv("JOB_SYNC_ENABLED", "true").lower() in ("true", "1")
